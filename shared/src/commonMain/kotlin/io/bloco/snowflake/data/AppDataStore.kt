@@ -15,8 +15,10 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlin.native.HiddenFromObjC
 import kotlin.time.Instant
 
+@HiddenFromObjC
 class AppDataStore(
     private val dataStoreProvider: () -> DataStore<Preferences>,
 ) {

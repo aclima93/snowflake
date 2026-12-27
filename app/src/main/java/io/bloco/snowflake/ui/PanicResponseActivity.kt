@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import info.guardianproject.panic.PanicResponder
 import io.bloco.snowflake.App
+import io.bloco.snowflake.data.database.clear
 import kotlinx.coroutines.runBlocking
 import kotlin.system.exitProcess
 

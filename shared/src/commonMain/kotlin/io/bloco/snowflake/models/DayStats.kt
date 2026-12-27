@@ -3,7 +3,8 @@ package io.bloco.snowflake.models
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import java.time.LocalDate
+import io.bloco.snowflake.common.now
+import kotlinx.datetime.LocalDate
 
 @Entity("day_stats")
 data class DayStats(

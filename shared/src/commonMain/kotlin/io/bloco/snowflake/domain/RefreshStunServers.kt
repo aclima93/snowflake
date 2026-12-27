@@ -1,8 +1,8 @@
 package io.bloco.snowflake.domain
 
+import io.bloco.snowflake.common.logInfo
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import timber.log.Timber
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Instant
@@ -18,16 +18,17 @@ class RefreshStunServers(
         val lastDate = getStunServersDate().first()
 
         if (lastDate != null && now - lastDate < UPDATE_THRESHOLD) {
-            Timber.i("STUN servers up-to-date")
+            logInfo(TAG, "STUN servers up-to-date")
             return
         }
 
         setStunServers(fetchStunServers() ?: return)
         setStunServersDate(now)
-        Timber.i("STUN servers refreshed")
+        logInfo(TAG, "STUN servers refreshed")
     }
 
     companion object {
+        private const val TAG = "RefreshStunServers"
         private val UPDATE_THRESHOLD = 2.days
     }
 }
