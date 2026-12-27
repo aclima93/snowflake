@@ -1,6 +1,6 @@
 # 001: Shared module and app shell
 
-**Status:** approved, in progress
+**Status:** done. The app builds and its text comes from Kotlin, but nobody has seen it running yet
 
 ## Purpose
 

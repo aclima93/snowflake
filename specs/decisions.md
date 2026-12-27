@@ -12,7 +12,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 3 | No iOS-only dependencies in `shared` | Keeps macOS possible | Some code stays in the app or needs an Apple-wide alternative |
 | 4 | iOS 18 minimum (was 17) | Swift export needs it | Leaves out devices that can't run iOS 18 |
 | 5 | Generate the Xcode project with XcodeGen | A short YAML file is readable in review; `.xcodeproj` changes are not | Contributors install a tool and regenerate the project |
-| 6 | One pull request at a time | Decisions take effect before the next step starts | Slower than stacked pull requests |
+| 6 | One pull request in review at a time. The next can start as a draft, and becomes ready once its decisions are made | Work can start early, but nothing is reviewed before its questions are answered | A draft may need rework when a decision goes the other way |
 | 7 | Specs before code | Behaviour is agreed while it is cheap to change | An extra review per feature |
 | 8 | First version works only while the app is open | iOS has no equivalent of Android's long-running worker | Volunteers contribute less proxy time |
 | 9 | Public fork, pull requests stay in it | Public repositories get free standard CI runners | Work in progress is visible |
@@ -20,6 +20,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 11 | Compile `shared` for macOS from the start, without a macOS app | CI catches iOS-only code early | Slightly slower CI |
 | 12 | Swift calls Kotlin through Swift export | Closer to Swift than Objective-C export | Still in Beta and weak with generics. Objective-C export is the fallback |
 | 13 | Lint Swift with SwiftLint's default rules, only in `iosApp/` | The community's shared baseline, with no custom rules to maintain | Another tool to install and keep up to date |
+| 14 | Snapshot test the iOS app, in CI first and on the owner's Mac later | Shows the app in every pull request | Images must be updated whenever a screen changes on purpose |
 
 ## Open
 
@@ -29,3 +30,6 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | D | What bundle identifier? | `io.github.aclima93.snowflake` as a placeholder, or another | Before registering with Apple |
 | E | Which kind of macOS app? | Native SwiftUI, or the iPad app on Apple silicon Macs. IPtProxy has no Mac Catalyst build | Feature 10 |
 | F | Can a GPL-3.0 app go on the App Store? | Needs an answer from Bloco and possibly other copyright holders | Before any release |
+| G | Which snapshot tool? | **swift-snapshot-testing (proposed):** compares images and fails on changes, but adds a dependency and needs the same simulator every time. **Plain screenshots:** no dependency, but someone has to look at them | Feature 2 |
+| H | Android snapshots too? | **Later (proposed):** keeps this feature small; Google's Compose tool is still in alpha. **Now:** would also show whether moving code changes the Android screens | Feature 2 |
+| I | How do we use the Mac? | **Run the tests by command:** simple and safe. **Self-hosted GitHub runner:** automatic, but risky here, because pull requests to a public repository could run code on it | When the Mac is available |
