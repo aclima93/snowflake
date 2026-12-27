@@ -24,5 +24,51 @@ jobs:
             -   name: Gradle cache
                 uses: gradle/actions/setup-gradle@v3
 
-            -   name: Test and build debug and release apps
-                run: ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
+            -   name: Test and build shared module and app
+                run: ./gradlew :shared:testAndroidHostTest :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
+
+    ios:
+        name: iOS and shared Apple targets
+        runs-on: macos-26
+        steps:
+            -   uses: actions/checkout@v6
+
+            -   name: Set up JDK
+                uses: actions/setup-java@v5
+                with:
+                    java-version: 25
+                    distribution: 'temurin'
+
+            -   name: Gradle cache
+                uses: gradle/actions/setup-gradle@v3
+
+            -   name: Test shared module on macOS and iOS
+                run: ./gradlew :shared:macosArm64Test :shared:iosSimulatorArm64Test
+
+            -   name: Generate Xcode project
+                working-directory: iosApp
+                run: |
+                    brew install xcodegen
+                    xcodegen generate
+
+            -   name: Build iOS app
+                working-directory: iosApp
+                run: |
+                    xcodebuild -version
+                    xcodebuild build \
+                        -project Snowflake.xcodeproj \
+                        -scheme Snowflake \
+                        -destination 'generic/platform=iOS Simulator' \
+                        CODE_SIGNING_ALLOWED=NO
+
+    swiftlint:
+        name: SwiftLint
+        runs-on: ubuntu-latest
+        steps:
+            -   uses: actions/checkout@v6
+
+            -   name: Lint Swift code
+                run: >
+                    docker run --rm -v "$PWD/iosApp:/iosApp" -w /iosApp
+                    ghcr.io/realm/swiftlint:0.65.1
+                    swiftlint lint --strict

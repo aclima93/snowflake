@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Snowflake"
 include(":app")
+include(":shared")
  

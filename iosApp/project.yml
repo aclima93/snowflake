@@ -1,0 +1,30 @@
+name: Snowflake
+options:
+  deploymentTarget:
+    iOS: "18.0"
+
+targets:
+  Snowflake:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.aclima93.snowflake
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        # Gradle has to write outside the sandbox Xcode gives build scripts
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        # The shared module has no Intel simulator target
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+        TARGETED_DEVICE_FAMILY: "1,2"
+    preBuildScripts:
+      - name: Build shared Kotlin code
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :shared:embedSwiftExportForXcode
