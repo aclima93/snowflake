@@ -1,6 +1,7 @@
 # 002: Models, utilities and snapshot tests
 
-**Status:** approved. Android snapshots are done, models and utilities are in progress
+**Status:** approved. Android snapshots, models and utilities are done. iOS snapshots are in progress: iOS 26 is
+recorded, iOS 18 and 27 and the CI step are missing
 
 ## Purpose
 

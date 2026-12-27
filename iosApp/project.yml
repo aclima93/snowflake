@@ -3,6 +3,11 @@ options:
   deploymentTarget:
     iOS: "18.0"
 
+packages:
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    exactVersion: 1.19.7
+
 targets:
   Snowflake:
     type: application
@@ -36,9 +41,12 @@ targets:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - Tests
+      - path: Tests
+        excludes:
+          - __Snapshots__
     dependencies:
       - target: Snowflake
+      - package: SnapshotTesting
     settings:
       base:
         SWIFT_VERSION: "5.0"
