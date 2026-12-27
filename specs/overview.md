@@ -40,7 +40,6 @@ Not included: running in the background, the panic button, a Control Center cont
 2. The repository owner approves it by merging its pull request.
 3. Code follows in a separate pull request that meets the criteria.
 4. Findings and decisions go back into these files.
-
 5. A pull request that changes what a platform can do also updates the README, which always shows what
    works on Android, iOS and iPadOS, and macOS.
 

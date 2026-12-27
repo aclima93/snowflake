@@ -16,7 +16,7 @@ official documentation, and **to test** when we expect it but have no proof.
 | [Swift export](https://kotlinlang.org/docs/native-swift-export.html) is in Beta and needs Kotlin 2.5, iOS 18 and macOS 15 | Sets our minimum versions. The two export styles can't be linked into the same app | Documented |
 | Swift export erases the type parameters of our own generic types | Keep generic types out of what Swift sees. `Flow`, `List`, `Set` and `Map` reportedly keep theirs | To test |
 | Kotlin 2.5 [no longer treats values from Java as non-null after `==`](https://kotlinlang.org/docs/compatibility-guide-25.html) | `StatsStore.today()` needed an explicit null check. The only source change for the upgrade | Confirmed in CI |
-| Kotlin 2.5.0 is [fully compatible up to Gradle 9.8.1](https://kotlinlang.org/docs/whatsnew25.html) | We use 9.9.2. An Android build with an early `shared` module passed on Kotlin 2.4.21, not yet on 2.5 | To test |
+| Kotlin 2.5.0 is [fully compatible up to Gradle 9.8.1](https://kotlinlang.org/docs/whatsnew25.html) | We use 9.9.2. The Android app builds with this pair in CI | Android confirmed, iOS to test |
 | Kotlin 2.5 [drops Intel Macs](https://kotlinlang.org/docs/whatsnew25.html), as a target and for building | A macOS app would be Apple silicon only, and so would every Mac that builds the iOS app | Documented |
 
 ## Apple limits
