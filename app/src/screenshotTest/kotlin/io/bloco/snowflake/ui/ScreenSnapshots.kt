@@ -55,6 +55,8 @@ fun HomeStopped() =
                 snowflakeState = SnowflakeManager.State.Stopped,
                 config = config(isEnabled = false),
                 isIgnoringBatteryOptimizations = true,
+                // The snapshot tool shows a raw placeholder instead of values below 1 kB
+                stats = day,
             ),
         )
     }
