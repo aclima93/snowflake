@@ -1,0 +1,28 @@
+name: Build
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    android:
+        name: Android
+        runs-on: ubuntu-latest
+        steps:
+            -   uses: actions/checkout@v6
+
+            -   name: Set up JDK
+                uses: actions/setup-java@v5
+                with:
+                    java-version: 25
+                    distribution: 'temurin'
+
+            -   name: Gradle cache
+                uses: gradle/actions/setup-gradle@v3
+
+            -   name: Test and build debug and release apps
+                run: ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease

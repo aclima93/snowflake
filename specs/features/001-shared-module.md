@@ -1,6 +1,6 @@
 # 001: Shared module and app shell
 
-**Status:** waiting for approval
+**Status:** approved, in progress
 
 ## Purpose
 
@@ -39,12 +39,9 @@ Not in scope: moving existing Kotlin, IPtProxy, a macOS app, or using `shared` f
 10. Findings, including any problem caused by our Gradle and AGP versions, are added to
     [platform-limits.md](../platform-limits.md).
 
-## Decisions needed
+## Decisions
 
-Two criteria are proposals from [decisions.md](../decisions.md). Approving this spec accepts both; to
-decline one, ask for it to be changed.
+Approved with this spec, and recorded in [decisions.md](../decisions.md):
 
-- **Criterion 6, Swift export (question B):** the reason for moving to iOS 18 and Kotlin 2.5. It is still
-  in Beta, so if it blocks us we fall back to Objective-C export and record why.
-- **Criterion 7, macOS (question A):** catches iOS-only dependencies from the first day, and makes CI
-  slightly slower.
+- **Swift export (12):** still in Beta. If it blocks us, we fall back to Objective-C export and record why.
+- **Compiling for macOS (11):** catches iOS-only dependencies from the first day.
