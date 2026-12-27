@@ -1,0 +1,62 @@
+name: Multiplatform
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    android:
+        name: Android build and shared tests
+        runs-on: ubuntu-latest
+        steps:
+            -   uses: actions/checkout@v6
+
+            -   name: Set up JDK
+                uses: actions/setup-java@v5
+                with:
+                    java-version: 25
+                    distribution: 'temurin'
+
+            -   name: Gradle cache
+                uses: gradle/actions/setup-gradle@v3
+
+            -   name: Test shared module and build Android app
+                run: ./gradlew :shared:testAndroidHostTest :app:assembleDebug
+
+    ios:
+        name: iOS build and shared tests
+        runs-on: macos-26
+        steps:
+            -   uses: actions/checkout@v6
+
+            -   name: Set up JDK
+                uses: actions/setup-java@v5
+                with:
+                    java-version: 25
+                    distribution: 'temurin'
+
+            -   name: Gradle cache
+                uses: gradle/actions/setup-gradle@v3
+
+            -   name: Test shared module
+                run: ./gradlew :shared:iosSimulatorArm64Test
+
+            -   name: Generate Xcode project
+                working-directory: iosApp
+                run: |
+                    brew install xcodegen
+                    xcodegen generate
+
+            -   name: Build iOS app
+                working-directory: iosApp
+                run: |
+                    xcodebuild -version
+                    xcodebuild build \
+                        -project Snowflake.xcodeproj \
+                        -scheme Snowflake \
+                        -destination 'generic/platform=iOS Simulator' \
+                        CODE_SIGNING_ALLOWED=NO
