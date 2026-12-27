@@ -144,6 +144,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":shared"))
     implementation(libs.bundles.kotlin)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.bundles.androidx)
