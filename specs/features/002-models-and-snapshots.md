@@ -1,6 +1,6 @@
 # 002: Models, utilities and snapshot tests
 
-**Status:** waiting for approval
+**Status:** approved. Android snapshots are done, models and utilities are in progress
 
 ## Purpose
 

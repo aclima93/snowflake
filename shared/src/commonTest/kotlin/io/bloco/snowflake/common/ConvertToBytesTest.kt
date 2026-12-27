@@ -1,7 +1,7 @@
 package io.bloco.snowflake.common
 
-import org.junit.Assert.assertEquals
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class ConvertToBytesTest {
     @Test

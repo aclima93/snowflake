@@ -7,6 +7,9 @@ targets:
   Snowflake:
     type: application
     platform: iOS
+    scheme:
+      testTargets:
+        - SnowflakeTests
     sources:
       - Sources
     settings:
@@ -28,3 +31,16 @@ targets:
         script: |
           cd "$SRCROOT/.."
           ./gradlew :shared:embedSwiftExportForXcode
+
+  SnowflakeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: Snowflake
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64

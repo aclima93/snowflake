@@ -1,6 +1,6 @@
 # 001: Shared module and app shell
 
-**Status:** done. The app builds and its text comes from Kotlin, but nobody has seen it running yet
+**Status:** done. The app runs in the iOS 26.5 simulator and shows text that comes from Kotlin
 
 ## Purpose
 
