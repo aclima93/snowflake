@@ -1,0 +1,122 @@
+package io.bloco.snowflake.ui
+
+import android.content.res.Configuration.UI_MODE_NIGHT_YES
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import com.android.tools.screenshot.PreviewTest
+import io.bloco.snowflake.background.SnowflakeManager
+import io.bloco.snowflake.models.AppConfig
+import io.bloco.snowflake.models.Capacity
+import io.bloco.snowflake.models.DayStats
+import io.bloco.snowflake.ui.about.AboutScreen
+import io.bloco.snowflake.ui.home.HomeScreen
+import io.bloco.snowflake.ui.home.HomeViewModel
+import io.bloco.snowflake.ui.settings.SettingsScreen
+import io.bloco.snowflake.ui.settings.SettingsViewModel
+import io.bloco.snowflake.ui.stats.StatsScreen
+import io.bloco.snowflake.ui.stats.StatsViewModel
+import io.bloco.snowflake.ui.theme.SnowflakeTheme
+import kotlinx.collections.immutable.persistentListOf
+import java.time.LocalDate
+
+@Preview(name = "light", locale = "en", device = "id:pixel_9")
+@Preview(name = "dark", locale = "en", device = "id:pixel_9", uiMode = UI_MODE_NIGHT_YES)
+private annotation class LightAndDark
+
+@PreviewTest
+@LightAndDark
+@Composable
+fun HomeRunning() =
+    Snapshot {
+        Home(
+            HomeViewModel.State(
+                snowflakeState = SnowflakeManager.State.Running(2),
+                config = config(isEnabled = true),
+                isIgnoringBatteryOptimizations = false,
+                stats = day.copy(connections = 3),
+            ),
+        )
+    }
+
+@PreviewTest
+@LightAndDark
+@Composable
+fun HomeStopped() =
+    Snapshot {
+        Home(
+            HomeViewModel.State(
+                snowflakeState = SnowflakeManager.State.Stopped,
+                config = config(isEnabled = false),
+                isIgnoringBatteryOptimizations = true,
+            ),
+        )
+    }
+
+@PreviewTest
+@LightAndDark
+@Composable
+fun Settings() =
+    Snapshot {
+        SettingsScreen(
+            state = SettingsViewModel.State(capacity = Capacity.Specific(2)),
+            onEvent = {},
+            goBack = {},
+        )
+    }
+
+@PreviewTest
+@LightAndDark
+@Composable
+fun Stats() =
+    Snapshot {
+        StatsScreen(
+            state = StatsViewModel.State(
+                total = day.copy(connections = 100),
+                days = persistentListOf(day, day.copy(date = day.date.minusDays(1), connections = 5)),
+            ),
+            goBack = {},
+        )
+    }
+
+@PreviewTest
+@LightAndDark
+@Composable
+fun About() =
+    Snapshot {
+        AboutScreen(goBack = {})
+    }
+
+@Composable
+private fun Snapshot(content: @Composable () -> Unit) =
+    SnowflakeTheme {
+        Surface(content = content)
+    }
+
+@Composable
+private fun Home(state: HomeViewModel.State) =
+    HomeScreen(
+        state = state,
+        onEvent = {},
+        requestBatteryOptimization = {},
+        openAbout = {},
+        openSettings = {},
+        openStats = {},
+    )
+
+private fun config(isEnabled: Boolean) =
+    AppConfig(
+        isEnabled = isEnabled,
+        background = true,
+        unmeteredOnly = false,
+        chargingOnly = false,
+    )
+
+// A fixed past date, so the snapshots don't change from one day to the next
+private val day =
+    DayStats(
+        date = LocalDate.of(2026, 1, 15),
+        connections = 12,
+        inboundBytes = 1_234_000,
+        outboundBytes = 653_682_000,
+    )

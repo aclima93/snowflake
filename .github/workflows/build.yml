@@ -27,6 +27,23 @@ jobs:
             -   name: Test and build shared module and app
                 run: ./gradlew :shared:testAndroidHostTest :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
 
+            -   name: Compare Android snapshots
+                id: snapshots
+                run: ./gradlew :app:testDebugScreenshotTestDefaultTestSuite
+
+            -   name: Record new Android snapshots
+                if: failure() && steps.snapshots.outcome == 'failure'
+                run: ./gradlew :app:updateDebugScreenshotTestDefaultTestSuite
+
+            -   name: Upload Android snapshots
+                if: failure() && steps.snapshots.outcome == 'failure'
+                uses: actions/upload-artifact@v6
+                with:
+                    name: android-snapshots
+                    path: |
+                        app/src/screenshotTest*/**/*.png
+                        app/build/reports/tests/
+
     ios:
         name: iOS and shared Apple targets
         runs-on: macos-26
