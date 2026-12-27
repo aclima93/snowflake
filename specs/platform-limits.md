@@ -12,9 +12,10 @@ official documentation, and **to test** when we expect it but have no proof.
 | Timber is an Android library | Shared code logs through two small functions, which call Timber on Android and `NSLog` on Apple platforms. `SnowflakeManager` still uses Timber directly | Confirmed in code |
 | Room needs `suspend` DAO functions outside Android | `StatsDao.insertOrUpdate` was blocking and now suspends. Room also needs an `expect object` that it fills in for each platform | Documented by Room, works on the Mac |
 | Room 2.8.5's driver for the system's SQLite does not link with Xcode 26.6 | It needs `sqlite3_load_extension`, which Apple's SQLite does not offer, on iOS or macOS. The driver with its own SQLite works | Confirmed on the Mac |
-| Ktor's CIO engine reportedly lacks TLS on native targets | The STUN list is fetched over HTTPS with CIO. The Darwin engine covers iOS and macOS | To test |
+| Ktor 3.6.1's CIO engine has no TLS on native targets | It can't fetch the STUN list, which needs HTTPS. The Darwin engine fetched it with the shared code | Confirmed on the Mac |
 | Jetpack supports macOS less than iOS: [tier 2, partly tested](https://developer.android.com/kotlin/multiplatform) | Room and DataStore are riskier on macOS | Documented |
 | [Swift export](https://kotlinlang.org/docs/native-swift-export.html) is in Beta and needs Kotlin 2.5, iOS 18 and macOS 15 | Sets our minimum versions. The two export styles can't be linked into the same app | Documented |
+| Kotlin can't smart cast a public property of a class from another module | `SettingsScreen` copies the capacity to a local variable first. This was the only place affected | Confirmed in CI |
 | Compose treats classes from modules without its compiler as unstable | Screens that use moved models may redraw more often | To test |
 | Swift export erases the type parameters of generic functions | `PublishFlow<E>()` reaches Swift without its event type. Keep generic code out of what Swift sees. `List`, `Set`, `Map` and our own generic classes are not tested yet | Confirmed in generated code |
 | Swift export drops default arguments | Swift must pass all nine arguments of `SnowflakeConfig`, and can't read the Kotlin defaults. Create it in Kotlin instead | Confirmed in generated code |

@@ -231,12 +231,12 @@ private fun CapacitySetting(
     )
     Text(
         text =
-            when (state.capacity) {
+            when (val capacity = state.capacity) {
                 is Capacity.Specific ->
                     pluralStringResource(
                         R.plurals.settings_capacity_specific,
-                        state.capacity.value.toInt(),
-                        state.capacity.value,
+                        capacity.value.toInt(),
+                        capacity.value,
                     )
 
                 Capacity.Unlimited -> stringResource(R.string.settings_capacity_unlimited)

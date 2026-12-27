@@ -22,7 +22,7 @@ Not in scope: using them from the iOS app. That needs answers to questions J and
 | | Android | iOS and iPadOS |
 |---|---|---|
 | Preferences | DataStore, same file and keys as today | DataStore works, but where to save the file is open |
-| HTTP | Ktor with CIO, as today | The engine is open |
+| HTTP | Ktor with CIO, as today | CIO can't use HTTPS there. The Darwin engine works, but nothing uses it yet |
 | Logs | Timber, only in debug builds | `NSLog`, in every build until question J is answered |
 
 ## Acceptance criteria
