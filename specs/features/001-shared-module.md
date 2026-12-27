@@ -13,6 +13,7 @@ platforms, Swift can call it through Swift export, and CI checks both on every p
 - A `shared` Kotlin module with one placeholder function and one test.
 - A SwiftUI app for iPhone and iPad that shows the text returned by that function.
 - An Xcode project generated from `iosApp/project.yml`.
+- SwiftLint for the Swift code.
 - CI for the shared tests, the Android app and the iOS app.
 
 Not in scope: moving existing Kotlin, IPtProxy, a macOS app, or using `shared` from the Android app.
@@ -38,6 +39,8 @@ Not in scope: moving existing Kotlin, IPtProxy, a macOS app, or using `shared` f
 9. `iosApp/README.md` explains how to build the app.
 10. Findings, including any problem caused by our Gradle and AGP versions, are added to
     [platform-limits.md](../platform-limits.md).
+11. SwiftLint runs in CI with its default rules, checks only `iosApp/`, and fails the build on any
+    violation. Kotlin keeps using ktlint.
 
 ## Decisions
 

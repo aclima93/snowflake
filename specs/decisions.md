@@ -19,6 +19,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 10 | Upgrade Kotlin from 2.4.21 to 2.5 | Swift export needs it | Changes the Android build too, and moves the fork ahead of upstream |
 | 11 | Compile `shared` for macOS from the start, without a macOS app | CI catches iOS-only code early | Slightly slower CI |
 | 12 | Swift calls Kotlin through Swift export | Closer to Swift than Objective-C export | Still in Beta and weak with generics. Objective-C export is the fallback |
+| 13 | Lint Swift with SwiftLint's default rules, only in `iosApp/` | The community's shared baseline, with no custom rules to maintain | Another tool to install and keep up to date |
 
 ## Open
 
