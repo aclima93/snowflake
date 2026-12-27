@@ -68,15 +68,27 @@ jobs:
                     brew install xcodegen
                     xcodegen generate
 
-            -   name: Build iOS app
+            -   name: Build and test iOS app
+                id: ios-tests
                 working-directory: iosApp
+                env:
+                    # Saves new images for snapshots that fail or are missing. The tests still fail
+                    TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
                 run: |
                     xcodebuild -version
-                    xcodebuild build \
+                    xcodebuild test \
                         -project Snowflake.xcodeproj \
                         -scheme Snowflake \
-                        -destination 'generic/platform=iOS Simulator' \
+                        -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' \
+                        -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5),OS=26.5' \
                         CODE_SIGNING_ALLOWED=NO
+
+            -   name: Upload iOS snapshots
+                if: failure() && steps.ios-tests.outcome == 'failure'
+                uses: actions/upload-artifact@v6
+                with:
+                    name: ios-snapshots
+                    path: iosApp/Tests/__Snapshots__/
 
     swiftlint:
         name: SwiftLint
