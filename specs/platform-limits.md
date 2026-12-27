@@ -8,9 +8,10 @@ official documentation, and **to test** when we expect it but have no proof.
 
 | Limit | Effect here | Status |
 |---|---|---|
-| `java.*` exists only on the JVM | `StatsStore`, `DayStats`, `LocalDateConverter` and `StatsViewModel` need another date type; `AppDatabase` needs another way to delete its file | Confirmed in code |
-| Timber is an Android library | Logging needs a replacement in the four shared classes that use it | Confirmed in code |
-| Room needs `suspend` DAO functions outside Android | `StatsDao.insertOrUpdate` is blocking today | To test |
+| `java.*` exists only on the JVM | `StatsStore`, `DayStats`, `LocalDateConverter` and `StatsViewModel` now use `kotlinx-datetime`. Deleting the database file stays in the Android app. `StatsScreen` converts dates back to `java.time`, to format them and to use them as list keys | Confirmed in code |
+| Timber is an Android library | Shared code logs through two small functions, which call Timber on Android and `NSLog` on Apple platforms. `SnowflakeManager` still uses Timber directly | Confirmed in code |
+| Room needs `suspend` DAO functions outside Android | `StatsDao.insertOrUpdate` was blocking and now suspends. Room also needs an `expect object` that it fills in for each platform | Documented by Room, works on the Mac |
+| Room 2.8.5's driver for the system's SQLite does not link with Xcode 26.6 | It needs `sqlite3_load_extension`, which Apple's SQLite does not offer, on iOS or macOS. The driver with its own SQLite works | Confirmed on the Mac |
 | Ktor's CIO engine reportedly lacks TLS on native targets | The STUN list is fetched over HTTPS with CIO. The Darwin engine covers iOS and macOS | To test |
 | Jetpack supports macOS less than iOS: [tier 2, partly tested](https://developer.android.com/kotlin/multiplatform) | Room and DataStore are riskier on macOS | Documented |
 | [Swift export](https://kotlinlang.org/docs/native-swift-export.html) is in Beta and needs Kotlin 2.5, iOS 18 and macOS 15 | Sets our minimum versions. The two export styles can't be linked into the same app | Documented |
@@ -18,6 +19,9 @@ official documentation, and **to test** when we expect it but have no proof.
 | Swift export erases the type parameters of generic functions | `PublishFlow<E>()` reaches Swift without its event type. Keep generic code out of what Swift sees. `List`, `Set`, `Map` and our own generic classes are not tested yet | Confirmed in generated code |
 | Swift export drops default arguments | Swift must pass all nine arguments of `SnowflakeConfig`, and can't read the Kotlin defaults. Create it in Kotlin instead | Confirmed in generated code |
 | Swift export exports every `api` dependency, and its code for kotlinx.coroutines 1.11.0 does not compile | `shared` uses coroutines as an `implementation` dependency, so modules that use `PublishFlow` need their own coroutines dependency. The Android app gets it through its other libraries | Confirmed on the Mac |
+| Swift export also exports every library whose types appear in public code, even as an `implementation` dependency | DataStore's generated Swift does not compile. `AppDataStore` and `FetchStunServers` are hidden from Swift with `@HiddenFromObjC`, so Kotlin has to create them | Confirmed on the Mac |
+| `@HiddenFromObjC` does not work with Room | Room generates public subclasses without the annotation, and Kotlin rejects them. The database stays visible to Swift, and so does Room | Confirmed on the Mac |
+| Swift export keeps the type of a `Flow` or `StateFlow`, but not of an `ImmutableList` | Swift can read a view model's state. The lists in `StatsViewModel` need a cast | Confirmed in generated code |
 | Everything else in the moved models works from Swift | Data classes compare by value and keep `copy` with every argument, enums become Swift enums, and sealed interfaces can be used in a `switch` through `sealedType()` | Tested in Swift |
 | Kotlin 2.5 [no longer treats values from Java as non-null after `==`](https://kotlinlang.org/docs/compatibility-guide-25.html) | `StatsStore.today()` needed an explicit null check. The only source change for the upgrade | Confirmed in CI |
 | Kotlin 2.5.0 is [fully compatible up to Gradle 9.8.1](https://kotlinlang.org/docs/whatsnew25.html) | We use 9.9.2. Android, iOS and macOS all build and pass the shared test with this pair | No problem found in CI |
