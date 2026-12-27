@@ -1,6 +1,6 @@
 # 001: Shared module and app shell
 
-**Status:** waiting for approval
+**Status:** approved, in progress
 
 ## Purpose
 
@@ -13,6 +13,7 @@ platforms, Swift can call it through Swift export, and CI checks both on every p
 - A `shared` Kotlin module with one placeholder function and one test.
 - A SwiftUI app for iPhone and iPad that shows the text returned by that function.
 - An Xcode project generated from `iosApp/project.yml`.
+- SwiftLint for the Swift code.
 - CI for the shared tests, the Android app and the iOS app.
 
 Not in scope: moving existing Kotlin, IPtProxy, a macOS app, or using `shared` from the Android app.
@@ -27,7 +28,7 @@ Not in scope: moving existing Kotlin, IPtProxy, a macOS app, or using `shared` f
 
 ## Acceptance criteria
 
-1. No existing Kotlin source file changes.
+1. No existing Kotlin source file changes, except where Kotlin 2.5 no longer compiles it.
 2. The Android app builds with Kotlin 2.5, and the existing lint checks pass.
 3. The same shared test passes on the JVM and on the iOS simulator.
 4. `xcodegen generate` followed by an Xcode build succeeds on a clean checkout, with no manual steps.
@@ -38,13 +39,12 @@ Not in scope: moving existing Kotlin, IPtProxy, a macOS app, or using `shared` f
 9. `iosApp/README.md` explains how to build the app.
 10. Findings, including any problem caused by our Gradle and AGP versions, are added to
     [platform-limits.md](../platform-limits.md).
+11. SwiftLint runs in CI with its default rules, checks only `iosApp/`, and fails the build on any
+    violation. Kotlin keeps using ktlint.
 
-## Decisions needed
+## Decisions
 
-Two criteria are proposals from [decisions.md](../decisions.md). Approving this spec accepts both; to
-decline one, ask for it to be changed.
+Approved with this spec, and recorded in [decisions.md](../decisions.md):
 
-- **Criterion 6, Swift export (question B):** the reason for moving to iOS 18 and Kotlin 2.5. It is still
-  in Beta, so if it blocks us we fall back to Objective-C export and record why.
-- **Criterion 7, macOS (question A):** catches iOS-only dependencies from the first day, and makes CI
-  slightly slower.
+- **Swift export (12):** still in Beta. If it blocks us, we fall back to Objective-C export and record why.
+- **Compiling for macOS (11):** catches iOS-only dependencies from the first day.

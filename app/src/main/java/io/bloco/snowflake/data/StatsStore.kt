@@ -19,7 +19,7 @@ class StatsStore(
     fun today() =
         getLastDayStats()
             // Ensure it's Today's since we may not have an entry yet
-            .map { if (it?.date == LocalDate.now()) it else DayStats() }
+            .map { if (it != null && it.date == LocalDate.now()) it else DayStats() }
 
     fun all() = getAllStats()
 
