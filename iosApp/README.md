@@ -19,17 +19,32 @@ build, using [Swift export](https://kotlinlang.org/docs/native-swift-export.html
 
 ## Test
 
-The tests check that Swift can use the shared Kotlin code:
+The tests check that Swift can use the shared Kotlin code, and that no screen changed by accident:
 
 ```sh
 cd iosApp
 xcodegen generate
 xcodebuild test -project Snowflake.xcodeproj -scheme Snowflake \
-    -destination 'platform=iOS Simulator,name=iPhone 17 Pro' CODE_SIGNING_ALLOWED=NO
+    -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' \
+    -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5),OS=26.5' \
+    CODE_SIGNING_ALLOWED=NO
 ```
 
 If Xcode is not the active developer directory, set `DEVELOPER_DIR` to
 `/Applications/<your Xcode>.app/Contents/Developer` first.
+
+### Snapshots
+
+`Tests/ScreenSnapshots.swift` compares each screen with the images in `Tests/__Snapshots__`, in light and
+dark mode. Use exactly these simulators, because the images depend on them:
+
+| iOS | iPhone | iPad | Checked in |
+|---|---|---|---|
+| 26.5, with Xcode 26.6 | iPhone 17 Pro | iPad Pro 11-inch (M5) | The Mac, CI to follow |
+| 18 and 27 | Not recorded yet | Not recorded yet | |
+
+After changing a screen on purpose, put `TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all` before `xcodebuild` to
+record new images. That run always fails. Look at the images, then run the tests again without it.
 
 ## Lint
 

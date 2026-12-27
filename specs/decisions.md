@@ -27,6 +27,8 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 18 | Use Xcode only from the command line, on the owner's Mac too. No self-hosted GitHub runner | The same commands work in CI and on the Mac, and no pull request can run code on it. Settles open question I | Tests on the Mac run only when someone starts them |
 | 19 | Write Swift tests with Swift Testing, not XCTest | Apple's newer framework, and it comes with Xcode, so there is no new dependency | Fewer examples and tools than XCTest has |
 | 20 | Don't tell Compose that the shared models are stable, unless a screen turns out to be slow | No extra configuration for a problem nobody has seen | Some Android screens may redraw more often, and we have not measured it |
+| 21 | Take iOS snapshots on real iPhone and iPad simulators | The iPad layout is the real one, not an iPhone drawing at iPad size | CI has to start two simulators, and the images only match those models |
+| 22 | Ignore color differences of up to 2% per pixel in iOS snapshots | Two Macs can draw the same screen slightly differently | A very subtle color change can go unnoticed. Can be stricter once CI has compared the images |
 
 ## Open
 
