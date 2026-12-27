@@ -41,6 +41,9 @@ Not included: running in the background, the panic button, a Control Center cont
 3. Code follows in a separate pull request that meets the criteria.
 4. Findings and decisions go back into these files.
 
+5. A pull request that changes what a platform can do also updates the README, which always shows what
+   works on Android, iOS and iPadOS, and macOS.
+
 One pull request is open at a time. The next opens only after the previous one is approved.
 
 ## Planned features

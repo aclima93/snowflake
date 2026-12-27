@@ -28,7 +28,7 @@ Not in scope: moving existing Kotlin, IPtProxy, a macOS app, or using `shared` f
 
 ## Acceptance criteria
 
-1. No existing Kotlin source file changes.
+1. No existing Kotlin source file changes, except where Kotlin 2.5 no longer compiles it.
 2. The Android app builds with Kotlin 2.5, and the existing lint checks pass.
 3. The same shared test passes on the JVM and on the iOS simulator.
 4. `xcodegen generate` followed by an Xcode build succeeds on a clean checkout, with no manual steps.
