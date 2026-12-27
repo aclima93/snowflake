@@ -1,0 +1,36 @@
+# Platform limits
+
+What stops code or features from carrying over, split by who imposes the limit.
+A limit is **confirmed** when we checked it in code, a binary or CI, **documented** when it comes from
+official documentation, and **to test** when we expect it but have no proof.
+
+## Kotlin Multiplatform limits
+
+| Limit | Effect here | Status |
+|---|---|---|
+| `java.*` exists only on the JVM | `StatsStore`, `DayStats`, `LocalDateConverter` and `StatsViewModel` need another date type; `AppDatabase` needs another way to delete its file | Confirmed in code |
+| Timber is an Android library | Logging needs a replacement in the four shared classes that use it | Confirmed in code |
+| Room needs `suspend` DAO functions outside Android | `StatsDao.insertOrUpdate` is blocking today | To test |
+| Ktor's CIO engine reportedly lacks TLS on native targets | The STUN list is fetched over HTTPS with CIO. The Darwin engine covers iOS and macOS | To test |
+| Jetpack supports macOS less than iOS: [tier 2, partly tested](https://developer.android.com/kotlin/multiplatform) | Room and DataStore are riskier on macOS | Documented |
+| [Swift export](https://kotlinlang.org/docs/native-swift-export.html) needs Kotlin 2.5, and Objective-C interop is advised below iOS 18 | We use Kotlin 2.4.21 and iOS 17 | Documented |
+| Kotlin 2.4.21 is [tested up to AGP 9.3.1 and Gradle 9.7.0](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html) | We use 9.5.1 and 9.9.2. An Android build with an early `shared` module passed in CI | Android confirmed, iOS to test |
+| [Intel Mac targets are deprecated](https://kotlinlang.org/docs/native-target-support.html) | A macOS app would be Apple silicon only | Documented |
+
+## Apple limits
+
+These would apply to an app written entirely in Swift too.
+
+| Limit | Effect here | Status |
+|---|---|---|
+| [iOS suspends apps in the background](https://developer.apple.com/videos/play/wwdc2025/227/) by default | The proxy stops when the user leaves the app | Documented |
+| No WorkManager equivalent that enforces Wi-Fi and charging rules on a running proxy | The app watches network and power itself | To test |
+| No battery optimisation exemption to request | The Android prompt has no iOS version | To test |
+| An app can change its icon but not its name | The panic button's "Plants" disguise is only partly possible | To test |
+| iOS and macOS read battery state through different APIs | Charging detection can't be one shared Apple implementation | To test |
+
+## Not a limit: IPtProxy on macOS
+
+Confirmed for 5.9.0, the version Android uses. The published binary contains macOS (arm64 and x86_64),
+iOS device (arm64) and iOS simulator (arm64 and x86_64) builds, and matches the checksum in its Swift
+package. The package requires iOS 15 or macOS 12. It has no Mac Catalyst build. We have not run it yet.
