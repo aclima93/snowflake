@@ -1,8 +1,14 @@
 package io.bloco.snowflake.ui
 
+import android.app.Activity
+import android.content.Context
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
+import androidx.activity.compose.LocalActivity
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import com.android.tools.screenshot.PreviewTest
 import io.bloco.snowflake.background.SnowflakeManager
@@ -88,10 +94,23 @@ fun About() =
     }
 
 @Composable
-private fun Snapshot(content: @Composable () -> Unit) =
-    SnowflakeTheme {
-        Surface(content = content)
+private fun Snapshot(content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    CompositionLocalProvider(LocalActivity provides remember(context) { SnapshotActivity(context) }) {
+        SnowflakeTheme {
+            Surface(content = content)
+        }
     }
+}
+
+// Snapshots have no Activity, and the screens need one to format byte counts
+private class SnapshotActivity(
+    context: Context,
+) : Activity() {
+    init {
+        attachBaseContext(context)
+    }
+}
 
 @Composable
 private fun Home(state: HomeViewModel.State) =
