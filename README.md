@@ -12,6 +12,24 @@ Android app for [Tor Snowflake](https://snowflake.torproject.org) volunteers.
 &nbsp;&nbsp;
 <a href="https://f-droid.org/packages/io.bloco.snowflake"><img src="assets/fdroid.svg" alt="Get it on F-Droid" height="60"/></a>
 
+## Platforms
+
+This fork is bringing the Android app to iOS and iPadOS, and then to macOS if that goes well. Only the
+Android app is usable today. The [specs](specs/overview.md) explain the plan.
+
+| | Android | iOS and iPadOS | macOS |
+|---|---|---|---|
+| App | Available | Early shell, does nothing useful yet | Not started |
+| Minimum version | Android 8.0 | 18 | To be decided |
+| Run a Snowflake proxy | Yes | Planned, while the app is open | Not started |
+| Keep running in the background | Yes | Not planned for the first version | To be decided |
+| Limit how many people to help | Yes | Planned | Not started |
+| Run only on Wi-Fi or while charging | Yes | Planned | Not started |
+| Statistics | Yes | Planned | Not started |
+| Translations | Yes | Planned | Not started |
+| Quick Settings tile | Yes | Not planned for the first version | To be decided |
+| Panic button support | Yes | Not planned for the first version | To be decided |
+
 ## Screenshots
 
 <img src="assets/screenshot_home.png" height="500" alt="Home screen"/><img src="assets/screenshot_about.png" height="500" alt="About screen"/><img src="assets/screenshot_settings.png" height="500" alt="Settings screen"/>
