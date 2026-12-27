@@ -43,12 +43,13 @@ Not included: running in the background, the panic button, a Control Center cont
 5. A pull request that changes what a platform can do also updates the README, which always shows what
    works on Android, iOS and iPadOS, and macOS.
 
-One pull request is open at a time. The next opens only after the previous one is approved.
+One pull request is open for review at a time. The next one can start as a draft. It becomes ready for
+review once the owner has made its decisions and answered its questions.
 
 ## Planned features
 
 1. [Shared module and app shell](features/001-shared-module.md)
-2. Models and utilities
+2. [Models, utilities and snapshot tests](features/002-models-and-snapshots.md)
 3. Preferences and STUN servers
 4. Statistics database
 5. Proxy control
@@ -58,4 +59,11 @@ One pull request is open at a time. The next opens only after the previous one i
 9. Translations, Wi-Fi and charging rules
 10. macOS app
 
-Only the first has a spec. The order can change as we learn.
+The order can change as we learn.
+
+## Test machines
+
+Apple builds and tests run only in CI for now, on GitHub's free macOS machines, which are often scarce.
+The owner's Mac has Xcode 26.6 and can install more iOS versions with Xcodes. It still needs JDK 25,
+XcodeGen and the Android SDK. The same tests, including snapshots, must run there with the same command,
+plus the iOS versions CI doesn't have.

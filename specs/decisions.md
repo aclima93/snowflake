@@ -12,7 +12,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 3 | No iOS-only dependencies in `shared` | Keeps macOS possible | Some code stays in the app or needs an Apple-wide alternative |
 | 4 | iOS 18 minimum (was 17) | Swift export needs it | Leaves out devices that can't run iOS 18 |
 | 5 | Generate the Xcode project with XcodeGen | A short YAML file is readable in review; `.xcodeproj` changes are not | Contributors install a tool and regenerate the project |
-| 6 | One pull request at a time | Decisions take effect before the next step starts | Slower than stacked pull requests |
+| 6 | One pull request in review at a time. The next can start as a draft, and becomes ready once its decisions are made | Work can start early, but nothing is reviewed before its questions are answered | A draft may need rework when a decision goes the other way |
 | 7 | Specs before code | Behaviour is agreed while it is cheap to change | An extra review per feature |
 | 8 | First version works only while the app is open | iOS has no equivalent of Android's long-running worker | Volunteers contribute less proxy time |
 | 9 | Public fork, pull requests stay in it | Public repositories get free standard CI runners | Work in progress is visible |
@@ -20,6 +20,11 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 11 | Compile `shared` for macOS from the start, without a macOS app | CI catches iOS-only code early | Slightly slower CI |
 | 12 | Swift calls Kotlin through Swift export | Closer to Swift than Objective-C export | Still in Beta and weak with generics. Objective-C export is the fallback |
 | 13 | Lint Swift with SwiftLint's default rules, only in `iosApp/` | The community's shared baseline, with no custom rules to maintain | Another tool to install and keep up to date |
+| 14 | Snapshot test the iOS app, in CI first and on the owner's Mac later | Shows the app in every pull request | Images must be updated whenever a screen changes on purpose |
+| 15 | Use `swift-snapshot-testing` for iOS snapshots | The owner asked for few dependencies, community support and recent updates. It is the usual choice for Swift, was released in October 2026, and the part we use depends only on Apple frameworks | Xcode still downloads two packages that other parts of it need, and snapshots must be compared on the same simulator |
+| 16 | Snapshot test the Android app too, with Google's Compose tool | A small change that also shows whether moving code alters the Android screens | The tool is in alpha, so its setup may change |
+| 17 | Snapshot more than one iOS version: 18 (our minimum), 26 and 27 | Finds screens that break on versions we support | Three sets of images. Free CI machines with Xcode 26 have no iOS 18, and iOS 27 needs a second scarce machine, so those two run only on the Mac and can't block a pull request automatically |
+| 18 | Use Xcode only from the command line, on the owner's Mac too. No self-hosted GitHub runner | The same commands work in CI and on the Mac, and no pull request can run code on it. Settles open question I | Tests on the Mac run only when someone starts them |
 
 ## Open
 
