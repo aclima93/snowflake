@@ -27,7 +27,8 @@ Delivered as three code pull requests.
 
 - Use `swift-snapshot-testing`, in the test target only.
 - Snapshot the iOS screen on iPhone and iPad, in light and dark mode.
-- Run them in the existing macOS job, and offer the images as a download.
+- Keep separate images for iOS 18, 26 and 27, because system controls look different in each.
+- Run iOS 26 in the existing macOS job, and offer its images as a download. Run all three on the owner's Mac.
 
 Not in scope: `DayStats`, which needs Room and `java.time` and moves with feature 4.
 
@@ -49,12 +50,13 @@ Not in scope: `DayStats`, which needs Room and `java.time` and moves with featur
 4. A Swift test uses every moved model and `convertToBytes`. What Swift can't use is recorded as a finding.
 5. Snapshots cover the four Android screens, and the iOS screen on iPhone and iPad in light and dark
    mode. A visible change fails CI.
-6. iOS snapshots in CI and local runs use one fixed simulator model and iOS version, stated in `iosApp/README.md`.
+6. The app builds and its snapshots pass on iOS 18, 26 and 27. The exact simulators and versions are listed
+   in `iosApp/README.md`, and iOS 26 uses the same ones in CI and on the Mac.
 7. When a snapshot fails or is missing, CI offers the new image for download.
 8. Snapshot tests add no second macOS job, and use only free standard runners.
 9. One documented command per platform runs the same tests locally.
 
 ## Decisions
 
-Recorded in [decisions.md](../decisions.md): `swift-snapshot-testing` for iOS (15), and Google's Compose
-tool for Android (16). If the Android tool proves unstable while in alpha, we remove it and record why.
+Recorded in [decisions.md](../decisions.md): `swift-snapshot-testing` for iOS (15), Google's Compose tool
+for Android (16), and iOS versions as part of the snapshots (17). If the Android tool proves unstable while in alpha, we remove it and record why.

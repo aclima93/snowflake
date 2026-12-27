@@ -23,6 +23,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 14 | Snapshot test the iOS app, in CI first and on the owner's Mac later | Shows the app in every pull request | Images must be updated whenever a screen changes on purpose |
 | 15 | Use `swift-snapshot-testing` for iOS snapshots | The owner asked for few dependencies, community support and recent updates. It is the usual choice for Swift, was released in October 2026, and the part we use depends only on Apple frameworks | Xcode still downloads two packages that other parts of it need, and snapshots must be compared on the same simulator |
 | 16 | Snapshot test the Android app too, with Google's Compose tool | A small change that also shows whether moving code alters the Android screens | The tool is in alpha, so its setup may change |
+| 17 | Snapshot more than one iOS version: 18 (our minimum), 26 and 27 | Finds screens that break on versions we support | Three sets of images. Free CI machines with Xcode 26 have no iOS 18, and iOS 27 needs a second scarce machine, so those two run only on the Mac and can't block a pull request automatically |
 
 ## Open
 

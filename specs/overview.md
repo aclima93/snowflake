@@ -64,5 +64,6 @@ The order can change as we learn.
 ## Test machines
 
 Apple builds and tests run only in CI for now, on GitHub's free macOS machines, which are often scarce.
-The owner plans to provide a Mac soon. The same tests, including snapshots, must then run there with the
-same command and simulator.
+The owner's Mac has Xcode 26.6 and can install more iOS versions with Xcodes. It still needs JDK 25,
+XcodeGen and the Android SDK. The same tests, including snapshots, must run there with the same command,
+plus the iOS versions CI doesn't have.
