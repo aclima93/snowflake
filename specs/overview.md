@@ -1,0 +1,59 @@
+# Overview
+
+## Goal
+
+Find out how far Kotlin Multiplatform (KMP) can take an existing Android app onto Apple platforms.
+The app is the test case; the main result is a record of what KMP can and cannot do.
+Learning Kotlin is not a goal.
+
+## Targets
+
+1. **iOS and iPadOS 18 or later**, in one app.
+2. **macOS on Apple silicon**, if the first target goes well.
+
+Android keeps working throughout.
+
+## Shape
+
+| Module | Language | Holds |
+|---|---|---|
+| `shared` | Kotlin | Models, storage, networking, proxy control, view models |
+| `app` | Kotlin | The existing Android UI, background work, tile and notifications |
+| `iosApp` | Swift | SwiftUI screens and as little else as possible |
+
+Existing Kotlin moves into `shared` with as few changes as possible. Every forced change is a finding
+and goes into [platform-limits.md](platform-limits.md).
+
+`shared` must not depend on anything that exists only on iOS. Apple-specific Kotlin goes in code that
+iOS and macOS share, and anything that can't work on both stays in the app.
+
+## First version
+
+The proxy runs only while the app is open. The user can turn it on and off, see connected clients and
+today's traffic, change settings, and see past statistics.
+
+Not included: running in the background, the panic button, a Control Center control and App Store release.
+
+## How we work
+
+1. A spec of at most one page goes in `features/`, with acceptance criteria.
+2. The repository owner approves it by merging its pull request.
+3. Code follows in a separate pull request that meets the criteria.
+4. Findings and decisions go back into these files.
+
+One pull request is open at a time. The next opens only after the previous one is approved.
+
+## Planned features
+
+1. [Shared module and app shell](features/001-shared-module.md)
+2. Models and utilities
+3. Preferences and STUN servers
+4. Statistics database
+5. Proxy control
+6. View models
+7. iOS home screen with a working proxy
+8. Settings, statistics and about screens
+9. Translations, Wi-Fi and charging rules
+10. macOS app
+
+Only the first has a spec. The order can change as we learn.
