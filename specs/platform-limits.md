@@ -13,9 +13,10 @@ official documentation, and **to test** when we expect it but have no proof.
 | Room needs `suspend` DAO functions outside Android | `StatsDao.insertOrUpdate` is blocking today | To test |
 | Ktor's CIO engine reportedly lacks TLS on native targets | The STUN list is fetched over HTTPS with CIO. The Darwin engine covers iOS and macOS | To test |
 | Jetpack supports macOS less than iOS: [tier 2, partly tested](https://developer.android.com/kotlin/multiplatform) | Room and DataStore are riskier on macOS | Documented |
-| [Swift export](https://kotlinlang.org/docs/native-swift-export.html) needs Kotlin 2.5, and Objective-C interop is advised below iOS 18 | We use Kotlin 2.4.21 and iOS 17 | Documented |
-| Kotlin 2.4.21 is [tested up to AGP 9.3.1 and Gradle 9.7.0](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html) | We use 9.5.1 and 9.9.2. An Android build with an early `shared` module passed in CI | Android confirmed, iOS to test |
-| [Intel Mac targets are deprecated](https://kotlinlang.org/docs/native-target-support.html) | A macOS app would be Apple silicon only | Documented |
+| [Swift export](https://kotlinlang.org/docs/native-swift-export.html) is in Beta and needs Kotlin 2.5, iOS 18 and macOS 15 | Sets our minimum versions. The two export styles can't be linked into the same app | Documented |
+| Swift export erases the type parameters of our own generic types | Keep generic types out of what Swift sees. `Flow`, `List`, `Set` and `Map` reportedly keep theirs | To test |
+| Kotlin 2.5.0 is [fully compatible up to Gradle 9.8.1](https://kotlinlang.org/docs/whatsnew25.html) | We use 9.9.2. An Android build with an early `shared` module passed on Kotlin 2.4.21, not yet on 2.5 | To test |
+| Kotlin 2.5 [drops Intel Macs](https://kotlinlang.org/docs/whatsnew25.html), as a target and for building | A macOS app would be Apple silicon only, and so would every Mac that builds the iOS app | Documented |
 
 ## Apple limits
 

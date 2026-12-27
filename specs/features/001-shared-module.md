@@ -5,10 +5,11 @@
 ## Purpose
 
 Prove the whole chain works before moving any real code: Kotlin compiles for Android and Apple
-platforms, Swift can call it, and CI checks both on every pull request.
+platforms, Swift can call it through Swift export, and CI checks both on every pull request.
 
 ## Scope
 
+- Kotlin upgraded from 2.4.21 to 2.5, in its own pull request before the rest.
 - A `shared` Kotlin module with one placeholder function and one test.
 - A SwiftUI app for iPhone and iPad that shows the text returned by that function.
 - An Xcode project generated from `iosApp/project.yml`.
@@ -20,26 +21,30 @@ Not in scope: moving existing Kotlin, IPtProxy, a macOS app, or using `shared` f
 
 | | Android | iOS and iPadOS |
 |---|---|---|
-| Minimum version | Android 8.0 (API 26), unchanged | 17 |
-| Receives `shared` as | A Gradle library, from feature 2 | A static framework built during each Xcode build |
+| Minimum version | Android 8.0 (API 26), unchanged | 18 |
+| Receives `shared` as | A Gradle library, from feature 2 | A Swift module built during each Xcode build |
 | Built on | Linux CI | macOS CI |
 
 ## Acceptance criteria
 
 1. No existing Kotlin source file changes.
-2. The Android app builds, and the existing lint checks pass.
+2. The Android app builds with Kotlin 2.5, and the existing lint checks pass.
 3. The same shared test passes on the JVM and on the iOS simulator.
 4. `xcodegen generate` followed by an Xcode build succeeds on a clean checkout, with no manual steps.
-5. The app supports iPhone and iPad, with iOS 17 as the minimum version.
-6. The app shows text that comes from Kotlin, not from Swift.
+5. The app supports iPhone and iPad, with iOS 18 as the minimum version.
+6. The app shows text that comes from Kotlin, not from Swift, through Swift export.
 7. `shared` also compiles for macOS on Apple silicon, and its test passes there. No macOS app is built.
 8. `.xcodeproj` is not committed.
 9. `iosApp/README.md` explains how to build the app.
 10. Findings, including any problem caused by our Gradle and AGP versions, are added to
     [platform-limits.md](../platform-limits.md).
 
-## Decision needed
+## Decisions needed
 
-Criterion 7 is a proposal (question A in [decisions.md](../decisions.md)). It catches iOS-only
-dependencies from the first day, and makes CI slightly slower. Approving this spec accepts it; to
-decline, ask for the criterion to be removed.
+Two criteria are proposals from [decisions.md](../decisions.md). Approving this spec accepts both; to
+decline one, ask for it to be changed.
+
+- **Criterion 6, Swift export (question B):** the reason for moving to iOS 18 and Kotlin 2.5. It is still
+  in Beta, so if it blocks us we fall back to Objective-C export and record why.
+- **Criterion 7, macOS (question A):** catches iOS-only dependencies from the first day, and makes CI
+  slightly slower.

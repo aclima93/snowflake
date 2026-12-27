@@ -8,8 +8,8 @@ Learning Kotlin is not a goal.
 
 ## Targets
 
-1. **iOS and iPadOS 17 or later**, in one app.
-2. **macOS**, if the first target goes well.
+1. **iOS and iPadOS 18 or later**, in one app.
+2. **macOS on Apple silicon**, if the first target goes well.
 
 Android keeps working throughout.
 
