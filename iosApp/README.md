@@ -25,8 +25,8 @@ The tests check that Swift can use the shared Kotlin code, and that no screen ch
 cd iosApp
 xcodegen generate
 xcodebuild test -project Snowflake.xcodeproj -scheme Snowflake \
-    -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
-    -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)' \
+    -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' \
+    -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5),OS=26.5' \
     CODE_SIGNING_ALLOWED=NO
 ```
 
