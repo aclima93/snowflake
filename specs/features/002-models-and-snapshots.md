@@ -1,6 +1,6 @@
 # 002: Models, utilities and snapshot tests
 
-**Status:** waiting for decisions
+**Status:** waiting for a decision
 
 ## Purpose
 
@@ -20,6 +20,7 @@ Delivered as two code pull requests.
 
 **2. Snapshot tests**
 
+- Use `swift-snapshot-testing`, in the test target only.
 - Snapshot the iOS screen on iPhone and iPad, in light and dark mode.
 - Run them in the existing macOS job, and offer the images as a download.
 
@@ -46,9 +47,8 @@ Not in scope: `DayStats`, which needs Room and `java.time` and moves with featur
 8. Snapshot tests add no second macOS job, and use only free standard runners.
 9. One documented command runs the same tests on a Mac.
 
-## Decisions needed
+## Decision needed
 
 Details are in [decisions.md](../decisions.md).
 
-- **G: Which snapshot tool?** Proposed: `swift-snapshot-testing`.
 - **H: Android snapshots too?** Proposed: later.

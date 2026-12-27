@@ -21,6 +21,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 12 | Swift calls Kotlin through Swift export | Closer to Swift than Objective-C export | Still in Beta and weak with generics. Objective-C export is the fallback |
 | 13 | Lint Swift with SwiftLint's default rules, only in `iosApp/` | The community's shared baseline, with no custom rules to maintain | Another tool to install and keep up to date |
 | 14 | Snapshot test the iOS app, in CI first and on the owner's Mac later | Shows the app in every pull request | Images must be updated whenever a screen changes on purpose |
+| 15 | Use `swift-snapshot-testing` for iOS snapshots | The owner asked for few dependencies, community support and recent updates. It is the usual choice for Swift, was released in October 2026, and the part we use depends only on Apple frameworks | Xcode still downloads two packages that other parts of it need, and snapshots must be compared on the same simulator |
 
 ## Open
 
@@ -30,6 +31,5 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | D | What bundle identifier? | `io.github.aclima93.snowflake` as a placeholder, or another | Before registering with Apple |
 | E | Which kind of macOS app? | Native SwiftUI, or the iPad app on Apple silicon Macs. IPtProxy has no Mac Catalyst build | Feature 10 |
 | F | Can a GPL-3.0 app go on the App Store? | Needs an answer from Bloco and possibly other copyright holders | Before any release |
-| G | Which snapshot tool? | **swift-snapshot-testing (proposed):** compares images and fails on changes, but adds a dependency and needs the same simulator every time. **Plain screenshots:** no dependency, but someone has to look at them | Feature 2 |
 | H | Android snapshots too? | **Later (proposed):** keeps this feature small; Google's Compose tool is still in alpha. **Now:** would also show whether moving code changes the Android screens | Feature 2 |
 | I | How do we use the Mac? | **Run the tests by command:** simple and safe. **Self-hosted GitHub runner:** automatic, but risky here, because pull requests to a public repository could run code on it | When the Mac is available |
