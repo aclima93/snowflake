@@ -113,6 +113,18 @@ android {
     room {
         schemaDirectory("$projectDir/schemas")
     }
+    testOptions {
+        screenshotTests.create("screenshotTest") {
+            engineVersion = libs.versions.composeScreenshot.get()
+            targetVariants.add("debug")
+
+            dependencies {
+                implementation(project.dependencies.platform(libs.androidx.compose.bom))
+                implementation(libs.androidx.compose.ui.tooling)
+                implementation(libs.compose.screenshot.validation)
+            }
+        }
+    }
     lint {
         disable += listOf(
             "MissingTranslation",
