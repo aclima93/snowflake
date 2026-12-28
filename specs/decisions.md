@@ -33,6 +33,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 24 | Shared code logs with Timber on Android and `NSLog` on Apple platforms, only in debug builds | No new dependency, and both platforms behave the same | Release builds leave no logs to help find a problem |
 | 25 | Use the SQLite that comes with Room's library on Apple platforms, as an experiment | It works on iOS and macOS today, and every device gets the same version | The app gets larger |
 | 26 | On iOS, save preferences and statistics only on the device, and keep them out of iCloud and computer backups | The data never leaves the device | Android's backup does include them, so on iOS a new or restored device starts from zero |
+| 27 | SwiftUI screens follow a view model through our own small `@Observable` Swift class, which reads Swift export's `StateFlow` | It is SwiftUI's native way to follow state, the view models stay shared in Kotlin, and there is no new dependency | A little Swift code to maintain |
 
 ## Open
 
@@ -41,4 +42,3 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | D | What bundle identifier? | `io.github.aclima93.snowflake` as a placeholder, or another | Before registering with Apple |
 | E | Which kind of macOS app? | Native SwiftUI, or the iPad app on Apple silicon Macs. IPtProxy has no Mac Catalyst build | Feature 10 |
 | F | Can a GPL-3.0 app go on the App Store? | Needs an answer from Bloco and possibly other copyright holders | Before any release |
-| M | How do SwiftUI screens follow a view model? | A small `@Observable` Swift class around Swift export's `StateFlow`, with the view models staying in Kotlin, or a library. A test already reads a Kotlin state from Swift | Feature 7 |

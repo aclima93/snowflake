@@ -42,7 +42,7 @@ These would apply to an app written entirely in Swift too.
 | An app can change its icon but not its name | The panic button's "Plants" disguise is only partly possible | To test |
 | iOS and macOS read battery state through different APIs | Charging detection can't be one shared Apple implementation | To test |
 
-## Library limits, on every platform
+## Limits on every platform
 
 | Limit | Effect here | Status |
 |---|---|---|
