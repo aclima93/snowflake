@@ -36,13 +36,15 @@ These would apply to an app written entirely in Swift too.
 
 | Limit | Effect here | Status |
 |---|---|---|
-| [iOS suspends apps in the background](https://developer.apple.com/videos/play/wwdc2025/227/) by default | The proxy stops when the user leaves the app | Documented |
+| [iOS suspends apps in the background](https://developer.apple.com/videos/play/wwdc2025/227/) by default | The proxy stops when the user leaves the app, until iOS starts a background task | Documented |
 | Longer [background tasks](https://developer.apple.com/documentation/backgroundtasks/bgprocessingtask) run only while the device is idle. iOS picks the time, can interrupt them, and ends them when the user picks up the device | Feature 11 can run the proxy for some time, often at night, but not all day or on a schedule | Documented |
+| iOS tries to run a background task within two days, and only if the app was used in the past week | People who enable Snowflake and forget the app stop helping | Documented in the iOS 26 SDK |
+| The simulator does not support background tasks | Feature 11 needs a real iPhone or iPad to test | Documented in the iOS 26 SDK |
 | [A VPN extension must not host a proxy server](https://developer.apple.com/documentation/technotes/tn3120-expected-use-cases-for-network-extension-packet-tunnel-providers) | Rules out the one kind of extension that can stay running | Documented |
-| No WorkManager equivalent that enforces Wi-Fi and charging rules on a running proxy | The app watches network and power itself | To test |
+| No WorkManager equivalent that enforces Wi-Fi and charging rules on a running proxy | The app watches network and power itself. The rules are shared Kotlin | Works in tests, not tried on a device yet |
 | No battery optimisation exemption to request | The Android prompt has no iOS version | To test |
 | An app can change its icon but not its name | The panic button's "Plants" disguise is only partly possible | To test |
-| iOS and macOS read battery state through different APIs | Charging detection can't be one shared Apple implementation | To test |
+| iOS and macOS read battery state through different APIs | The iOS app reads it in Swift and tells the shared code | Confirmed in code |
 
 ## Limits on every platform
 

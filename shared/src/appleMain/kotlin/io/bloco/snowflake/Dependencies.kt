@@ -3,6 +3,7 @@ package io.bloco.snowflake
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import io.bloco.snowflake.background.BackgroundScheduler
 import io.bloco.snowflake.background.ProxyRunner
 import io.bloco.snowflake.background.SnowflakeManager
 import io.bloco.snowflake.background.SnowflakeProxy
@@ -29,9 +30,11 @@ import okio.Path.Companion.toPath
 // Only one can use a data directory at a time
 class Dependencies(
     snowflakeProxy: SnowflakeProxy,
+    backgroundScheduler: BackgroundScheduler,
     dataDirectory: String,
 ) {
-    constructor(snowflakeProxy: SnowflakeProxy) : this(snowflakeProxy, defaultDataDirectory())
+    constructor(snowflakeProxy: SnowflakeProxy, backgroundScheduler: BackgroundScheduler) :
+        this(snowflakeProxy, backgroundScheduler, defaultDataDirectory())
 
     init {
         createDataDirectory(dataDirectory)
@@ -101,6 +104,7 @@ class Dependencies(
             getNetworkState = ::getNetworkState,
             start = snowflakeManager::start,
             stop = snowflakeManager::stop,
+            scheduler = backgroundScheduler,
         )
     }
 

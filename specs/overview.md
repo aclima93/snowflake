@@ -55,10 +55,10 @@ review once the owner has made its decisions and answered its questions.
 5. [Proxy control](features/005-proxy-control.md)
 6. [View models](features/006-view-models.md)
 7. [iOS home screen with a working proxy](features/007-ios-home-screen.md)
-8. Settings, statistics and about screens
+8. Settings, statistics and about screens, starting with settings
 9. Translations, Wi-Fi and charging rules
 10. macOS app
-11. Running in the background on iOS, planned right after feature 7
+11. [Running in the background on iOS](features/011-ios-background.md), built right after feature 7
 
 The order can change as we learn.
 

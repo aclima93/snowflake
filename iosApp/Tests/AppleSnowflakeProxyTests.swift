@@ -53,7 +53,11 @@ struct AppleSnowflakeProxyTests {
         // Not deleted afterwards, because Kotlin may still be using it. The system cleans this folder
         let directory = URL.temporaryDirectory.appending(path: UUID().uuidString)
         let proxy = FakeProxy()
-        let dependencies = Dependencies(snowflakeProxy: proxy, dataDirectory: directory.path())
+        let dependencies = Dependencies(
+            snowflakeProxy: proxy,
+            backgroundScheduler: FakeBackgroundScheduler(),
+            dataDirectory: directory.path()
+        )
         let manager = dependencies.snowflakeManager
         let viewModel = dependencies.homeViewModel()
 

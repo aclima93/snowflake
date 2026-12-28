@@ -74,8 +74,8 @@ struct HomeScreen: View {
     private var notice: some View {
         Label {
             Text("""
-            Snowflake only helps while this app is open and connected to Wi-Fi. \
-            It stops when you leave the app or lock the screen.
+            Keep this app open on Wi-Fi to help the most. \
+            When it is closed, iOS decides when Snowflake can run.
             """)
         } icon: {
             Image(systemName: "info.circle")

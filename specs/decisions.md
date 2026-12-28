@@ -41,6 +41,9 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 32 | Also run on iOS in the background, silently, when the system allows it, with an option for only while charging. Replaces decision 8 | Volunteers can help without keeping the app open | iOS chooses when and for how long, so it will run far less than on Android |
 | 33 | On Apple platforms, Low Data Mode counts as a metered network, even on Wi-Fi | People turn it on to use less data | The proxy does not run on a Wi-Fi network with it on, unless "Wi-Fi only" is off |
 | 34 | Until feature 11, the notice says: "Snowflake only helps while this app is open and connected to Wi-Fi. It stops when you leave the app or lock the screen." | Tells people what to expect | Has to change with feature 11 |
+| 35 | "Charging only" works on iOS as on Android: off by default, and also applied while the app is open | One meaning on every platform | On battery, iOS may run the proxy even less |
+| 36 | Build the iOS settings screen right after feature 11, which uses the default settings until then | Keeps each change small | "Charging only" can't be turned on until then |
+| 37 | With feature 11, the notice says: "Keep this app open on Wi-Fi to help the most. When it is closed, iOS decides when Snowflake can run." Replaces decision 34 | Tells people what they can do, without promising when iOS runs it | |
 
 ## Open
 

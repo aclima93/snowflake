@@ -1,5 +1,6 @@
 package io.bloco.snowflake
 
+import io.bloco.snowflake.background.BackgroundScheduler
 import io.bloco.snowflake.background.SnowflakeManager.State
 import io.bloco.snowflake.background.SnowflakeProxy
 import io.bloco.snowflake.background.SnowflakeProxyEvents
@@ -22,7 +23,7 @@ import kotlin.test.assertTrue
 class DependenciesTest {
     private val directory = NSTemporaryDirectory() + NSUUID().UUIDString
     private val proxy = FakeProxy()
-    private val dependencies = Dependencies(proxy, directory)
+    private val dependencies = Dependencies(proxy, FakeBackgroundScheduler, directory)
 
     @AfterTest
     fun deleteDirectory() {
@@ -75,4 +76,10 @@ class DependenciesTest {
             isRunning = false
         }
     }
+}
+
+private object FakeBackgroundScheduler : BackgroundScheduler {
+    override fun schedule(needsCharger: Boolean) = Unit
+
+    override fun cancel() = Unit
 }
