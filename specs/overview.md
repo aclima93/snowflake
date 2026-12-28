@@ -29,8 +29,8 @@ iOS and macOS share, and anything that can't work on both stays in the app.
 
 ## First version
 
-The proxy runs while the app is open, and in the background when iOS allows it. The user can turn it on and off, see connected clients and
-today's traffic, change settings, and see past statistics.
+The proxy runs while the app is open, and in the background when iOS allows it. The user can turn it on
+and off, see connected clients and today's traffic, change settings, and see past statistics.
 
 Not included: the panic button, a Control Center control and App Store release.
 
