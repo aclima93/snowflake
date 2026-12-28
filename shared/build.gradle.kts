@@ -68,14 +68,16 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.timber)
         }
+        appleMain.dependencies {
+            implementation(libs.ktor.client.darwin)
+            implementation(libs.ktor.content.negociation)
+            implementation(libs.sqlite.bundled)
+        }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.ktor.client.mock)
             implementation(libs.ktor.content.negociation)
-        }
-        appleTest.dependencies {
-            implementation(libs.sqlite.bundled)
         }
     }
 }

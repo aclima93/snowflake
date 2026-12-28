@@ -12,3 +12,9 @@ internal actual fun logWarning(
     message: String,
     error: Throwable?,
 ) = Timber.tag(tag).w(error, message)
+
+internal actual fun logError(
+    tag: String,
+    message: String,
+    error: Throwable,
+) = Timber.tag(tag).e(error, message)

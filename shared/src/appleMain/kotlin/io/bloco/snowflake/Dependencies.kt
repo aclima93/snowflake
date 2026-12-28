@@ -1,0 +1,121 @@
+package io.bloco.snowflake
+
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import io.bloco.snowflake.background.SnowflakeManager
+import io.bloco.snowflake.background.SnowflakeProxy
+import io.bloco.snowflake.data.AppDataStore
+import io.bloco.snowflake.data.FetchStunServers
+import io.bloco.snowflake.data.StatsStore
+import io.bloco.snowflake.data.database.AppDatabase
+import io.bloco.snowflake.domain.GetSnowflakeConfig
+import io.bloco.snowflake.domain.RefreshStunServers
+import io.bloco.snowflake.ui.home.HomeViewModel
+import io.bloco.snowflake.ui.settings.SettingsViewModel
+import io.bloco.snowflake.ui.stats.StatsViewModel
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.darwin.Darwin
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.serialization.json.Json
+import okio.Path.Companion.toPath
+
+// Creates the shared classes for Apple platforms, like Dependencies in the Android app.
+// Only one can use a data directory at a time
+class Dependencies(
+    snowflakeProxy: SnowflakeProxy,
+    dataDirectory: String,
+) {
+    constructor(snowflakeProxy: SnowflakeProxy) : this(snowflakeProxy, defaultDataDirectory())
+
+    init {
+        createDataDirectory(dataDirectory)
+    }
+
+    private val dataStore by lazy {
+        PreferenceDataStoreFactory.createWithPath { "$dataDirectory/preferences.preferences_pb".toPath() }
+    }
+    private val httpClient by lazy {
+        HttpClient(Darwin) {
+            install(ContentNegotiation) {
+                json(
+                    Json {
+                        isLenient = true
+                        ignoreUnknownKeys = true
+                    },
+                )
+            }
+        }
+    }
+    private val statsDao by lazy {
+        Room
+            .databaseBuilder<AppDatabase>("$dataDirectory/snowflake")
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+            .statsDao()
+    }
+
+    internal val appDataStore by lazy { AppDataStore { dataStore } }
+    internal val statsStore by lazy {
+        StatsStore(
+            getLastDayStats = statsDao::getLastDate,
+            updateStats = statsDao::insertOrUpdate,
+            getAllStats = statsDao::getAll,
+        )
+    }
+    private val getSnowflakeConfig by lazy {
+        GetSnowflakeConfig(
+            getCapacity = appDataStore::capacity,
+            getStunServers = appDataStore::stunServers,
+        )
+    }
+
+    val refreshStunServers by lazy {
+        RefreshStunServers(
+            fetchStunServers = FetchStunServers(::httpClient)::invoke,
+            getStunServersDate = appDataStore::stunServersDate,
+            setStunServersDate = appDataStore::setStunServersDate,
+            setStunServers = appDataStore::setStunServers,
+        )
+    }
+
+    val snowflakeManager by lazy {
+        SnowflakeManager(
+            snowflakeProxyProvider = { snowflakeProxy },
+            backgroundContext = Dispatchers.IO,
+            getSnowflakeConfig = getSnowflakeConfig::invoke,
+            storeStatsInstant = statsStore::incrementInstant,
+            storeClientConnection = statsStore::incrementConnections,
+        )
+    }
+
+    fun homeViewModel() =
+        HomeViewModel(
+            getSnowflakeState = snowflakeManager::state,
+            getAppConfig = appDataStore::appConfig,
+            setIsEnabled = appDataStore::setSnowflakeEnabled,
+            // Apple platforms have no battery optimization to turn off
+            isIgnoringBatteryOptimizations = { flowOf(true) },
+            getTodayStats = statsStore::today,
+        )
+
+    fun settingsViewModel() =
+        SettingsViewModel(
+            getAppConfig = appDataStore::appConfig,
+            getCapacity = appDataStore::capacity,
+            setBackground = appDataStore::setBackground,
+            setUnmeteredOnly = appDataStore::setUnmeteredOnly,
+            setChargingOnly = appDataStore::setChargingOnly,
+            setCapacity = appDataStore::setCapacity,
+        )
+
+    fun statsViewModel() =
+        StatsViewModel(
+            getAllStats = statsStore::all,
+        )
+}

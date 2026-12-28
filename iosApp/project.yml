@@ -7,6 +7,10 @@ packages:
   SnapshotTesting:
     url: https://github.com/pointfreeco/swift-snapshot-testing
     exactVersion: 1.19.7
+  # Same version as Android, in gradle/libs.versions.toml
+  IPtProxy:
+    url: https://github.com/tladesignz/IPtProxy
+    exactVersion: 5.9.0
 
 targets:
   Snowflake:
@@ -17,6 +21,8 @@ targets:
         - SnowflakeTests
     sources:
       - Sources
+    dependencies:
+      - package: IPtProxy
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.aclima93.snowflake

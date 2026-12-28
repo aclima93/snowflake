@@ -1,7 +1,7 @@
 # 006: View models
 
-**Status:** proposed in part. The owner asked for the code in the same pull request, so merging it approves both.
-The home view model waits for question C in [decisions.md](../decisions.md)
+**Status:** approved. All view models are shared. Using them from SwiftUI is question M in
+[decisions.md](../decisions.md)
 
 ## Purpose
 
@@ -10,12 +10,10 @@ Share what each screen shows and how it reacts, so the SwiftUI screens only draw
 ## Scope
 
 - Move `MainViewModel`, `SettingsViewModel` and `StatsViewModel` to `shared`, keeping their packages.
+  `HomeViewModel` follows in [proxy control](005-proxy-control.md).
 - `StatsViewModel` calculates days, months and years with `kotlinx-datetime`. The results don't change.
 
-Not in scope:
-
-- `HomeViewModel`. It shows the state of `SnowflakeManager`, which depends on who calls IPtProxy.
-- Using view models from SwiftUI, which is question M.
+Not in scope: using view models from SwiftUI, which is question M.
 
 ## Android vs iOS
 

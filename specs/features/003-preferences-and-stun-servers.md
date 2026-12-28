@@ -1,6 +1,6 @@
 # 003: Preferences and STUN servers
 
-**Status:** proposed. The owner asked for the code in the same pull request, so merging it approves both
+**Status:** approved and done on Android. [Proxy control](005-proxy-control.md) connects it on Apple platforms
 
 ## Purpose
 
@@ -14,16 +14,15 @@ Share how settings are saved, and how the list of STUN servers is fetched, saved
   still logs through Timber, with the same tags and messages. Apple platforms use `NSLog`.
 - Hide the classes that use DataStore or Ktor types from Swift.
 
-Not in scope: using them from the iOS app. That needs answers to questions J and L in
-[decisions.md](../decisions.md).
+Not in scope: using them from the iOS app.
 
 ## Android vs iOS
 
 | | Android | iOS and iPadOS |
 |---|---|---|
-| Preferences | DataStore, same file and keys as today | DataStore works, but where to save the file is open |
-| HTTP | Ktor with CIO, as today | CIO can't use HTTPS there. The Darwin engine works, but nothing uses it yet |
-| Logs | Timber, only in debug builds | `NSLog`, in every build until question J is answered |
+| Preferences | DataStore, same file and keys as today | DataStore, in a file that backups skip |
+| HTTP | Ktor with CIO, as today | CIO can't use HTTPS there. It uses the Darwin engine |
+| Logs | Timber, only in debug builds | `NSLog`, only in debug builds |
 
 ## Acceptance criteria
 

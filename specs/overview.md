@@ -52,7 +52,7 @@ review once the owner has made its decisions and answered its questions.
 2. [Models, utilities and snapshot tests](features/002-models-and-snapshots.md)
 3. [Preferences and STUN servers](features/003-preferences-and-stun-servers.md)
 4. [Statistics database](features/004-statistics-database.md)
-5. Proxy control
+5. [Proxy control](features/005-proxy-control.md)
 6. [View models](features/006-view-models.md)
 7. iOS home screen with a working proxy
 8. Settings, statistics and about screens
