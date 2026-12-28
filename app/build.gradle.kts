@@ -4,9 +4,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.room)
     alias(libs.plugins.ktlint)
 }
 
@@ -110,9 +107,6 @@ android {
         compose = true
         buildConfig = true
     }
-    room {
-        schemaDirectory("$projectDir/schemas")
-    }
     testOptions {
         screenshotTests.create("screenshotTest") {
             engineVersion = libs.versions.composeScreenshot.get()
@@ -149,7 +143,6 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.bundles.androidx)
     implementation(libs.bundles.app)
-    ksp(libs.bundles.ksp)
 
     testImplementation(libs.junit)
 

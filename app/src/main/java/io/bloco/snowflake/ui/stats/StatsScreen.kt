@@ -39,6 +39,8 @@ import io.bloco.snowflake.R
 import io.bloco.snowflake.models.DayStats
 import io.bloco.snowflake.ui.theme.SnowflakeTheme
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.datetime.toJavaLocalDate
+import kotlinx.datetime.toKotlinLocalDate
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -94,13 +96,13 @@ fun StatsScreen(
             modifier = Modifier.fillMaxSize(),
         ) {
             // Days
-            items(state.days, key = { it.date }) {
+            items(state.days, key = { it.date.toJavaLocalDate() }) {
                 Row {
                     StatsCell(
-                        if (it.date == LocalDate.now()) {
+                        if (it.date.toJavaLocalDate() == LocalDate.now()) {
                             stringResource(R.string.stats_today)
                         } else {
-                            it.date.format(dayFormatter)
+                            it.date.toJavaLocalDate().format(dayFormatter)
                         },
                         isLabel = true,
                     )
@@ -115,7 +117,7 @@ fun StatsScreen(
             if (state.months.size > 1) {
                 items(state.months, key = { "month_${it.date}" }) {
                     Row {
-                        StatsCell(it.date.format(monthFormatter), isLabel = true)
+                        StatsCell(it.date.toJavaLocalDate().format(monthFormatter), isLabel = true)
                         StatsCell(it.connections.toString())
                         StatsCell(it.inboundBytes.humanBytes())
                         StatsCell(it.outboundBytes.humanBytes())
@@ -128,7 +130,7 @@ fun StatsScreen(
             if (state.years.size > 1) {
                 items(state.years, key = { "year_${it.date.year}" }) {
                     Row {
-                        StatsCell(it.date.format(yearFormatter), isLabel = true)
+                        StatsCell(it.date.toJavaLocalDate().format(yearFormatter), isLabel = true)
                         StatsCell(it.connections.toString())
                         StatsCell(it.inboundBytes.humanBytes())
                         StatsCell(it.outboundBytes.humanBytes())
@@ -191,9 +193,9 @@ private fun StatsScreenPreview() {
     SnowflakeTheme {
         StatsScreen(
             state = StatsViewModel.State(
-                total = DayStats(LocalDate.now(), 100, 0, 1000, 1000),
+                total = DayStats(LocalDate.now().toKotlinLocalDate(), 100, 0, 1000, 1000),
                 days = persistentListOf(
-                    DayStats(LocalDate.now().minusDays(1), 2, 0, 1, 1),
+                    DayStats(LocalDate.now().minusDays(1).toKotlinLocalDate(), 2, 0, 1, 1),
                 ),
             ),
             goBack = {},

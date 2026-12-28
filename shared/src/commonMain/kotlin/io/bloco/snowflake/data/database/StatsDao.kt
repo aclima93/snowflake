@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface StatsDao {
     @Upsert
-    fun insertOrUpdate(dayStats: DayStats)
+    suspend fun insertOrUpdate(dayStats: DayStats)
 
     @Query("SELECT * FROM day_stats ORDER BY date DESC LIMIT 1")
     fun getLastDate(): Flow<DayStats?>

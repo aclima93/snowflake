@@ -1,5 +1,6 @@
 package io.bloco.snowflake.data
 
+import io.bloco.snowflake.common.now
 import io.bloco.snowflake.models.DayStats
 import io.bloco.snowflake.models.StatsInstant
 import kotlinx.coroutines.flow.Flow
@@ -7,7 +8,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
 
 class StatsStore(
     val updateStats: suspend (DayStats) -> Unit,

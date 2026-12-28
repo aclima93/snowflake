@@ -1,13 +1,12 @@
 package io.bloco.snowflake.data.database
 
 import androidx.room.TypeConverter
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import kotlinx.datetime.LocalDate
 
 class LocalDateConverter {
     @TypeConverter
     fun toLocalDate(days: String): LocalDate = LocalDate.parse(days)
 
     @TypeConverter
-    fun fromLocalDate(date: LocalDate): String = date.format(DateTimeFormatter.ISO_LOCAL_DATE)
+    fun fromLocalDate(date: LocalDate): String = date.toString()
 }

@@ -3,6 +3,7 @@ package io.bloco.snowflake.ui.stats
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.bloco.snowflake.common.now
 import io.bloco.snowflake.models.DayStats
 import io.bloco.snowflake.models.sum
 import kotlinx.collections.immutable.ImmutableList
@@ -14,7 +15,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
-import java.time.LocalDate
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
 
 class StatsViewModel(
     getAllStats: () -> Flow<List<DayStats>>,
@@ -33,19 +36,19 @@ class StatsViewModel(
         val today = LocalDate.now()
         val firstDate = stats.firstOrNull()?.date ?: today
         val days = (0.until(LAST_N_DAYS))
-            .map { today.minusDays(it) }
+            .map { today.minus(it, DateTimeUnit.DAY) }
             .filter { it >= firstDate }
             .map { day -> stats.firstOrNull { it.date == day } ?: DayStats(date = day) }
             .toPersistentList()
         val months = stats
-            .filter { it.date >= today.withDayOfMonth(1).minusMonths(LAST_N_MONTHS) }
-            .groupBy { it.date.withDayOfMonth(1) }
+            .filter { it.date >= today.firstOfMonth().minus(LAST_N_MONTHS, DateTimeUnit.MONTH) }
+            .groupBy { it.date.firstOfMonth() }
             .map { (month, stats) ->
                 (stats.sum() ?: DayStats()).copy(date = month)
             }.sortedByDescending { it.date }
             .toPersistentList()
         val years = stats
-            .groupBy { it.date.withDayOfYear(1) }
+            .groupBy { LocalDate(it.date.year, 1, 1) }
             .map { (year, stats) ->
                 (stats.sum() ?: DayStats()).copy(date = year)
             }.sortedByDescending { it.date }
@@ -57,6 +60,8 @@ class StatsViewModel(
             total = stats.sum() ?: DayStats(),
         )
     }
+
+    private fun LocalDate.firstOfMonth() = LocalDate(year, month, 1)
 
     @Immutable
     data class State(

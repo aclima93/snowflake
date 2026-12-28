@@ -24,7 +24,9 @@ import io.bloco.snowflake.ui.stats.StatsScreen
 import io.bloco.snowflake.ui.stats.StatsViewModel
 import io.bloco.snowflake.ui.theme.SnowflakeTheme
 import kotlinx.collections.immutable.persistentListOf
-import java.time.LocalDate
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
 
 @Preview(name = "light", locale = "en", device = "id:pixel_9")
 @Preview(name = "dark", locale = "en", device = "id:pixel_9", uiMode = UI_MODE_NIGHT_YES)
@@ -81,7 +83,7 @@ fun Stats() =
         StatsScreen(
             state = StatsViewModel.State(
                 total = day.copy(connections = 100),
-                days = persistentListOf(day, day.copy(date = day.date.minusDays(1), connections = 5)),
+                days = persistentListOf(day, day.copy(date = day.date.minus(1, DateTimeUnit.DAY), connections = 5)),
             ),
             goBack = {},
         )
@@ -136,7 +138,7 @@ private fun config(isEnabled: Boolean) =
 // A fixed past date, so the snapshots don't change from one day to the next
 private val day =
     DayStats(
-        date = LocalDate.of(2026, 1, 15),
+        date = LocalDate(2026, 1, 15),
         connections = 12,
         inboundBytes = 1_234_000,
         outboundBytes = 653_682_000,

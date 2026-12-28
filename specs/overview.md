@@ -50,10 +50,10 @@ review once the owner has made its decisions and answered its questions.
 
 1. [Shared module and app shell](features/001-shared-module.md)
 2. [Models, utilities and snapshot tests](features/002-models-and-snapshots.md)
-3. Preferences and STUN servers
-4. Statistics database
+3. [Preferences and STUN servers](features/003-preferences-and-stun-servers.md)
+4. [Statistics database](features/004-statistics-database.md)
 5. Proxy control
-6. View models
+6. [View models](features/006-view-models.md)
 7. iOS home screen with a working proxy
 8. Settings, statistics and about screens
 9. Translations, Wi-Fi and charging rules

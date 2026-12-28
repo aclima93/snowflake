@@ -38,3 +38,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | D | What bundle identifier? | `io.github.aclima93.snowflake` as a placeholder, or another | Before registering with Apple |
 | E | Which kind of macOS app? | Native SwiftUI, or the iPad app on Apple silicon Macs. IPtProxy has no Mac Catalyst build | Feature 10 |
 | F | Can a GPL-3.0 app go on the App Store? | Needs an answer from Bloco and possibly other copyright holders | Before any release |
+| J | How should shared code log? | **Keep it as it is**, with Timber on Android and `NSLog` on Apple platforms, which also logs in release builds. Or a **multiplatform library**: one more dependency, replaces Timber | Feature 5 |
+| K | Which SQLite on Apple platforms? | **The one bundled in Room's library**: works today, makes the app larger. **The system's**: smaller, but does not link yet | Using statistics on iOS |
+| L | How does the iOS app create the shared classes? | Where to save preferences and statistics, and whether iCloud backs them up. For HTTP, only Ktor's Darwin engine worked in our test | Using settings or statistics on iOS |
+| M | How do SwiftUI screens follow a view model? | A small Swift wrapper around Swift export's `StateFlow`, or a library | Feature 7 |
