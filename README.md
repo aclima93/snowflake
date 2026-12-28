@@ -19,13 +19,13 @@ Android app is usable today. The [specs](specs/overview.md) explain the plan.
 
 | | Android | iOS and iPadOS | macOS |
 |---|---|---|---|
-| App | Available | Early shell, does nothing useful yet | Not started |
+| App | Available | Home screen only, in development | Not started |
 | Minimum version | Android 8.0 | 18 | To be decided |
-| Run a Snowflake proxy | Yes | Planned, while the app is open | Not started |
-| Keep running in the background | Yes | Not planned for the first version | To be decided |
+| Run a Snowflake proxy | Yes | Yes, while the app is open | Not started |
+| Keep running in the background | Yes | Planned, only when iOS allows it | To be decided |
 | Limit how many people to help | Yes | Planned | Not started |
-| Run only on Wi-Fi or while charging | Yes | Planned | Not started |
-| Statistics | Yes | Planned | Not started |
+| Run only on Wi-Fi or while charging | Yes | Always only on Wi-Fi for now. Charging and settings are planned | Not started |
+| Statistics | Yes | Today's only. The rest is planned | Not started |
 | Settings and statistics included in device backups | Yes, in the Google account's backup | No, by design. They stay on the device | To be decided |
 | Translations | Yes | Planned | Not started |
 | Quick Settings tile | Yes | Not planned for the first version | To be decided |

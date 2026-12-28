@@ -29,10 +29,10 @@ iOS and macOS share, and anything that can't work on both stays in the app.
 
 ## First version
 
-The proxy runs only while the app is open. The user can turn it on and off, see connected clients and
+The proxy runs while the app is open, and in the background when iOS allows it. The user can turn it on and off, see connected clients and
 today's traffic, change settings, and see past statistics.
 
-Not included: running in the background, the panic button, a Control Center control and App Store release.
+Not included: the panic button, a Control Center control and App Store release.
 
 ## How we work
 
@@ -54,10 +54,11 @@ review once the owner has made its decisions and answered its questions.
 4. [Statistics database](features/004-statistics-database.md)
 5. [Proxy control](features/005-proxy-control.md)
 6. [View models](features/006-view-models.md)
-7. iOS home screen with a working proxy
+7. [iOS home screen with a working proxy](features/007-ios-home-screen.md)
 8. Settings, statistics and about screens
 9. Translations, Wi-Fi and charging rules
 10. macOS app
+11. Running in the background on iOS, planned right after feature 7
 
 The order can change as we learn.
 

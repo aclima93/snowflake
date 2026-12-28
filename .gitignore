@@ -11,5 +11,6 @@ app/release
 
 # Xcode (the project is generated from iosApp/project.yml)
 iosApp/*.xcodeproj
+iosApp/Info.plist
 iosApp/build
 xcuserdata

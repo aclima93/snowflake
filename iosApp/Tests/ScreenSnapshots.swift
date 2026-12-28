@@ -1,3 +1,4 @@
+import Shared
 import SnapshotTesting
 import SwiftUI
 import Testing
@@ -8,8 +9,31 @@ import Testing
 @Suite(.serialized)
 struct ScreenSnapshots {
     @Test(arguments: [ColorScheme.light, .dark])
-    func content(colorScheme: ColorScheme) {
-        assertScreen(ContentView(), colorScheme: colorScheme)
+    func homeStopped(colorScheme: ColorScheme) {
+        let stopped = background.SnowflakeManager.State.Stopped.shared
+        assertScreen(home(isEnabled: false, state: stopped, connections: 12), colorScheme: colorScheme)
+    }
+
+    @Test(arguments: [ColorScheme.light, .dark])
+    func homeRunning(colorScheme: ColorScheme) {
+        let running = background.SnowflakeManager.State.Running(clientsConnected: 2)
+        assertScreen(home(isEnabled: true, state: running, connections: 3), colorScheme: colorScheme)
+    }
+
+    // The same values as in the Android snapshots
+    private func home(isEnabled: Bool, state: any background.SnowflakeManager.State, connections: Int64) -> some View {
+        let config = models.AppConfig(isEnabled: isEnabled, background: true, unmeteredOnly: true, chargingOnly: false)
+        let stats = models.DayStats(
+            date: ExportedKotlinPackages.kotlinx.datetime.LocalDate(year: 2026, month: 1, day: 15),
+            connections: connections,
+            failedConnections: 0,
+            inboundBytes: 1_234_000,
+            outboundBytes: 653_682_000
+        )
+        return HomeScreen(
+            state: .init(snowflakeState: state, config: config, stats: stats, isIgnoringBatteryOptimizations: true),
+            onEnabledChange: { _ in }
+        )
     }
 
     private func assertScreen(
@@ -23,7 +47,8 @@ struct ScreenSnapshots {
         let style: UIUserInterfaceStyle = colorScheme == .dark ? .dark : .light
 
         assertSnapshot(
-            of: UIHostingController(rootView: screen),
+            of: UIHostingController(rootView: screen.environment(\.locale, Locale(identifier: "en_US"))),
+            // The locale is fixed, so numbers look the same on every Mac
             // The key window is needed to draw system materials. Small color differences between Macs are ignored
             as: .image(
                 drawHierarchyInKeyWindow: true,

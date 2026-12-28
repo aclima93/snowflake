@@ -3,6 +3,7 @@ package io.bloco.snowflake
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import io.bloco.snowflake.background.ProxyRunner
 import io.bloco.snowflake.background.SnowflakeManager
 import io.bloco.snowflake.background.SnowflakeProxy
 import io.bloco.snowflake.data.AppDataStore
@@ -91,6 +92,15 @@ class Dependencies(
             getSnowflakeConfig = getSnowflakeConfig::invoke,
             storeStatsInstant = statsStore::incrementInstant,
             storeClientConnection = statsStore::incrementConnections,
+        )
+    }
+
+    val proxyRunner by lazy {
+        ProxyRunner(
+            getAppConfig = appDataStore::appConfig,
+            getNetworkState = ::getNetworkState,
+            start = snowflakeManager::start,
+            stop = snowflakeManager::stop,
         )
     }
 
