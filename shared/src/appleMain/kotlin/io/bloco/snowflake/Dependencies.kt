@@ -1,6 +1,7 @@
 package io.bloco.snowflake
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import io.bloco.snowflake.background.BackgroundScheduler
@@ -22,6 +23,7 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.serialization.json.Json
 import okio.Path.Companion.toPath
@@ -127,6 +129,9 @@ class Dependencies(
             setChargingOnly = appDataStore::setChargingOnly,
             setCapacity = appDataStore::setCapacity,
         )
+
+    // Android does this by itself when the user leaves the screen
+    fun close(viewModel: SettingsViewModel) = viewModel.viewModelScope.cancel()
 
     fun statsViewModel() =
         StatsViewModel(

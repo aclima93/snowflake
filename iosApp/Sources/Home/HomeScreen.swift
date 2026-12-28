@@ -4,6 +4,7 @@ import SwiftUI
 struct HomeScreen: View {
     let state: ui.home.HomeViewModel.State
     let onEnabledChange: (Bool) -> Void
+    let openSettings: () -> Void
 
     private var isEnabled: Bool { state.config?.isEnabled == true }
 
@@ -22,10 +23,7 @@ struct HomeScreen: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Image(.logo)
-                .foregroundStyle(Theme.primary)
-                .accessibilityLabel(Text(verbatim: "Snowflake"))
-                .padding(.vertical, 16)
+            header
 
             Spacer()
 
@@ -52,10 +50,27 @@ struct HomeScreen: View {
             HomeStats(state: state)
 
             if isEnabled {
-                notice
+                HomeNotice(config: state.config)
             }
         }
         .padding(16)
+    }
+
+    private var header: some View {
+        HStack {
+            Image(.logo)
+                .foregroundStyle(Theme.primary)
+                .accessibilityLabel(Text(verbatim: "Snowflake"))
+            Spacer()
+            Button(action: openSettings) {
+                Image(systemName: "gearshape")
+                    .font(.title2)
+                    .foregroundStyle(Theme.text)
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel("Settings")
+        }
+        .padding(.vertical, 4)
     }
 
     private var enabledToggle: some View {
@@ -69,21 +84,5 @@ struct HomeScreen: View {
         .padding(.vertical, 40)
         .background(isEnabled ? Theme.enabledCard : Theme.disabledCard, in: .rect(cornerRadius: 20))
         .sensoryFeedback(.selection, trigger: isEnabled)
-    }
-
-    private var notice: some View {
-        Label {
-            Text("""
-            Keep this app open on Wi-Fi to help the most. \
-            When it is closed, iOS decides when Snowflake can run.
-            """)
-        } icon: {
-            Image(systemName: "info.circle")
-        }
-        .font(.app(14, relativeTo: .subheadline))
-        .foregroundStyle(Theme.onNotice)
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.notice, in: .rect(cornerRadius: 20))
     }
 }

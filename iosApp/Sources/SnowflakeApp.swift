@@ -33,16 +33,22 @@ struct SnowflakeApp: App {
 private struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var model = AppModel.shared
+    @State private var settings: SettingsModel?
 
     var body: some View {
-        HomeScreen(state: model.home.value, onEnabledChange: model.setEnabled)
-            .onChange(of: scenePhase, initial: true) {
-                model.setOpen(scenePhase != .background)
-            }
-            // Locking the screen stops the proxy, until iOS runs it in the background
-            .onChange(of: model.isProxyActive, initial: true) {
-                UIApplication.shared.isIdleTimerDisabled = model.isProxyActive
-            }
-            .task { await model.refreshStunServers() }
+        HomeScreen(
+            state: model.home.value,
+            onEnabledChange: model.setEnabled,
+            openSettings: { settings = model.makeSettings() }
+        )
+        .sheet(item: $settings) { SettingsSheet(model: $0) }
+        .onChange(of: scenePhase, initial: true) {
+            model.setOpen(scenePhase != .background)
+        }
+        // Locking the screen stops the proxy, until iOS runs it in the background
+        .onChange(of: model.isProxyActive, initial: true) {
+            UIApplication.shared.isIdleTimerDisabled = model.isProxyActive
+        }
+        .task { await model.refreshStunServers() }
     }
 }
