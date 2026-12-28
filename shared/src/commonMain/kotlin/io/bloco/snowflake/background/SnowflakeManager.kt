@@ -1,8 +1,8 @@
 package io.bloco.snowflake.background
 
-import IPtProxy.SnowflakeClientEvents
-import IPtProxy.SnowflakeProxy
 import io.bloco.snowflake.common.convertToBytes
+import io.bloco.snowflake.common.logError
+import io.bloco.snowflake.common.logInfo
 import io.bloco.snowflake.models.SnowflakeConfig
 import io.bloco.snowflake.models.StatsInstant
 import kotlinx.coroutines.CoroutineScope
@@ -17,7 +17,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 import kotlin.time.ComparableTimeMark
 import kotlin.time.Duration
@@ -53,9 +52,7 @@ class SnowflakeManager(
                     return@withContext
                 }
 
-                snowflakeProxy.applyConfig(getSnowflakeConfig().first())
-                snowflakeProxy.clientEvents = clientEvents
-                snowflakeProxy.start()
+                snowflakeProxy.start(getSnowflakeConfig().first(), clientEvents)
                 _state.value = State.Running()
             }
         }
@@ -80,32 +77,20 @@ class SnowflakeManager(
         return (RESTART_COOLDOWN - elapsed).coerceAtLeast(Duration.ZERO)
     }
 
-    private fun SnowflakeProxy.applyConfig(config: SnowflakeConfig) {
-        capacity = config.capacity.value
-        brokerUrl = config.brokerUrl
-        relayUrl = config.relayUrl
-        stunServer = config.stunServer
-        natProbeUrl = config.natProbeUrl
-        pollInterval = config.pollInterval.inWholeSeconds
-        summaryInterval = config.summaryInterval.inWholeSeconds
-        proxyTypeIdentifier = config.proxyTypeIdentifier
-        covertDTLSConfig = config.covertDTLSConfig
-    }
-
     private inline fun onClientEvent(
         name: String,
         block: () -> Unit = {},
     ) {
-        Timber.i("connected")
+        logInfo(TAG, "connected")
         try {
             block()
         } catch (t: Throwable) {
-            Timber.e(t, "SnowflakeClientEvents.%s threw", name)
+            logError(TAG, "SnowflakeClientEvents.$name threw", t)
         }
     }
 
     private val clientEvents =
-        object : SnowflakeClientEvents {
+        object : SnowflakeProxyEvents {
             override fun connected() =
                 onClientEvent("connected") {
                     _state.update {
@@ -153,7 +138,8 @@ class SnowflakeManager(
                     )
                 }
 
-                Timber.i(
+                logInfo(
+                    TAG,
                     """
                     connectionCount = $connectionCount
                     failedConnectionCount = $failedConnectionCount
@@ -180,6 +166,8 @@ class SnowflakeManager(
     }
 
     companion object {
+        private const val TAG = "SnowflakeManager"
+
         // Avoid a potential snowflake library issue with quick start/stops
         private val RESTART_COOLDOWN = 30.seconds
     }

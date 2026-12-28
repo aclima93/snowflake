@@ -29,16 +29,16 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 20 | Don't tell Compose that the shared models are stable, unless a screen turns out to be slow | No extra configuration for a problem nobody has seen | Some Android screens may redraw more often, and we have not measured it |
 | 21 | Take iOS snapshots on real iPhone and iPad simulators | The iPad layout is the real one, not an iPhone drawing at iPad size | CI has to start two simulators, and the images only match those models |
 | 22 | Ignore color differences of up to 2% per pixel in iOS snapshots | Two Macs can draw the same screen slightly differently | A very subtle color change can go unnoticed. Can be stricter once CI has compared the images |
+| 23 | Swift calls IPtProxy on Apple platforms, through a Kotlin interface | The Android and Apple versions of the library are separate, so shared code can't import one for both. This keeps the build simple and the logic shared | A small class in Swift, and one in the Android app |
+| 24 | Shared code logs with Timber on Android and `NSLog` on Apple platforms, only in debug builds | No new dependency, and both platforms behave the same | Release builds leave no logs to help find a problem |
+| 25 | Use the SQLite that comes with Room's library on Apple platforms, as an experiment | It works on iOS and macOS today, and every device gets the same version | The app gets larger |
+| 26 | On iOS, save preferences and statistics only on the device, and keep them out of iCloud and computer backups | The data never leaves the device | Android's backup does include them, so on iOS a new or restored device starts from zero |
+| 27 | SwiftUI screens follow a view model through our own small `@Observable` Swift class, which reads Swift export's `StateFlow` | It is SwiftUI's native way to follow state, the view models stay shared in Kotlin, and there is no new dependency | A little Swift code to maintain |
 
 ## Open
 
 | | Question | Options | Needed by |
 |---|---|---|---|
-| C | Who calls IPtProxy on Apple platforms? | **Swift**, through a Kotlin interface. **Kotlin**, by importing the library directly: more shared code, more build setup | Feature 5 |
 | D | What bundle identifier? | `io.github.aclima93.snowflake` as a placeholder, or another | Before registering with Apple |
 | E | Which kind of macOS app? | Native SwiftUI, or the iPad app on Apple silicon Macs. IPtProxy has no Mac Catalyst build | Feature 10 |
 | F | Can a GPL-3.0 app go on the App Store? | Needs an answer from Bloco and possibly other copyright holders | Before any release |
-| J | How should shared code log? | **Keep it as it is**, with Timber on Android and `NSLog` on Apple platforms, which also logs in release builds. Or a **multiplatform library**: one more dependency, replaces Timber | Feature 5 |
-| K | Which SQLite on Apple platforms? | **The one bundled in Room's library**: works today, makes the app larger. **The system's**: smaller, but does not link yet | Using statistics on iOS |
-| L | How does the iOS app create the shared classes? | Where to save preferences and statistics, and whether iCloud backs them up. For HTTP, only Ktor's Darwin engine worked in our test | Using settings or statistics on iOS |
-| M | How do SwiftUI screens follow a view model? | A small Swift wrapper around Swift export's `StateFlow`, or a library | Feature 7 |

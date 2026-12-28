@@ -10,3 +10,9 @@ internal expect fun logWarning(
     message: String,
     error: Throwable? = null,
 )
+
+internal expect fun logError(
+    tag: String,
+    message: String,
+    error: Throwable,
+)

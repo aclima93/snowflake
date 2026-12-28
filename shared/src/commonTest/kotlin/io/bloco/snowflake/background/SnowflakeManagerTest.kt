@@ -1,0 +1,133 @@
+package io.bloco.snowflake.background
+
+import io.bloco.snowflake.background.SnowflakeManager.State
+import io.bloco.snowflake.models.Capacity
+import io.bloco.snowflake.models.SnowflakeConfig
+import io.bloco.snowflake.models.StatsInstant
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.testTimeSource
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+
+class SnowflakeManagerTest {
+    private val proxy = FakeProxy()
+    private val config = SnowflakeConfig(Capacity.Specific(2))
+    private val savedStats = mutableListOf<StatsInstant>()
+    private var savedConnections = 0
+
+    @Test
+    fun startsAndStopsTheProxy() =
+        runTest {
+            val manager = manager()
+            assertEquals(State.Stopped, manager.state.value)
+
+            manager.start()
+            assertEquals(State.Running(), manager.state.value)
+            assertEquals(config, proxy.config)
+
+            manager.stop()
+            assertEquals(State.Stopped, manager.state.value)
+            assertFalse(proxy.isRunning)
+        }
+
+    @Test
+    fun waitsThirtySecondsBeforeStartingAgain() =
+        runTest {
+            val manager = manager()
+            manager.start()
+            manager.stop()
+
+            launch { manager.start() }
+            advanceTimeBy(29.seconds)
+            assertEquals(State.Starting, manager.state.value)
+            assertFalse(proxy.isRunning)
+
+            advanceTimeBy(1.seconds)
+            runCurrent()
+            assertEquals(State.Running(), manager.state.value)
+            assertTrue(proxy.isRunning)
+        }
+
+    @Test
+    fun staysStoppedWhenStoppedWhileWaiting() =
+        runTest {
+            val manager = manager()
+            manager.start()
+            manager.stop()
+
+            launch { manager.start() }
+            runCurrent()
+            manager.stop()
+            advanceTimeBy(60.seconds)
+
+            assertEquals(State.Stopped, manager.state.value)
+            assertFalse(proxy.isRunning)
+        }
+
+    @Test
+    fun countsClients() =
+        runTest {
+            val manager = manager()
+            manager.start()
+
+            proxy.events.connected()
+            proxy.events.connected()
+            proxy.events.disconnected("pt")
+            assertEquals(State.Running(clientsConnected = 1), manager.state.value)
+            assertEquals(2, savedConnections)
+
+            proxy.events.disconnected(null)
+            proxy.events.disconnected(null)
+            assertEquals(State.Running(clientsConnected = 0), manager.state.value)
+        }
+
+    @Test
+    fun savesTrafficInBytesAndIgnoresEmptyReports() =
+        runTest {
+            manager().start()
+
+            proxy.events.stats(1, 2, 3, 4, "KB", "MB", 10)
+            proxy.events.stats(0, 0, 0, 0, "KB", "KB", 10)
+            proxy.events.stats(1, 2, 3, 4, "KB", "MB", 0)
+
+            assertEquals(listOf(StatsInstant(2, 3 * 1024, 4 * 1024 * 1024)), savedStats.toList())
+        }
+
+    private fun TestScope.manager() =
+        SnowflakeManager(
+            snowflakeProxyProvider = { proxy },
+            backgroundContext = UnconfinedTestDispatcher(testScheduler),
+            getSnowflakeConfig = { flowOf(config) },
+            storeStatsInstant = { savedStats += it },
+            storeClientConnection = { savedConnections++ },
+            timeSource = testTimeSource,
+        )
+
+    private class FakeProxy : SnowflakeProxy {
+        override var isRunning = false
+        var config: SnowflakeConfig? = null
+        lateinit var events: SnowflakeProxyEvents
+
+        override fun start(
+            config: SnowflakeConfig,
+            events: SnowflakeProxyEvents,
+        ) {
+            isRunning = true
+            this.config = config
+            this.events = events
+        }
+
+        override fun stop() {
+            isRunning = false
+        }
+    }
+}

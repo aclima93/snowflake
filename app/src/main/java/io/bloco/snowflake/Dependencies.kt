@@ -1,6 +1,5 @@
 package io.bloco.snowflake
 
-import IPtProxy.SnowflakeProxy
 import android.app.Application
 import android.content.Context
 import android.os.PowerManager
@@ -10,6 +9,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
 import androidx.work.WorkManager
+import io.bloco.snowflake.background.AndroidSnowflakeProxy
 import io.bloco.snowflake.background.BatteryOptimization
 import io.bloco.snowflake.background.ConfigureWorkers
 import io.bloco.snowflake.background.SnowflakeManager
@@ -74,7 +74,7 @@ class Dependencies(
 
     val batteryOptimization by lazy { BatteryOptimization(powerManager, app) }
     val configureWorkers by lazy { ConfigureWorkers(workManager) }
-    private val snowflakeProxy: SnowflakeProxy by lazy { SnowflakeProxy() }
+    private val snowflakeProxy by lazy { AndroidSnowflakeProxy() }
 
     val snowflakeManager by lazy {
         SnowflakeManager(
