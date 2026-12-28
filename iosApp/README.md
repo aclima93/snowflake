@@ -40,8 +40,17 @@ dark mode. Use exactly these simulators, because the images depend on them:
 
 | iOS | iPhone | iPad | Checked in |
 |---|---|---|---|
-| 26.5, with Xcode 26.6 | iPhone 17 Pro | iPad Pro 11-inch (M5) | The Mac, CI to follow |
-| 18 and 27 | Not recorded yet | Not recorded yet | |
+| 26.5 | iPhone 17 Pro | iPad Pro 11-inch (M5) | CI and the Mac |
+| 18.6 | iPhone 16 Pro | iPad Pro 11-inch (M4) | The Mac |
+| 27 | Not recorded yet | Not recorded yet | |
+
+All of them use Xcode 26.6. To test on iOS 18.6, install it with [xcodes](https://github.com/XcodesOrg/xcodes)
+(`xcodes runtimes install "iOS 18.6"`) and use its simulators in the command above:
+
+```sh
+    -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=18.6' \
+    -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M4),OS=18.6' \
+```
 
 After changing a screen on purpose, put `TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all` before `xcodebuild` to
 record new images. That run always fails. Look at the images, then run the tests again without it.
