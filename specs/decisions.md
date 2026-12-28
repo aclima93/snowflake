@@ -34,6 +34,13 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 25 | Use the SQLite that comes with Room's library on Apple platforms, as an experiment | It works on iOS and macOS today, and every device gets the same version | The app gets larger |
 | 26 | On iOS, save preferences and statistics only on the device, and keep them out of iCloud and computer backups | The data never leaves the device | Android's backup does include them, so on iOS a new or restored device starts from zero |
 | 27 | SwiftUI screens follow a view model through our own small `@Observable` Swift class, which reads Swift export's `StateFlow` | It is SwiftUI's native way to follow state, the view models stay shared in Kotlin, and there is no new dependency | A little Swift code to maintain |
+| 28 | The iOS home screen has the parts, order and colors of the Android one, with Apple's own controls | Recognizable as the same app, and familiar to iPhone users | Two sets of screens to keep alike |
+| 29 | Until feature 11, stop the proxy when the user leaves the iOS app, start it again when they return, and explain it on the screen | iOS suspends the app anyway, so clients get a clean stop | Volunteers help only while they look at the app |
+| 30 | Keep the screen on while the proxy is active | Locking the device stops the proxy. Orbot does the same in its volunteer mode | Uses more battery |
+| 31 | Show the buttons for settings, statistics and about only once those screens exist | No buttons that do nothing | The first version can't change settings |
+| 32 | Also run on iOS in the background, silently, when the system allows it, with an option for only while charging. Replaces decision 8 | Volunteers can help without keeping the app open | iOS chooses when and for how long, so it will run far less than on Android |
+| 33 | On Apple platforms, Low Data Mode counts as a metered network, even on Wi-Fi | People turn it on to use less data | The proxy does not run on a Wi-Fi network with it on, unless "Wi-Fi only" is off |
+| 34 | Until feature 11, the notice says: "Snowflake only helps while this app is open and connected to Wi-Fi. It stops when you leave the app or lock the screen." | Tells people what to expect | Has to change with feature 11 |
 
 ## Open
 

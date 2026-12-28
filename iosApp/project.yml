@@ -21,6 +21,13 @@ targets:
         - SnowflakeTests
     sources:
       - Sources
+      # The Android app's font
+      - path: ../app/src/main/res/font/hepta_slab_variable_font.ttf
+        buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        UIAppFonts: [hepta_slab_variable_font.ttf]
     dependencies:
       - package: IPtProxy
     settings:
@@ -36,6 +43,8 @@ targets:
         # The shared module has no Intel simulator target
         "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
         TARGETED_DEVICE_FAMILY: "1,2"
+        # There is no app icon yet
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
     preBuildScripts:
       - name: Build shared Kotlin code
         basedOnDependencyAnalysis: false

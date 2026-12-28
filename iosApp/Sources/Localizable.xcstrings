@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%d persons" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%d person" } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%d persons" } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

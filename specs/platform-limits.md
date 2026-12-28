@@ -37,6 +37,8 @@ These would apply to an app written entirely in Swift too.
 | Limit | Effect here | Status |
 |---|---|---|
 | [iOS suspends apps in the background](https://developer.apple.com/videos/play/wwdc2025/227/) by default | The proxy stops when the user leaves the app | Documented |
+| Longer [background tasks](https://developer.apple.com/documentation/backgroundtasks/bgprocessingtask) run only while the device is idle. iOS picks the time, can interrupt them, and ends them when the user picks up the device | Feature 11 can run the proxy for some time, often at night, but not all day or on a schedule | Documented |
+| [A VPN extension must not host a proxy server](https://developer.apple.com/documentation/technotes/tn3120-expected-use-cases-for-network-extension-packet-tunnel-providers) | Rules out the one kind of extension that can stay running | Documented |
 | No WorkManager equivalent that enforces Wi-Fi and charging rules on a running proxy | The app watches network and power itself | To test |
 | No battery optimisation exemption to request | The Android prompt has no iOS version | To test |
 | An app can change its icon but not its name | The panic button's "Plants" disguise is only partly possible | To test |
