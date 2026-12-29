@@ -49,6 +49,10 @@ final class AppModel {
         SettingsModel(dependencies: dependencies)
     }
 
+    func makeStats() -> StatsModel {
+        StatsModel(dependencies: dependencies)
+    }
+
     func setOpen(_ isOpen: Bool) {
         proxyRunner.setAppOpen(value: isOpen)
     }

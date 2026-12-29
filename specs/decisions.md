@@ -48,6 +48,9 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 39 | iOS keeps the Android texts wherever possible. In settings, only the one that names Android changes | Parity between platforms | "Unmetered network" is not a common term on iOS |
 | 40 | The iOS home notice mentions only the conditions that are on in settings | A fixed text would be wrong for some settings | More variants to translate |
 | 41 | Warn in settings when "Background App Refresh" is off for the app, with a button to turn it on | Without it, "Run in the background" silently does nothing | |
+| 42 | iOS statistics columns are as wide as their content, and text shrinks only when it can't fit | SwiftUI has no sliding text, and sliding text is harder to read | Very large text sizes are not fully respected on an iPhone |
+| 43 | VoiceOver reads the iOS statistics one row at a time | On its own, a number doesn't say what it counts | Differs from Android, where TalkBack reads each cell |
+| 44 | No hardcoded texts on iOS. Each one is a key in `Localizable.xcstrings`, with Android's name for the same text | Keys fail the build when missing, and shared names let iOS reuse Android's translations later | Until then, the English texts exist in both apps |
 
 ## Open
 

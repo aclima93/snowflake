@@ -4,6 +4,7 @@ import SwiftUI
 struct HomeScreen: View {
     let state: ui.home.HomeViewModel.State
     let onEnabledChange: (Bool) -> Void
+    let openStats: () -> Void
     let openSettings: () -> Void
 
     private var isEnabled: Bool { state.config?.isEnabled == true }
@@ -29,9 +30,7 @@ struct HomeScreen: View {
 
             Spacer()
 
-            Text(isEnabled
-                ? "Snowflake is Active. You’re helping bypass censorship."
-                : "Enable Snowflake. Help others bypass censorship.")
+            Text(isEnabled ? .snowflakeEnabled : .snowflakeDisabled)
                 .font(.app(24, relativeTo: .title2, weight: .semibold))
                 .foregroundStyle(Theme.primary)
 
@@ -62,22 +61,31 @@ struct HomeScreen: View {
         HStack {
             Image(.logo)
                 .foregroundStyle(Theme.primary)
-                .accessibilityLabel(Text(verbatim: "Snowflake"))
+                .accessibilityLabel(Text(.appName))
             Spacer()
-            Button(action: openSettings) {
-                Image(systemName: "gearshape")
-                    .font(.title2)
-                    .foregroundStyle(Theme.text)
-                    .frame(width: 44, height: 44)
-            }
-            .accessibilityLabel("Settings")
+            headerButton(.stats, icon: "chart.bar", action: openStats)
+            headerButton(.settings, icon: "gearshape", action: openSettings)
         }
         .padding(.vertical, 4)
     }
 
+    private func headerButton(
+        _ label: LocalizedStringResource,
+        icon: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.title2)
+                .foregroundStyle(Theme.text)
+                .frame(width: 44, height: 44)
+        }
+        .accessibilityLabel(label)
+    }
+
     private var enabledToggle: some View {
         Toggle(isOn: Binding(get: { isEnabled }, set: onEnabledChange)) {
-            Text(isEnabled ? "Enabled" : "Disabled")
+            Text(isEnabled ? .enabled : .disabled)
                 .font(.app(16, relativeTo: .headline, weight: .semibold))
                 .foregroundStyle(isEnabled ? Theme.onEnabledCard : Theme.text)
         }

@@ -89,6 +89,24 @@ struct AppModelTests {
         try await wait { !model.isProxyActive }
     }
 
+    @Test(.timeLimit(.minutes(1)))
+    func statisticsUpdateWhileOpen() async throws {
+        let model = makeModel()
+        let stats = model.makeStats()
+        try await wait { stats.table.total != nil }
+        #expect(stats.table.days.map(\.connections) == [0])
+
+        model.setOpen(true)
+        model.setEnabled(true)
+        try await wait { proxy.isRunning }
+        proxy.events?.connected()
+        try await wait { stats.table.total?.connections == 1 }
+        #expect(stats.table.days.map(\.connections) == [1])
+
+        model.setEnabled(false)
+        try await wait { !model.isProxyActive }
+    }
+
     private func makeModel() -> AppModel {
         let dependencies = Dependencies(
             snowflakeProxy: proxy,
