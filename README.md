@@ -25,7 +25,7 @@ Android app is usable today. The [specs](specs/overview.md) explain the plan.
 | Keep running in the background | Yes | Only when iOS allows it. In development, not tried on a device yet | To be decided |
 | Limit how many people to help | Yes | Yes | Not started |
 | Run only on Wi-Fi or while charging | Yes | Yes | Not started |
-| Statistics | Yes | Today's only. The rest is planned | Not started |
+| Statistics | Yes | Yes | Not started |
 | Settings and statistics included in device backups | Yes, in the Google account's backup | No, by design. They stay on the device | To be decided |
 | Translations | Yes | Planned | Not started |
 | Quick Settings tile | Yes | Not planned for the first version | To be decided |

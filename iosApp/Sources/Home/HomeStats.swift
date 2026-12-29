@@ -9,11 +9,11 @@ struct HomeStats: View {
         Grid(horizontalSpacing: 2, verticalSpacing: 2) {
             GridRow {
                 clients
-                cell(title: "Connections", text: "\(state.stats.connections) today")
+                cell(title: .snowflakeStatsConnections, text: today("\(state.stats.connections)"))
             }
             GridRow {
-                cell(title: "Received", text: "\(size(state.stats.inboundBytes)) today")
-                cell(title: "Sent", text: "\(size(state.stats.outboundBytes)) today")
+                cell(title: .snowflakeStatsInbound, text: today(state.stats.inboundBytes.formattedAsBytes(locale)))
+                cell(title: .snowflakeStatsOutbound, text: today(state.stats.outboundBytes.formattedAsBytes(locale)))
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -22,25 +22,29 @@ struct HomeStats: View {
     @ViewBuilder private var clients: some View {
         switch state.snowflakeState.sealedType() {
         case .stopped:
-            cell(title: "Stopped")
+            cell(title: .snowflakeStopped)
         case .starting:
-            cell(title: "Starting…")
+            cell(title: .snowflakeStarting)
         case .running(let running):
             if running.value.clientsConnected > 0 {
-                cell(title: "Helping", text: "\(running.value.clientsConnected) persons")
+                cell(title: .snowflakeHelping, text: Text(.persons(Int(running.value.clientsConnected))))
             } else {
-                cell(text: "Looking for someone to help…")
+                cell(text: Text(.snowflakeLookingToHelp))
             }
         }
     }
 
-    private func cell(title: LocalizedStringKey? = nil, text: LocalizedStringKey? = nil) -> some View {
+    private func today(_ value: String) -> Text {
+        Text(verbatim: "\(value) ") + Text(.todayAfterValue)
+    }
+
+    private func cell(title: LocalizedStringResource? = nil, text: Text? = nil) -> some View {
         VStack(spacing: 4) {
             if let title {
                 Text(title).font(.app(14, relativeTo: .subheadline, weight: .semibold))
             }
             if let text {
-                Text(text).font(.app(14, relativeTo: .subheadline))
+                text.font(.app(14, relativeTo: .subheadline))
             }
         }
         .multilineTextAlignment(.center)
@@ -49,9 +53,5 @@ struct HomeStats: View {
         .frame(maxWidth: .infinity, minHeight: 72, maxHeight: .infinity)
         .background(Theme.cell, in: .rect(cornerRadius: 8))
         .accessibilityElement(children: .combine)
-    }
-
-    private func size(_ bytes: Int64) -> String {
-        bytes.formatted(.byteCount(style: .file, spellsOutZero: false).locale(locale))
     }
 }

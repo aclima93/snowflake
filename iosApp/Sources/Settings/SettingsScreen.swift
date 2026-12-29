@@ -17,14 +17,14 @@ struct SettingsScreen: View {
             Form {
                 background
                 SettingsSwitch(
-                    title: "Unmetered network only",
-                    context: "Only run if connected to an unmetered network like WiFi",
+                    title: .settingsUnmetered,
+                    context: .settingsUnmeteredContext,
                     isOn: state.config?.unmeteredOnly == true,
                     onChange: { onEvent(ViewModel.Event.UnmeteredOnlyChange(value: $0)) }
                 )
                 SettingsSwitch(
-                    title: "Charging only",
-                    context: "Only run if the device battery is charging",
+                    title: .settingsCharging,
+                    context: .settingsChargingContext,
                     isOn: state.config?.chargingOnly == true,
                     onChange: { onEvent(ViewModel.Event.ChargingOnlyChange(value: $0)) }
                 )
@@ -35,10 +35,10 @@ struct SettingsScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close", systemImage: "xmark", action: close)
+                    Button(.close, systemImage: "xmark", action: close)
                 }
                 ToolbarItem(placement: .principal) {
-                    Text("Settings")
+                    Text(.settings)
                         .font(.app(20, relativeTo: .headline, weight: .semibold))
                         .accessibilityAddTraits(.isHeader)
                 }
@@ -49,19 +49,19 @@ struct SettingsScreen: View {
 
     @ViewBuilder private var background: some View {
         SettingsSwitch(
-            title: "Run in the background",
-            context: "We’ll ask iOS to start the app in the background",
+            title: .settingsBackground,
+            context: .settingsBackgroundContext,
             isOn: isBackgroundOn,
             onChange: { onEvent(ViewModel.Event.BackgroundChange(value: $0)) }
         )
         if isBackgroundOn, isBackgroundRefreshOff {
             Section {
                 Label(
-                    "Background App Refresh is off, so iOS won’t start the app",
+                    .settingsBackgroundRefreshOff,
                     systemImage: "exclamationmark.triangle"
                 )
                 .foregroundStyle(Theme.onNotice)
-                Button("Open Settings", action: openSystemSettings)
+                Button(.settingsOpenSystem, action: openSystemSettings)
             }
             .font(.app(14, relativeTo: .subheadline))
             .listRowBackground(Theme.notice)
@@ -70,8 +70,8 @@ struct SettingsScreen: View {
 }
 
 private struct SettingsSwitch: View {
-    let title: LocalizedStringKey
-    let context: LocalizedStringKey
+    let title: LocalizedStringResource
+    let context: LocalizedStringResource
     let isOn: Bool
     let onChange: (Bool) -> Void
 
@@ -104,18 +104,18 @@ private struct CapacitySetting: View {
     private var text: Text {
         guard let value = state.capacity?.value else { return Text(verbatim: "") }
         return value == 0
-            ? Text("Help an unlimited number of persons")
-            : Text("Help \(value) persons at the same time")
+            ? Text(.settingsCapacityUnlimited)
+            : Text(.settingsCapacitySpecific(Int(value)))
     }
 
     var body: some View {
         Section {
             VStack(alignment: .leading, spacing: 8) {
-                Text("How many people to help at the same time")
+                Text(.settingsCapacity)
                     .font(.app(16, relativeTo: .headline, weight: .semibold))
                     .accessibilityHidden(true)
                 Slider(value: Binding(get: { position }, set: select), in: Self.positions, step: 1) {
-                    Text("How many people to help at the same time")
+                    Text(.settingsCapacity)
                 }
                 .accessibilityValue(text)
                 .sensoryFeedback(.selection, trigger: position)
@@ -125,7 +125,7 @@ private struct CapacitySetting: View {
             VStack(alignment: .trailing, spacing: 4) {
                 text.font(.app(14, relativeTo: .subheadline)).accessibilityHidden(true)
                 if state.capacityWasChanged {
-                    Text("Changes only apply on service restart").font(.app(12, relativeTo: .caption))
+                    Text(.settingsCapacityWarning).font(.app(12, relativeTo: .caption))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .trailing)

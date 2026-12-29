@@ -47,6 +47,9 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         # Otherwise a build for an iPhone draws images differently on an iPad, and snapshots fail
         ENABLE_ONLY_ACTIVE_RESOURCES: NO
+        # Every text is a key in Localizable.xcstrings. A key that doesn't exist fails the build
+        STRING_CATALOG_GENERATE_SYMBOLS: YES
+        SWIFT_EMIT_LOC_STRINGS: NO
         # There is no app icon yet
         ASSETCATALOG_COMPILER_APPICON_NAME: ""
     preBuildScripts:

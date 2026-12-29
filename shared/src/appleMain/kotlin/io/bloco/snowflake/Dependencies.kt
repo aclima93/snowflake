@@ -1,6 +1,7 @@
 package io.bloco.snowflake
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
@@ -131,7 +132,7 @@ class Dependencies(
         )
 
     // Android does this by itself when the user leaves the screen
-    fun close(viewModel: SettingsViewModel) = viewModel.viewModelScope.cancel()
+    fun close(viewModel: ViewModel) = viewModel.viewModelScope.cancel()
 
     fun statsViewModel() =
         StatsViewModel(
