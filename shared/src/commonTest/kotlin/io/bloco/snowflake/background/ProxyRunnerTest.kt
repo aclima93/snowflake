@@ -2,6 +2,7 @@ package io.bloco.snowflake.background
 
 import io.bloco.snowflake.models.AppConfig
 import io.bloco.snowflake.models.NetworkState
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -10,11 +11,14 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class ProxyRunnerTest {
     private val config = MutableStateFlow(config(isEnabled = true))
     private val network = MutableStateFlow(NetworkState.NotMetered)
     private val calls = mutableListOf<String>()
+    private val requests = mutableListOf<String>()
 
     @Test
     fun runsOnlyWhileTheAppIsOpen() =
@@ -88,13 +92,128 @@ class ProxyRunnerTest {
             assertCalls("cancelled", "stop")
         }
 
-    private fun TestScope.runner(start: suspend () -> Unit = { calls += "start" }): ProxyRunner {
+    @Test
+    fun chargingOnlyAlsoAppliesWhileTheAppIsOpen() =
+        runTest {
+            config.value = config(chargingOnly = true)
+            val runner = runner()
+            runner.setAppOpen(true)
+            assertCalls("stop")
+
+            runner.setCharging(true)
+            assertCalls("start")
+
+            runner.setCharging(false)
+            assertCalls("stop")
+        }
+
+    @Test
+    fun asksForBackgroundRunsWhileBothSettingsAreOn() =
+        runTest {
+            runner()
+            assertEquals(listOf("schedule"), requests())
+
+            config.value = config(chargingOnly = true)
+            assertEquals(listOf("schedule charging"), requests())
+
+            config.value = config(background = false)
+            assertEquals(listOf("cancel"), requests())
+
+            config.value = config(isEnabled = false)
+            assertEquals(listOf("cancel"), requests())
+        }
+
+    @Test
+    fun aBackgroundRunAsksForTheNextOneAndEndsWithTheRules() =
+        runTest {
+            val runner = runner()
+            assertCalls("stop")
+            requests()
+
+            val run = launch { runner.runInBackground() }
+            assertCalls("start")
+            assertEquals(listOf("schedule"), requests())
+            assertTrue(run.isActive)
+
+            network.value = NetworkState.Metered
+            assertCalls("stop")
+            assertTrue(run.isCompleted)
+
+            network.value = NetworkState.NotMetered
+            assertCalls()
+        }
+
+    @Test
+    fun aCancelledBackgroundRunEndsOnlyAfterTheProxyStops() =
+        runTest {
+            var canStop = CompletableDeferred(Unit)
+            val runner = runner(stop = {
+                canStop.await()
+                calls += "stop"
+            })
+            assertCalls("stop")
+
+            val run = launch { runner.runInBackground() }
+            assertCalls("start")
+
+            canStop = CompletableDeferred()
+            run.cancel()
+            assertCalls()
+            assertFalse(run.isCompleted)
+
+            canStop.complete(Unit)
+            assertCalls("stop")
+            assertTrue(run.isCompleted)
+        }
+
+    @Test
+    fun aBackgroundRunGivesUpWhenTheRulesNeverAllowIt() =
+        runTest {
+            network.value = NetworkState.None
+            val runner = runner()
+            assertCalls("stop")
+
+            runner.runInBackground()
+            assertCalls()
+        }
+
+    @Test
+    fun openingTheAppDuringABackgroundRunKeepsTheProxyRunning() =
+        runTest {
+            val runner = runner()
+            assertCalls("stop")
+            val run = launch { runner.runInBackground() }
+            assertCalls("start")
+
+            runner.setAppOpen(true)
+            run.cancel()
+            assertCalls()
+            assertTrue(run.isCompleted)
+
+            runner.setAppOpen(false)
+            assertCalls("stop")
+        }
+
+    private fun TestScope.runner(
+        start: suspend () -> Unit = { calls += "start" },
+        stop: suspend () -> Unit = { calls += "stop" },
+    ): ProxyRunner {
         val runner =
             ProxyRunner(
                 getAppConfig = { config },
                 getNetworkState = { network },
                 start = start,
-                stop = { calls += "stop" },
+                stop = stop,
+                scheduler =
+                    object : BackgroundScheduler {
+                        override fun schedule(needsCharger: Boolean) {
+                            requests += if (needsCharger) "schedule charging" else "schedule"
+                        }
+
+                        override fun cancel() {
+                            requests += "cancel"
+                        }
+                    },
             )
         backgroundScope.launch { runner.run() }
         return runner
@@ -106,8 +225,15 @@ class ProxyRunnerTest {
         calls.clear()
     }
 
+    private fun TestScope.requests(): List<String> {
+        runCurrent()
+        return requests.toList().also { requests.clear() }
+    }
+
     private fun config(
-        isEnabled: Boolean,
+        isEnabled: Boolean = true,
+        background: Boolean = true,
         unmeteredOnly: Boolean = true,
-    ) = AppConfig(isEnabled, background = true, unmeteredOnly = unmeteredOnly, chargingOnly = false)
+        chargingOnly: Boolean = false,
+    ) = AppConfig(isEnabled, background, unmeteredOnly, chargingOnly)
 }

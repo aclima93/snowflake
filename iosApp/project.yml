@@ -28,6 +28,8 @@ targets:
       path: Info.plist
       properties:
         UIAppFonts: [hepta_slab_variable_font.ttf]
+        UIBackgroundModes: [processing]
+        BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).proxy]
     dependencies:
       - package: IPtProxy
     settings:
