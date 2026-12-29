@@ -13,6 +13,9 @@ enum Theme {
     static let notice = color(light: 0xDAE4E6, dark: 0x3F484A)
     static let onNotice = color(light: 0x3F484A, dark: 0xBEC8CA)
 
+    // Only for colors, as on Android. Everything else changes at the usual speed
+    static let enabledAnimation = Animation.easeInOut(duration: 1.5)
+
     private static func color(light: UInt32, dark: UInt32) -> Color {
         Color(uiColor: UIColor { UIColor(hex: $0.userInterfaceStyle == .dark ? dark : light) })
     }
