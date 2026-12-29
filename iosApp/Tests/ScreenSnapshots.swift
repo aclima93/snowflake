@@ -100,9 +100,20 @@ struct ScreenSnapshots {
                 perceptualPrecision: 0.98,
                 size: UIScreen.main.bounds.size,
                 traits: UITraitCollection(userInterfaceStyle: style)
-            ),
+            ).comparingSavedImages,
             named: "iOS\(version)-\(model)-\(colorScheme)",
             testName: String(testName.prefix { $0 != "(" })
         )
+    }
+}
+
+private extension Snapshotting where Format == UIImage {
+    // An image in memory can hold colors that a PNG can't, so without this small differences look like big ones
+    var comparingSavedImages: Snapshotting {
+        Snapshotting(pathExtension: pathExtension, diffing: diffing, asyncSnapshot: { value in
+            snapshot(value).map { image in
+                image.pngData().flatMap { UIImage(data: $0, scale: image.scale) } ?? image
+            }
+        })
     }
 }
