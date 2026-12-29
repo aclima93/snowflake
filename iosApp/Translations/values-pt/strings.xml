@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_background_context">Pediremos ao iOS para correr o aplicativo em segundo plano</string>
+    <string name="about_text4">Não. Se quiser contornar a censura, precisa de baixar um aplicativo com suporte para o Tor como o Onion Browser ou o Orbot e selecionar Snowflake nas configurações do aplicativo.</string>
+    <string name="home_notice_open">Mantenha esta app aberta para ajudar ao máximo.</string>
+    <string name="home_notice_open_wifi">Mantenha esta app aberta e ligada ao Wi-Fi para ajudar ao máximo.</string>
+    <string name="home_notice_open_charging">Mantenha esta app aberta e o dispositivo a carregar para ajudar ao máximo.</string>
+    <string name="home_notice_open_wifi_charging">Mantenha esta app aberta, com Wi-Fi e a carregar, para ajudar ao máximo.</string>
+    <string name="home_notice_closed_background">Quando está fechada, é o iOS que decide quando o Snowflake pode correr.</string>
+    <string name="home_notice_closed_stops">O Snowflake para quando a app é fechada.</string>
+    <string name="settings_background_refresh_off">A “Atualização em segundo plano” está desligada, por isso o iOS não vai abrir a app</string>
+    <string name="settings_open_system">Abrir Definições</string>
+    <string name="stats_row">%1$s, %2$s, %3$s recebidos, %4$s enviados</string>
+    <plurals name="stats_connections_count">
+        <item quantity="one">%d ligação</item>
+        <item quantity="many">%d de ligações</item>
+        <item quantity="other">%d ligações</item>
+    </plurals>
+</resources>

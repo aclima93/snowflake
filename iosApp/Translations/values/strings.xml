@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- These two replace Android's texts -->
+    <string name="settings_background_context">We’ll ask iOS to start the app in the background</string>
+    <string name="about_text4">No. If you want to circumvent censorship, you need to download a Tor-powered app such as Onion Browser or Orbot and select Snowflake on the app’s settings.</string>
+
+    <!-- Home screen notice. One of the home_notice_open texts, then one of the home_notice_closed ones -->
+    <string name="home_notice_open">Keep this app open to help the most.</string>
+    <string name="home_notice_open_wifi">Keep this app open on Wi-Fi to help the most.</string>
+    <string name="home_notice_open_charging">Keep this app open while charging to help the most.</string>
+    <string name="home_notice_open_wifi_charging">Keep this app open on Wi-Fi while charging to help the most.</string>
+    <string name="home_notice_closed_background">When it is closed, iOS decides when Snowflake can run.</string>
+    <string name="home_notice_closed_stops">It stops when you close the app.</string>
+
+    <!-- Background App Refresh is a setting of iOS. The button opens this app's page in the Settings app -->
+    <string name="settings_background_refresh_off">Background App Refresh is off, so iOS won’t start the app</string>
+    <string name="settings_open_system">Open Settings</string>
+
+    <!-- VoiceOver reads a row of the statistics: day, stats_connections_count, amount received, amount sent -->
+    <string name="stats_row">%1$s, %2$s, %3$s received, %4$s sent</string>
+    <plurals name="stats_connections_count">
+        <item quantity="one">%d connection</item>
+        <item quantity="other">%d connections</item>
+    </plurals>
+</resources>

@@ -53,6 +53,9 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 44 | No hardcoded texts on iOS. Each one is a key in `Localizable.xcstrings`, with Android's name for the same text | Keys fail the build when missing, and shared names let iOS reuse Android's translations later | Until then, the English texts exist in both apps |
 | 45 | The iOS about screen names Onion Browser instead of Tor Browser | There is no Tor Browser for iOS, and people could find a fake one | One text can't reuse Android's translations as they are |
 | 46 | The iOS about screen keeps "Bloco, an Android studio" | It describes Bloco, not this app | It can read oddly on an iPhone |
+| 47 | `Localizable.xcstrings` is generated from Android's `strings.xml` files and not committed | Nobody translates a text twice, and changes from Weblate don't fail CI | New texts go in a `strings.xml`, and not in Xcode's own editor |
+| 48 | Texts that only iOS has go in `iosApp/Translations`, in Android's format. Portuguese comes first | Weblate can translate them too, once Bloco adds the files | Most languages show these texts in English at first |
+| 49 | iOS has the same languages as Android, Persian included | Same app on both platforms | Most of the app is in English in Persian for now |
 
 ## Open
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_background_context">iOS がアプリをバックグラウンドで起動するようにします</string>
+    <string name="about_text4">いいえ。検閲を回避したい場合は、Onion Browser や Orbot などの Tor 搭載アプリをダウンロードし、アプリの設定で Snowflake を選択する必要があります。</string>
+</resources>

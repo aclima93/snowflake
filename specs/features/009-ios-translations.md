@@ -1,6 +1,6 @@
 # 009: iOS translations
 
-**Status:** waiting for the owner's decisions
+**Status:** in development. The owner settled its decisions (47 to 49)
 
 ## Purpose
 
@@ -19,15 +19,13 @@ Show the iOS app in the same languages as the Android app, without anyone transl
 ## Scope
 
 - Android's files stay the only place for the texts that both apps share, English included.
-- A small script turns them into `Localizable.xcstrings`. It converts plurals, placeholders and escaped characters, and
-  uses English where a translation is missing. Without that, iOS shows the name of the key.
+- A small script, `iosApp/generate_texts.py`, turns them into `Localizable.xcstrings`. It converts plurals,
+  placeholders and escaped characters, and uses English where a translation is missing. Without that, iOS shows the
+  name of the key.
 - The texts that only iOS has go in `iosApp/Translations`, in Android's format, so Weblate can translate them too. A
   text there replaces Android's text with the same name. Two need that: `settings_background_context`, which says "iOS"
   instead of "Android", and `about_text4`, which names Onion Browser (decision 45).
 - The Swift code does not change, because the names of the texts stay the same.
-
-A trial of the script already works: the app builds with all 10 languages, no English text changed, and the home screen
-appears correctly in Portuguese, German and Japanese, and in Persian with English where a translation is missing.
 
 Not in scope: new languages, better translations of existing texts, the App Store page, and any change to Android.
 
@@ -40,15 +38,14 @@ Not in scope: new languages, better translations of existing texts, the App Stor
 | Portuguese | One translation, `pt`, for Portugal and Brazil | Same |
 | Persian | The layout goes from right to left | Same, without extra code |
 
-## Open questions
+## Decisions
 
-1. **Is the generated file committed?** Recommended: no. XcodeGen runs the script, and CI and developers already run
-   XcodeGen before building. If it were committed, every change from Weblate would fail CI until someone ran the script.
-   The cost is that new texts go in a `strings.xml`, and not in Xcode's own editor.
-2. **Who translates the texts that only iOS has?** Recommended: the Portuguese ones are written now and reviewed by the
-   owner. The other languages show English until volunteers translate them, which needs Bloco to add the new files to
-   Weblate. The two texts that replace Android's reuse its translations, with only the names changed.
-3. **Is Persian included?** Recommended: yes, as on Android, even though most of the app is in English for now.
+- XcodeGen runs the script, and the generated file is not committed (decision 47). Changes from Weblate reach iOS on
+  their own.
+- The texts that only iOS has are in Portuguese, reviewed by the owner. Other languages show English until volunteers
+  translate them, which needs Bloco to add `iosApp/Translations` to Weblate (decision 48). The two texts that replace
+  Android's reuse its translations, with only the names changed.
+- Persian is included, as on Android (decision 49).
 
 ## Acceptance criteria
 
