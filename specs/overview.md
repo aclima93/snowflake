@@ -57,7 +57,7 @@ review once the owner has made its decisions and answered its questions.
 7. [iOS home screen with a working proxy](features/007-ios-home-screen.md)
 8. [Settings](features/008-ios-settings.md), [statistics](features/008-ios-statistics.md) and
    [about](features/008-ios-about.md) screens
-9. Translations, Wi-Fi and charging rules
+9. [Translations](features/009-ios-translations.md)
 10. macOS app
 11. [Running in the background on iOS](features/011-ios-background.md), built right after feature 7
 
