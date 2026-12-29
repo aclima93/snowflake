@@ -34,6 +34,11 @@ struct ScreenSnapshots {
         assertScreen(screen, colorScheme: colorScheme)
     }
 
+    @Test(arguments: [ColorScheme.light, .dark])
+    func about(colorScheme: ColorScheme) {
+        assertScreen(AboutScreen(close: {}), colorScheme: colorScheme)
+    }
+
     // More rows than the Android snapshot, which has no months or years
     @Test(arguments: [ColorScheme.light, .dark])
     func statistics(colorScheme: ColorScheme) {
@@ -70,6 +75,7 @@ struct ScreenSnapshots {
         return HomeScreen(
             state: .init(snowflakeState: state, config: config, stats: stats, isIgnoringBatteryOptimizations: true),
             onEnabledChange: { _ in },
+            openAbout: {},
             openStats: {},
             openSettings: {}
         )

@@ -19,10 +19,10 @@ Android app is usable today. The [specs](specs/overview.md) explain the plan.
 
 | | Android | iOS and iPadOS | macOS |
 |---|---|---|---|
-| App | Available | Home and settings screens, in development | Not started |
+| App | Available | All of Android's screens, in development | Not started |
 | Minimum version | Android 8.0 | 18 | To be decided |
 | Run a Snowflake proxy | Yes | Yes | Not started |
-| Keep running in the background | Yes | Only when iOS allows it. In development, not tried on a device yet | To be decided |
+| Keep running in the background | Yes | Only when iOS allows it, about 5 minutes at a time on the first iPad tried | To be decided |
 | Limit how many people to help | Yes | Yes | Not started |
 | Run only on Wi-Fi or while charging | Yes | Yes | Not started |
 | Statistics | Yes | Yes | Not started |

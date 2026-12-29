@@ -4,6 +4,7 @@ import SwiftUI
 struct HomeScreen: View {
     let state: ui.home.HomeViewModel.State
     let onEnabledChange: (Bool) -> Void
+    let openAbout: () -> Void
     let openStats: () -> Void
     let openSettings: () -> Void
 
@@ -30,9 +31,13 @@ struct HomeScreen: View {
 
             Spacer()
 
-            Text(isEnabled ? .snowflakeEnabled : .snowflakeDisabled)
-                .font(.app(24, relativeTo: .title2, weight: .semibold))
-                .foregroundStyle(Theme.primary)
+            Button(action: openAbout) {
+                Text(isEnabled ? .snowflakeEnabled : .snowflakeDisabled)
+                    .font(.app(24, relativeTo: .title2, weight: .semibold))
+                    .foregroundStyle(Theme.primary)
+                    .multilineTextAlignment(.leading)
+            }
+            .buttonStyle(.plain)
 
             enabledToggle
 
@@ -63,6 +68,7 @@ struct HomeScreen: View {
                 .foregroundStyle(Theme.primary)
                 .accessibilityLabel(Text(.appName))
             Spacer()
+            headerButton(.about, icon: "info.circle", action: openAbout)
             headerButton(.stats, icon: "chart.bar", action: openStats)
             headerButton(.settings, icon: "gearshape", action: openSettings)
         }

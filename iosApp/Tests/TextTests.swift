@@ -12,6 +12,11 @@ struct TextTests {
         #expect(String(localized: .statsConnectionsCount(12)) == "12 connections")
     }
 
+    @Test func aboutLinksToTheSnowflakeSite() {
+        let links = AttributedString.withLinks(.aboutText2).runs.compactMap(\.link)
+        #expect(links == [URL(string: "https://snowflake.torproject.org")])
+    }
+
     @Test func statisticsRowNamesItsNumbers() {
         let row = LocalizedStringResource.statsRow("Today", "12 connections", "1.2 MB", "653.7 MB")
         #expect(String(localized: row) == "Today, 12 connections, 1.2 MB received, 653.7 MB sent")
