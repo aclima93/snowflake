@@ -55,10 +55,15 @@ review once the owner has made its decisions and answered its questions.
 5. [Proxy control](features/005-proxy-control.md)
 6. [View models](features/006-view-models.md)
 7. [iOS home screen with a working proxy](features/007-ios-home-screen.md)
-8. Settings, statistics and about screens, starting with settings
+8. Settings, statistics and about screens, starting with [settings](features/008-ios-settings.md)
 9. Translations, Wi-Fi and charging rules
 10. macOS app
 11. [Running in the background on iOS](features/011-ios-background.md), built right after feature 7
+
+Smaller changes for later:
+
+- On Android and iOS, the home screen says "You're helping bypass censorship" even while the settings keep the proxy
+  stopped, for example without a charger. It should say what Snowflake is waiting for.
 
 The order can change as we learn.
 

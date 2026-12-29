@@ -44,6 +44,10 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 35 | "Charging only" works on iOS as on Android: off by default, and also applied while the app is open | One meaning on every platform | On battery, iOS may run the proxy even less |
 | 36 | Build the iOS settings screen right after feature 11, which uses the default settings until then | Keeps each change small | "Charging only" can't be turned on until then |
 | 37 | With feature 11, the notice says: "Keep this app open on Wi-Fi to help the most. When it is closed, iOS decides when Snowflake can run." Replaces decision 34 | Tells people what they can do, without promising when iOS runs it | |
+| 38 | The iOS settings screen opens as a sheet over the home screen, with a close button | Closest to Android's screen, which has an "X" | |
+| 39 | iOS keeps the Android texts wherever possible. In settings, only the one that names Android changes | Parity between platforms | "Unmetered network" is not a common term on iOS |
+| 40 | The iOS home notice mentions only the conditions that are on in settings | A fixed text would be wrong for some settings | More variants to translate |
+| 41 | Warn in settings when "Background App Refresh" is off for the app, with a button to turn it on | Without it, "Run in the background" silently does nothing | |
 
 ## Open
 

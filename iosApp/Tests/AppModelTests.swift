@@ -64,6 +64,31 @@ struct AppModelTests {
         try await wait { !scheduler.isScheduled }
     }
 
+    @Test(.timeLimit(.minutes(1)))
+    func settingsAreSavedAndApplyAtOnce() async throws {
+        let model = makeModel()
+        model.setOpen(true)
+        model.setEnabled(true)
+        try await wait { proxy.isRunning }
+
+        // The test never says that the device is charging
+        let settings = model.makeSettings()
+        settings.onEvent(ui.settings.SettingsViewModel.Event.ChargingOnlyChange(value: true))
+        settings.onEvent(ui.settings.SettingsViewModel.Event.CapacityChange(value: models.Capacity.Unlimited.shared))
+        try await wait { !proxy.isRunning && settings.state.value.capacityWasChanged }
+
+        let reopened = model.makeSettings()
+        try await wait { reopened.state.value.config != nil && reopened.state.value.capacity != nil }
+        #expect(reopened.state.value.config?.chargingOnly == true)
+        #expect(reopened.state.value.capacity?.value == 0)
+        #expect(!reopened.state.value.capacityWasChanged)
+
+        reopened.onEvent(ui.settings.SettingsViewModel.Event.ChargingOnlyChange(value: false))
+        try await wait { model.isProxyActive }
+        model.setEnabled(false)
+        try await wait { !model.isProxyActive }
+    }
+
     private func makeModel() -> AppModel {
         let dependencies = Dependencies(
             snowflakeProxy: proxy,

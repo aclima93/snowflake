@@ -20,6 +20,20 @@ struct ScreenSnapshots {
         assertScreen(home(isEnabled: true, state: running, connections: 3), colorScheme: colorScheme)
     }
 
+    // Also shows the warnings, which the Android snapshot doesn't
+    @Test(arguments: [ColorScheme.light, .dark])
+    func settings(colorScheme: ColorScheme) {
+        let config = models.AppConfig(isEnabled: true, background: true, unmeteredOnly: true, chargingOnly: false)
+        let screen = SettingsScreen(
+            state: .init(config: config, capacity: models.Capacity.Specific(value: 2), capacityWasChanged: true),
+            isBackgroundRefreshOff: true,
+            onEvent: { _ in },
+            openSystemSettings: {},
+            close: {}
+        )
+        assertScreen(screen, colorScheme: colorScheme)
+    }
+
     // The same values as in the Android snapshots
     private func home(isEnabled: Bool, state: any background.SnowflakeManager.State, connections: Int64) -> some View {
         let config = models.AppConfig(isEnabled: isEnabled, background: true, unmeteredOnly: true, chargingOnly: false)
@@ -32,7 +46,8 @@ struct ScreenSnapshots {
         )
         return HomeScreen(
             state: .init(snowflakeState: state, config: config, stats: stats, isIgnoringBatteryOptimizations: true),
-            onEnabledChange: { _ in }
+            onEnabledChange: { _ in },
+            openSettings: {}
         )
     }
 

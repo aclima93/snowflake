@@ -12,6 +12,18 @@
           }
         }
       }
+    },
+    "Help %lld persons at the same time" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Help %lld person at the same time" } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Help %lld persons at the same time" } }
+            }
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
