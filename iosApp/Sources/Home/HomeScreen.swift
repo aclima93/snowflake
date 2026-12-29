@@ -16,8 +16,10 @@ struct HomeScreen: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .background(isEnabled ? Theme.enabledBackground : Theme.background)
-        .animation(.easeInOut(duration: 1.5), value: isEnabled)
+        .animation(Theme.enabledAnimation) {
+            $0.background(isEnabled ? Theme.enabledBackground : Theme.background)
+        }
+        .animation(.default, value: isEnabled)
     }
 
     private var content: some View {
@@ -43,7 +45,7 @@ struct HomeScreen: View {
                 .resizable()
                 .scaledToFit()
                 .frame(height: 96)
-                .saturation(isEnabled ? 1 : 0)
+                .animation(Theme.enabledAnimation) { $0.saturation(isEnabled ? 1 : 0) }
                 .frame(maxWidth: .infinity)
                 .accessibilityHidden(true)
 
@@ -67,7 +69,9 @@ struct HomeScreen: View {
         .tint(Theme.primary)
         .padding(.horizontal, 32)
         .padding(.vertical, 40)
-        .background(isEnabled ? Theme.enabledCard : Theme.disabledCard, in: .rect(cornerRadius: 20))
+        .animation(Theme.enabledAnimation) {
+            $0.background(isEnabled ? Theme.enabledCard : Theme.disabledCard, in: .rect(cornerRadius: 20))
+        }
         .sensoryFeedback(.selection, trigger: isEnabled)
     }
 
