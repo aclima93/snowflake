@@ -63,6 +63,7 @@ review once the owner has made its decisions and answered its questions.
 12. [Backups on iOS](features/012-ios-backup.md)
 13. [iOS app icon](features/013-ios-icon.md)
 14. [Accessibility](features/014-accessibility.md) of both apps
+15. [Sharing the macOS app on GitHub](features/015-macos-release.md)
 
 Smaller changes for later:
 
