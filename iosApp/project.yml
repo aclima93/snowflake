@@ -83,6 +83,9 @@ targets:
     scheme:
       testTargets:
         - SnowflakeMacTests
+      # Otherwise scroll bars take up space on Macs with a mouse, and snapshots fail
+      commandLineArguments:
+        "-AppleShowScrollBars WhenScrolling": true
     sources:
       - path: Sources
         excludes: [iOS]
