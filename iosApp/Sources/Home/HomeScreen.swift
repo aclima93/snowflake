@@ -2,7 +2,6 @@ import Shared
 import SwiftUI
 
 struct HomeScreen: View {
-    @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.scenePhase) private var scenePhase
     let state: ui.home.HomeViewModel.State
     let onEnabledChange: (Bool) -> Void
@@ -103,25 +102,6 @@ struct HomeScreen: View {
     }
 
     private var enabledToggle: some View {
-        Group {
-            if textSize.isAccessibilitySize {
-                ViewThatFits(in: .horizontal) {
-                    toggle
-                    toggle.toggleStyle(SwitchBelowText()).frame(maxWidth: .infinity, alignment: .leading)
-                }
-            } else {
-                toggle
-            }
-        }
-        .padding(.horizontal, 32)
-        .padding(.vertical, 40)
-        .animation(Theme.enabledAnimation) {
-            $0.background(isEnabled ? Theme.enabledCard : Theme.disabledCard, in: .rect(cornerRadius: 20))
-        }
-        .sensoryFeedback(.selection, trigger: isEnabled)
-    }
-
-    private var toggle: some View {
         Toggle(isOn: Binding(get: { isEnabled }, set: onEnabledChange)) {
             Text(isEnabled ? .enabled : .disabled)
                 .font(.app(16, relativeTo: .headline, weight: .semibold))
@@ -131,5 +111,11 @@ struct HomeScreen: View {
         // VoiceOver already says if it is on. Voice Control also accepts the text on the screen
         .accessibilityLabel(Text(.appName))
         .accessibilityInputLabels([Text(.appName), Text(isEnabled ? .enabled : .disabled)])
+        .padding(.horizontal, 32)
+        .padding(.vertical, 40)
+        .animation(Theme.enabledAnimation) {
+            $0.background(isEnabled ? Theme.enabledCard : Theme.disabledCard, in: .rect(cornerRadius: 20))
+        }
+        .sensoryFeedback(.selection, trigger: isEnabled)
     }
 }

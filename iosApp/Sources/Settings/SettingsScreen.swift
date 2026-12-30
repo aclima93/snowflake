@@ -74,7 +74,6 @@ struct SettingsScreen: View {
 }
 
 private struct SettingsSwitch: View {
-    @Environment(\.dynamicTypeSize) private var textSize
     let title: LocalizedStringResource
     let context: LocalizedStringResource
     let isOn: Bool
@@ -82,13 +81,8 @@ private struct SettingsSwitch: View {
 
     var body: some View {
         Section {
-            Group {
-                // Next to the switch, very large words would break in the middle
-                if textSize.isAccessibilitySize {
-                    toggle.toggleStyle(SwitchBelowText())
-                } else {
-                    toggle
-                }
+            Toggle(isOn: Binding(get: { isOn }, set: onChange)) {
+                Text(title).font(.app(16, relativeTo: .headline, weight: .semibold))
             }
             .sensoryFeedback(.selection, trigger: isOn)
             .listRowBackground(Theme.cell)
@@ -96,12 +90,6 @@ private struct SettingsSwitch: View {
             Text(context).font(.app(14, relativeTo: .subheadline))
         }
         .foregroundStyle(Theme.text)
-    }
-
-    private var toggle: some View {
-        Toggle(isOn: Binding(get: { isOn }, set: onChange)) {
-            Text(title).font(.app(16, relativeTo: .headline, weight: .semibold))
-        }
     }
 }
 

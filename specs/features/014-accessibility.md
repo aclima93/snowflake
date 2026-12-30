@@ -23,21 +23,21 @@ only read the code. The contrast of every text is above the recommended minimum 
 | 8 | Screen readers call the main switch "Disabled", without saying what is disabled | Both | They say "Snowflake". The visible text stays |
 | 9 | Screen readers say nothing when the proxy starts or stops | Both | Announce it |
 | 10 | Nothing says that the home screen's large text opens the about screen | Both | Screen readers say what a tap does |
-| 11 | Words also break next to switches with very large text, in settings and in some languages on the home screen | iOS | The switch goes below its text |
+| 11 | Words also break next to switches with very large text, in settings and in some languages on the home screen | iOS | None. The switch stays next to its text, as on Android |
 
 ## Android vs iOS
 
 | | Android | iOS and iPadOS |
 |---|---|---|
-| Very large text | Up to 200%, chosen by the person | Up to about 300%, in five extra sizes. Fixes 1, 2, 3 and 11 apply only to those |
+| Very large text | Up to 200%, chosen by the person | Up to about 300%, in five extra sizes. Fixes 1, 2 and 3 apply only to those |
 | Text that doesn't fit | Slides sideways | Goes to the next line, or the layout changes |
 | When the proxy starts, screen readers say | "Snowflake is Active. You’re helping bypass censorship." | "Snowflake: Looking for someone to help…" |
 | How it is announced | An invisible element at the end of every screen, which TalkBack reads when its text changes. TalkBack can also stop on it, so its text must stay true while the proxy runs | A direct announcement. Android's equivalent is deprecated, and TalkBack may ignore it |
 
 ## Acceptance criteria
 
-1. With the largest text on iOS, no buttons overlap on the home screen, and no words break in its boxes or next to a
-   switch, in English, Portuguese and German.
+1. With the largest text on iOS, no buttons overlap on the home screen, and no words break in its boxes, in
+   English, Portuguese and German. Switches stay next to their text, even when a word breaks.
 2. With very large text, iOS statistics keep the chosen size. They stay a table only when it fits.
 3. With normal text sizes, no iOS screen changes.
 4. VoiceOver reads the main switch as "Snowflake", on or off. Voice Control accepts that name and the visible text.

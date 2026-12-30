@@ -62,6 +62,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 53 | With very large text, iOS statistics are a list, and the home screen's boxes are one per row. Replaces part of decision 42 | The person chose that size to be able to read | More scrolling, and a different layout from Android's |
 | 54 | Screen readers call the main switch "Snowflake" | "Disabled, off" doesn't say what is off | What they say differs from the visible text, so Voice Control accepts both |
 | 55 | Screen readers announce when the proxy starts and stops, but not each person who connects | It can stop because of a setting, with no other sign | None for people who don't use a screen reader |
+| 56 | On iOS, switches stay next to their text at any text size | Same layout as Android and as with normal text | With very large text, long words can break in the middle |
 
 ## Open
 
