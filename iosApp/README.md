@@ -7,7 +7,8 @@ Both share their screens. What only one of them has is in `Sources/iOS` or `Sour
 ## Build
 
 You need an Apple silicon Mac with Xcode, JDK 25, the Android SDK and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-(`brew install xcodegen`).
+(`brew install xcodegen`). Gradle needs the Android SDK even for Apple's apps, with its path in `ANDROID_HOME` or in
+`local.properties`, in the folder above.
 
 ```sh
 cd iosApp
@@ -16,6 +17,18 @@ open Snowflake.xcodeproj
 ```
 
 Choose the `Snowflake` scheme for iOS, or `SnowflakeMac` for macOS.
+
+You can also build and open the macOS app without Xcode's window:
+
+```sh
+xcodebuild build -project Snowflake.xcodeproj -scheme SnowflakeMac -derivedDataPath build
+open build/Build/Products/Debug/Snowflake.app
+```
+
+It needs no Apple account. An iPhone or iPad does: choose your team and a bundle identifier of your own in Xcode, under
+Signing & Capabilities. A free team is enough, but the app stops opening after 7 days. `xcodegen generate` clears both.
+Don't commit them.
+
 
 `Snowflake.xcodeproj` is generated and not committed. Change `project.yml` instead, then run
 `xcodegen generate` again. Xcode builds the Kotlin code as part of every
