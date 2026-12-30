@@ -4,6 +4,7 @@ options:
   preGenCommand: python3 generate_texts.py && python3 generate_icon.py
   deploymentTarget:
     iOS: "18.0"
+    macOS: "15.0"
 
 packages:
   SnapshotTesting:
@@ -22,7 +23,8 @@ targets:
       testTargets:
         - SnowflakeTests
     sources:
-      - Sources
+      - path: Sources
+        excludes: [Mac]
       # The Android app's font
       - path: ../app/src/main/res/font/hepta_slab_variable_font.ttf
         buildPhase: resources
@@ -53,7 +55,7 @@ targets:
         STRING_CATALOG_GENERATE_SYMBOLS: YES
         SWIFT_EMIT_LOC_STRINGS: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-    preBuildScripts:
+    preBuildScripts: &buildKotlin
       - name: Build shared Kotlin code
         basedOnDependencyAnalysis: false
         script: |
@@ -65,8 +67,7 @@ targets:
     platform: iOS
     sources:
       - path: Tests
-        excludes:
-          - __Snapshots__
+        excludes: [__Snapshots__, Mac]
     dependencies:
       - target: Snowflake
       - package: SnapshotTesting
@@ -75,3 +76,62 @@ targets:
         SWIFT_VERSION: "5.0"
         GENERATE_INFOPLIST_FILE: YES
         "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+
+  SnowflakeMac:
+    type: application
+    platform: macOS
+    scheme:
+      testTargets:
+        - SnowflakeMacTests
+    sources:
+      - path: Sources
+        excludes: [iOS]
+      - path: ../app/src/main/res/font/hepta_slab_variable_font.ttf
+        buildPhase: resources
+    info:
+      path: Mac/Info.plist
+      properties:
+        ATSApplicationFontsPath: .
+        # Without a Dock icon until the window opens
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+    dependencies:
+      - package: IPtProxy
+    settings:
+      base:
+        PRODUCT_NAME: Snowflake
+        CODE_SIGN_ENTITLEMENTS: Mac/$(CONFIGURATION).entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.aclima93.snowflake
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        # Kotlin 2.5 can't build for Intel Macs
+        ARCHS: arm64
+        # Kotlin includes system functions that the macOS SDK doesn't have. The app uses none of them
+        DEAD_CODE_STRIPPING: YES
+        # Runs on this Mac without an Apple account
+        CODE_SIGN_IDENTITY: "-"
+        STRING_CATALOG_GENERATE_SYMBOLS: YES
+        SWIFT_EMIT_LOC_STRINGS: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    preBuildScripts: *buildKotlin
+
+  SnowflakeMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+        excludes: [__Snapshots__, ScreenSnapshots.swift, iOS, Mac/__Snapshots__]
+    dependencies:
+      - target: SnowflakeMac
+      - package: SnapshotTesting
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        ARCHS: arm64
+        CODE_SIGN_IDENTITY: "-"
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Snowflake.app/Contents/MacOS/Snowflake

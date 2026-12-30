@@ -1,6 +1,5 @@
 import Observation
 import Shared
-import UIKit
 
 // Connects the screens to the shared Kotlin code
 @MainActor
@@ -11,7 +10,7 @@ final class AppModel {
             snowflakeProxy: AppleSnowflakeProxy(),
             backgroundScheduler: AppleBackgroundScheduler()
         ))
-        Task { await model.followBattery() }
+        Task { await model.followPower() }
         return model
     }()
 
@@ -23,7 +22,7 @@ final class AppModel {
 
     @ObservationIgnored private let dependencies: Dependencies
     @ObservationIgnored private let homeViewModel: ui.home.HomeViewModel
-    @ObservationIgnored private let proxyRunner: background.ProxyRunner
+    @ObservationIgnored let proxyRunner: background.ProxyRunner
     @ObservationIgnored private let refreshServers: domain.RefreshStunServers
     @ObservationIgnored private var task: Task<Void, Error>?
 
@@ -61,30 +60,7 @@ final class AppModel {
         proxyRunner.setCharging(value: isCharging)
     }
 
-    // iOS closes the app if it takes too long to complete the task after calling the expiration handler
-    func run(_ task: some BackgroundTask) {
-        let run = Task {
-            try? await proxyRunner.runInBackground()
-            task.setTaskCompleted(success: !Task.isCancelled)
-        }
-        task.expirationHandler = { run.cancel() }
-    }
-
-    private func followBattery() async {
-        let device = UIDevice.current
-        device.isBatteryMonitoringEnabled = true
-        let changes = NotificationCenter.default.notifications(named: UIDevice.batteryStateDidChangeNotification)
-        setCharging(device.isPluggedIn)
-        for await _ in changes {
-            setCharging(device.isPluggedIn)
-        }
-    }
-
     func setEnabled(_ isEnabled: Bool) {
         _ = homeViewModel.onEvent(event: ui.home.HomeViewModel.Event.EnabledChange(value: isEnabled))
     }
-}
-
-private extension UIDevice {
-    var isPluggedIn: Bool { batteryState == .charging || batteryState == .full }
 }

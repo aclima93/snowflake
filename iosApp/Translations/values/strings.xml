@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- These two replace Android's texts -->
-    <string name="settings_background_context">We’ll ask iOS to start the app in the background</string>
-    <string name="about_text4">No. If you want to circumvent censorship, you need to download a Tor-powered app such as Onion Browser or Orbot and select Snowflake on the app’s settings.</string>
+    <!-- These two replace Android's texts on iOS. macOS replaces only the first -->
+    <string name="settings_background_context_ios">We’ll ask iOS to start the app in the background</string>
+    <string name="about_text4_ios">No. If you want to circumvent censorship, you need to download a Tor-powered app such as Onion Browser or Orbot and select Snowflake on the app’s settings.</string>
 
     <!-- Home screen notice. One of the home_notice_open texts, then one of the home_notice_closed ones -->
     <string name="home_notice_open">Keep this app open to help the most.</string>
@@ -22,4 +22,12 @@
         <item quantity="one">%d connection</item>
         <item quantity="other">%d connections</item>
     </plurals>
+
+    <!-- Only on macOS -->
+    <string name="settings_background_context_mac">Open the app during start-up</string>
+    <string name="settings_login_item_off">Snowflake is off in your Mac’s login items, so it won’t open during start-up</string>
+    <string name="home_notice_closed_mac">It keeps running when you close this window, and stops while your Mac sleeps.</string>
+    <string name="menu_open">Open Snowflake</string>
+    <string name="menu_show_in_dock">Show in Dock</string>
+    <string name="menu_quit">Quit Snowflake</string>
 </resources>

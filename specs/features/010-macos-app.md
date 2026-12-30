@@ -1,6 +1,6 @@
 # 010: macOS app
 
-**Status:** proposed. The owner settled its decisions (57 to 63)
+**Status:** in development. The owner settled its decisions (57 to 63)
 
 ## Purpose
 
@@ -52,6 +52,7 @@ Not tried: a real connection, the menu bar icon, opening at login and sleep.
 | Where | Text |
 |---|---|
 | Below "Run in the background" | Open the app during start-up |
+| Below that, if the login item is turned off in System Settings | Snowflake is off in your Mac’s login items, so it won’t open during start-up |
 | Home notice | It keeps running when you close this window, and stops while your Mac sleeps. |
 | Menu bar | Open Snowflake · Show in Dock · Quit Snowflake |
 

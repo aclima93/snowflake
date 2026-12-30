@@ -83,12 +83,26 @@ jobs:
                         -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5),OS=26.5' \
                         CODE_SIGNING_ALLOWED=NO
 
-            -   name: Upload iOS snapshots
-                if: failure() && steps.ios-tests.outcome == 'failure'
+            -   name: Build and test macOS app
+                id: macos-tests
+                if: success() || steps.ios-tests.outcome == 'failure'
+                working-directory: iosApp
+                env:
+                    TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
+                run: |
+                    xcodebuild test \
+                        -project Snowflake.xcodeproj \
+                        -scheme SnowflakeMac \
+                        -destination 'platform=macOS,arch=arm64'
+
+            -   name: Upload iOS and macOS snapshots
+                if: failure() && (steps.ios-tests.outcome == 'failure' || steps.macos-tests.outcome == 'failure')
                 uses: actions/upload-artifact@v6
                 with:
                     name: ios-snapshots
-                    path: iosApp/Tests/__Snapshots__/
+                    path: |
+                        iosApp/Tests/__Snapshots__/
+                        iosApp/Tests/Mac/__Snapshots__/
 
     swiftlint:
         name: SwiftLint

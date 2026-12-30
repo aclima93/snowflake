@@ -11,39 +11,28 @@ struct ScreenSnapshots {
     @Test(arguments: [ColorScheme.light, .dark])
     func homeStopped(colorScheme: ColorScheme) {
         let stopped = background.SnowflakeManager.State.Stopped.shared
-        assertScreen(home(isEnabled: false, state: stopped, connections: 12), colorScheme: colorScheme)
+        assertScreen(Screens.home(isEnabled: false, state: stopped, connections: 12), colorScheme: colorScheme)
     }
 
     @Test(arguments: [ColorScheme.light, .dark])
     func homeRunning(colorScheme: ColorScheme) {
         let running = background.SnowflakeManager.State.Running(clientsConnected: 2)
-        assertScreen(home(isEnabled: true, state: running, connections: 3), colorScheme: colorScheme)
+        assertScreen(Screens.home(isEnabled: true, state: running, connections: 3), colorScheme: colorScheme)
     }
 
     @Test func homeLargestText() {
         let running = background.SnowflakeManager.State.Running(clientsConnected: 2)
-        assertLargestText(home(isEnabled: true, state: running, connections: 3))
+        assertLargestText(Screens.home(isEnabled: true, state: running, connections: 3))
     }
 
     // Also shows the warnings, which the Android snapshot doesn't
     @Test(arguments: [ColorScheme.light, .dark])
     func settings(colorScheme: ColorScheme) {
-        assertScreen(settings, colorScheme: colorScheme)
+        assertScreen(Screens.settings, colorScheme: colorScheme)
     }
 
     @Test func settingsLargestText() {
-        assertLargestText(settings)
-    }
-
-    private var settings: some View {
-        let config = models.AppConfig(isEnabled: true, background: true, unmeteredOnly: true, chargingOnly: false)
-        return SettingsScreen(
-            state: .init(config: config, capacity: models.Capacity.Specific(value: 2), capacityWasChanged: true),
-            isBackgroundRefreshOff: true,
-            onEvent: { _ in },
-            openSystemSettings: {},
-            close: {}
-        )
+        assertLargestText(Screens.settings)
     }
 
     @Test(arguments: [ColorScheme.light, .dark])
@@ -54,50 +43,11 @@ struct ScreenSnapshots {
     // More rows than the Android snapshot, which has no months or years
     @Test(arguments: [ColorScheme.light, .dark])
     func statistics(colorScheme: ColorScheme) {
-        assertScreen(StatsScreen(table: table, close: {}), colorScheme: colorScheme)
+        assertScreen(StatsScreen(table: Screens.table, close: {}), colorScheme: colorScheme)
     }
 
     @Test func statisticsLargestText() {
-        assertLargestText(StatsScreen(table: table, close: {}))
-    }
-
-    private var table: ui.stats.StatsTable {
-        ui.stats.StatsTable(
-            days: [day(15, connections: 12), day(14, connections: 5), day(13, connections: 0, inbound: 0, outbound: 0)],
-            months: [day(1, connections: 17), day(1, month: 12, year: 2025, connections: 1083)],
-            years: [day(1, connections: 17), day(1, year: 2025, connections: 12480, outbound: 1_234_567_890_000)],
-            total: day(1, connections: 12497, outbound: 1_235_000_000_000)
-        )
-    }
-
-    private func day(
-        _ day: Int32,
-        month: Int32 = 1,
-        year: Int32 = 2026,
-        connections: Int64,
-        inbound: Int64 = 1_234_000,
-        outbound: Int64 = 653_682_000
-    ) -> models.DayStats {
-        models.DayStats(
-            date: ExportedKotlinPackages.kotlinx.datetime.LocalDate(year: year, month: month, day: day),
-            connections: connections,
-            failedConnections: 0,
-            inboundBytes: inbound,
-            outboundBytes: outbound
-        )
-    }
-
-    // The same values as in the Android snapshots
-    private func home(isEnabled: Bool, state: any background.SnowflakeManager.State, connections: Int64) -> some View {
-        let config = models.AppConfig(isEnabled: isEnabled, background: true, unmeteredOnly: true, chargingOnly: false)
-        let stats = day(15, connections: connections)
-        return HomeScreen(
-            state: .init(snowflakeState: state, config: config, stats: stats, isIgnoringBatteryOptimizations: true),
-            onEnabledChange: { _ in },
-            openAbout: {},
-            openStats: {},
-            openSettings: {}
-        )
+        assertLargestText(StatsScreen(table: Screens.table, close: {}))
     }
 
     // Taller than the device, to show more of the screen

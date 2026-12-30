@@ -1,0 +1,72 @@
+import ServiceManagement
+import SwiftUI
+
+// What the shared screens need from macOS. Sources/iOS has the same names for iOS
+
+// The login item, which people can turn off in System Settings
+@MainActor
+enum BackgroundPermission {
+    static let changes = NSApplication.didBecomeActiveNotification
+    static var isBlocked: Bool { SMAppService.mainApp.status == .requiresApproval }
+
+    static func openSystemSettings() {
+        SMAppService.openSystemSettingsLoginItems()
+    }
+}
+
+extension LocalizedStringResource {
+    static let backgroundContext = settingsBackgroundContextMac
+    static let backgroundBlocked = settingsLoginItemOff
+    static let censorshipAnswer = aboutText4
+}
+
+extension HomeNotice {
+    var whenClosed: LocalizedStringResource { .homeNoticeClosedMac }
+}
+
+extension Color {
+    init(light: UInt32, dark: UInt32) {
+        self.init(nsColor: NSColor(name: nil) {
+            NSColor(Color(hex: $0.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light))
+        })
+    }
+}
+
+extension View {
+    // In a sheet, macOS would move the close button to the bottom
+    func titleBar(_ title: LocalizedStringResource, close: @escaping () -> Void) -> some View {
+        VStack(spacing: 0) {
+            ZStack {
+                ScreenTitle(title: title)
+                Button(.close, systemImage: "xmark", action: close)
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.borderless)
+                    .font(.title3)
+                    .keyboardShortcut(.cancelAction)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(16)
+            self
+        }
+        .background(Theme.background)
+    }
+
+    func sheetSize() -> some View { frame(width: 400, height: 600) }
+
+    // On a Mac, switches are checkboxes and forms are narrow by default
+    func appControls() -> some View { toggleStyle(WideSwitch()).formStyle(.grouped) }
+}
+
+private struct WideSwitch: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack {
+            // The switch already has a name in VoiceOver
+            configuration.label.accessibilityHidden(true)
+            Spacer()
+            Toggle(configuration)
+                .toggleStyle(.switch)
+                .labelsHidden()
+                .controlSize(.large)
+        }
+    }
+}

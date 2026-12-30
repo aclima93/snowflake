@@ -1,4 +1,5 @@
-# Writes Sources/AppIcon.icon from Android's launcher icon, so both apps always have the same one. XcodeGen runs it
+# Writes Sources/AppIcon.icon and the icon for the Mac's menu bar from Android's launcher icon, so all apps always
+# have the same one. XcodeGen runs it
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -7,6 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ANDROID = HERE / "../app/src/main/res"
 ICON = HERE / "Sources/AppIcon.icon"
+MENU_BAR = HERE / "Sources/Mac/MenuBar.xcassets"
 NAMESPACE = "{http://schemas.android.com/apk/res/android}"
 SIZE = 1024
 
@@ -61,8 +63,25 @@ icon = {
             "translucency": {"enabled": False, "value": 0.5},
         }
     ],
-    "supported-platforms": {"squares": ["iOS"]},
+    "supported-platforms": {"squares": ["iOS", "macOS"]},
 }
 (ICON / "Assets").mkdir(parents=True, exist_ok=True)
 (ICON / "Assets/snowflake.svg").write_text(svg)
 (ICON / "icon.json").write_text(json.dumps(icon, indent=2) + "\n")
+
+# Only the snowflake, without margins. macOS picks its color
+image = MENU_BAR / "MenuBarIcon.imageset"
+image.mkdir(parents=True, exist_ok=True)
+(image / "snowflake.svg").write_text(
+    f"""<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 {width:g} {height:g}">
+  <path d="{path.get(NAMESPACE + 'pathData')}"/>
+</svg>
+"""
+)
+contents = {
+    "images": [{"filename": "snowflake.svg", "idiom": "universal"}],
+    "info": {"author": "xcode", "version": 1},
+    "properties": {"preserves-vector-representation": True, "template-rendering-intent": "template"},
+}
+(image / "Contents.json").write_text(json.dumps(contents, indent=2) + "\n")
+(MENU_BAR / "Contents.json").write_text(json.dumps({"info": contents["info"]}, indent=2) + "\n")

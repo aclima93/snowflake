@@ -6,7 +6,7 @@ struct SettingsScreen: View {
 
     @Environment(\.dynamicTypeSize) private var textSize
     let state: ViewModel.State
-    let isBackgroundRefreshOff: Bool
+    let isBackgroundBlocked: Bool
     let onEvent: (any ViewModel.Event) -> Void
     let openSystemSettings: () -> Void
     let close: () -> Void
@@ -14,54 +14,43 @@ struct SettingsScreen: View {
     private var isBackgroundOn: Bool { state.config?.background == true }
 
     var body: some View {
-        NavigationStack {
-            Form {
-                background
-                SettingsSwitch(
-                    title: .settingsUnmetered,
-                    context: .settingsUnmeteredContext,
-                    isOn: state.config?.unmeteredOnly == true,
-                    onChange: { onEvent(ViewModel.Event.UnmeteredOnlyChange(value: $0)) }
-                )
-                SettingsSwitch(
-                    title: .settingsCharging,
-                    context: .settingsChargingContext,
-                    isOn: state.config?.chargingOnly == true,
-                    onChange: { onEvent(ViewModel.Event.ChargingOnlyChange(value: $0)) }
-                )
-                CapacitySetting(state: state, onChange: { onEvent(ViewModel.Event.CapacityChange(value: $0)) })
-            }
-            .scrollContentBackground(.hidden)
-            .background(Theme.background)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(.close, systemImage: "xmark", action: close)
-                }
-                ToolbarItem(placement: .principal) {
-                    Text(.settings)
-                        .font(.app(20, relativeTo: .headline, weight: .semibold))
-                        .accessibilityAddTraits(.isHeader)
-                }
-            }
+        Form {
+            background
+            SettingsSwitch(
+                title: .settingsUnmetered,
+                context: .settingsUnmeteredContext,
+                isOn: state.config?.unmeteredOnly == true,
+                onChange: { onEvent(ViewModel.Event.UnmeteredOnlyChange(value: $0)) }
+            )
+            SettingsSwitch(
+                title: .settingsCharging,
+                context: .settingsChargingContext,
+                isOn: state.config?.chargingOnly == true,
+                onChange: { onEvent(ViewModel.Event.ChargingOnlyChange(value: $0)) }
+            )
+            CapacitySetting(state: state, onChange: { onEvent(ViewModel.Event.CapacityChange(value: $0)) })
         }
+        .appControls()
+        .scrollContentBackground(.hidden)
+        .background(Theme.background)
+        .titleBar(.settings, close: close)
         .tint(Theme.primary)
     }
 
     @ViewBuilder private var background: some View {
         SettingsSwitch(
             title: .settingsBackground,
-            context: .settingsBackgroundContext,
+            context: .backgroundContext,
             isOn: isBackgroundOn,
             onChange: { onEvent(ViewModel.Event.BackgroundChange(value: $0)) }
         )
-        if isBackgroundOn, isBackgroundRefreshOff {
+        if isBackgroundOn, isBackgroundBlocked {
             Section {
                 Group {
                     if textSize.isAccessibilitySize {
-                        Text(.settingsBackgroundRefreshOff)
+                        Text(.backgroundBlocked)
                     } else {
-                        Label(.settingsBackgroundRefreshOff, systemImage: "exclamationmark.triangle")
+                        Label(.backgroundBlocked, systemImage: "exclamationmark.triangle")
                     }
                 }
                 .foregroundStyle(Theme.onNotice)
@@ -121,6 +110,7 @@ private struct CapacitySetting: View {
                 Slider(value: Binding(get: { position }, set: select), in: Self.positions, step: 1) {
                     Text(.settingsCapacity)
                 }
+                .labelsHidden()
                 .accessibilityValue(text)
                 .sensoryFeedback(.selection, trigger: position)
             }
