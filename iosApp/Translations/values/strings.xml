@@ -24,8 +24,8 @@
     </plurals>
 
     <!-- Only on macOS -->
-    <string name="settings_background_context_mac">Open the app during start-up</string>
-    <string name="settings_login_item_off">Snowflake is off in your Mac’s login items, so it won’t open during start-up</string>
+    <string name="settings_background_context_mac">Open the app when you log in</string>
+    <string name="settings_login_item_off">Snowflake is off in your Mac’s login items, so it won’t open when you log in</string>
     <string name="home_notice_closed_mac">It keeps running when you close this window, and stops while your Mac sleeps.</string>
     <string name="menu_open">Open Snowflake</string>
     <string name="menu_show_in_dock">Show in Dock</string>

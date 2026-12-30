@@ -11,8 +11,21 @@ struct SnowflakeApp: App {
         MenuBarExtra(isInserted: .constant(!Self.isTesting)) {
             MenuBarMenu(openWindow: delegate.showWindow)
         } label: {
-            Image(.menuBarIcon).accessibilityLabel(Text(.appName))
+            MenuBarIcon(model: Self.isTesting ? nil : .shared)
         }
+    }
+}
+
+// The whole snowflake, or a pause sign inside its tips
+struct MenuBarIcon: View {
+    let model: AppModel?
+
+    private var isEnabled: Bool { model?.isEnabled == true }
+
+    var body: some View {
+        Image(isEnabled ? .menuBarOn : .menuBarOff)
+            .accessibilityLabel(Text(.appName))
+            .accessibilityValue(Text(isEnabled ? .enabled : .disabled))
     }
 }
 
@@ -22,7 +35,7 @@ private struct MenuBarMenu: View {
     let openWindow: () -> Void
 
     var body: some View {
-        Toggle(.appName, isOn: Binding(get: { model.home.value.config?.isEnabled == true }, set: model.setEnabled))
+        Toggle(.appName, isOn: Binding(get: { model.isEnabled }, set: model.setEnabled))
         Divider()
         Button(.menuOpen, action: openWindow)
         Toggle(.menuShowInDock, isOn: $showsInDock)

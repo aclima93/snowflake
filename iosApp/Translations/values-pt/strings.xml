@@ -17,8 +17,8 @@
         <item quantity="other">%d ligações</item>
     </plurals>
 
-    <string name="settings_background_context_mac">Abrir a app ao iniciar</string>
-    <string name="settings_login_item_off">O Snowflake está desligado nos itens de início de sessão do Mac, por isso não vai abrir ao iniciar</string>
+    <string name="settings_background_context_mac">Abrir a app ao iniciar sessão</string>
+    <string name="settings_login_item_off">O Snowflake está desligado nos itens de início de sessão do Mac, por isso não vai abrir quando inicias sessão</string>
     <string name="home_notice_closed_mac">Continua a correr quando esta janela é fechada e para enquanto o Mac está em repouso.</string>
     <string name="menu_open">Abrir o Snowflake</string>
     <string name="menu_show_in_dock">Mostrar na Dock</string>

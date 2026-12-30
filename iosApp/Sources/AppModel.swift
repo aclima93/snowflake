@@ -60,6 +60,8 @@ final class AppModel {
         proxyRunner.setCharging(value: isCharging)
     }
 
+    var isEnabled: Bool { home.value.config?.isEnabled == true }
+
     func setEnabled(_ isEnabled: Bool) {
         _ = homeViewModel.onEvent(event: ui.home.HomeViewModel.Event.EnabledChange(value: isEnabled))
     }
