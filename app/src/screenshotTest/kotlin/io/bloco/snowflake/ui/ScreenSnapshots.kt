@@ -32,8 +32,13 @@ import kotlinx.datetime.minus
 @Preview(name = "dark", locale = "en", device = "id:pixel_9", uiMode = UI_MODE_NIGHT_YES)
 private annotation class LightAndDark
 
+// The largest text size on Android
+@Preview(name = "largestText", locale = "en", device = "id:pixel_9", fontScale = 2f)
+private annotation class LargestText
+
 @PreviewTest
 @LightAndDark
+@LargestText
 @Composable
 fun HomeRunning() =
     Snapshot {
@@ -65,6 +70,7 @@ fun HomeStopped() =
 
 @PreviewTest
 @LightAndDark
+@LargestText
 @Composable
 fun Settings() =
     Snapshot {
@@ -77,6 +83,7 @@ fun Settings() =
 
 @PreviewTest
 @LightAndDark
+@LargestText
 @Composable
 fun Stats() =
     Snapshot {
