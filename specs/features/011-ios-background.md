@@ -1,6 +1,7 @@
 # 011: Running in the background on iOS
 
-**Status:** in development. The owner settled its decisions (32 and 35 to 37). Criteria 2, 5 and 6 still need a real device
+**Status:** in development. The owner settled its decisions (32, 35 to 37 and 50). Measured for one night on an iPad;
+criterion 6 asks for a few more
 
 ## Purpose
 
@@ -17,6 +18,9 @@ Let the proxy help while nobody is using the app, as far as iOS allows.
 - The "Wi-Fi only" and "Charging only" settings are followed during the whole run, not only at the start.
 - `ProxyRunner` holds all the rules. The app only passes on its requests to `BGTaskScheduler` and tells it whether
   the device is charging, because both exist only on iOS.
+- The proxy only starts again 5 seconds after the app wakes up, for a background run or because someone opened it
+  (decision 50). The home screen shows "Starting…" meanwhile. There is no wait if the proxy has not run since the app
+  was launched.
 
 Not in scope: the settings screen, Android changes and macOS.
 
@@ -30,10 +34,36 @@ Not in scope: the settings screen, Android changes and macOS.
 | Notification | Shown while running | None |
 | User can block it | Battery optimization | "Background App Refresh" in the Settings app |
 
+## Measured on a real device
+
+An iPad mini with iPadOS 27.2.1, always charging and on Wi-Fi, with the app closed or in the background. This was before
+the 5-second wait.
+
+| | Night, 22:00 to 8:00 | 29 December 10:00 to 30 December 8:43 |
+|---|---|---|
+| Runs | 20 | 46 |
+| Time between starts | 30 to 31 minutes | 30 to 31 minutes, once 22 |
+| Length of a complete run | 4 min 56 s | 4 min 56 s |
+| Time with the proxy on | 1 h 34 min, 16% | 3 h 42 min, 16% |
+| Clients connected | 13 | 52 |
+
+iOS ended every complete run itself, and the proxy stopped each time. One run crashed, 3 seconds after the proxy
+started, and iOS opened the app again for the next run 30 minutes later.
+
+The crash was in the proxy's Go code. The report has no error message, but it fits a
+[known Snowflake bug](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/issues/40590)
+that is still in 2.15.5, the newest version. All starts share one count of free places. If work from before a stop ends
+after the next start, it gives back a place that the new count never gave out, and the library closes the app.
+
+iOS makes this more likely, because it freezes the app right after each run. The work that was left only ends when iOS
+wakes the app, so the 30 seconds between a stop and a start don't help.
+
 ## Risks
 
 - Runs may be too short or rare for many clients to connect. We can only find out by measuring on a real device.
 - Apple describes these tasks as being for syncing and maintenance, so App Review could object to a proxy.
+- The 5-second wait lowers the risk of that crash but can't rule it out. The proxy can take 20 seconds or more to
+  give up on a client. Only a fix in Snowflake removes it.
 - iOS can end a run in its first moments. Stopping IPtProxy that early can crash it, as described in
   `platform-limits.md`.
 

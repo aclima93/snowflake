@@ -38,10 +38,13 @@ class SnowflakeManager(
     private val lifecycleMutex = Mutex()
     private var lastGoStop: ComparableTimeMark? = null
 
-    suspend fun start() {
+    suspend fun start() = start(restartDelay = Duration.ZERO)
+
+    // The delay only applies if the proxy already ran since the app was launched
+    internal suspend fun start(restartDelay: Duration) {
         if (!_state.compareAndSet(State.Stopped, State.Starting)) return
 
-        delay(remainingCooldown())
+        delay(maxOf(remainingCooldown(), if (lastGoStop == null) Duration.ZERO else restartDelay))
 
         lifecycleMutex.withLock {
             withContext(backgroundContext) {

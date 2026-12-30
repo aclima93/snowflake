@@ -58,6 +58,26 @@ class SnowflakeManagerTest {
         }
 
     @Test
+    fun theRestartDelayOnlyAppliesOnceTheProxyHasRun() =
+        runTest {
+            val manager = manager()
+            manager.start(restartDelay = 5.seconds)
+            assertTrue(proxy.isRunning)
+            assertEquals(0, testScheduler.currentTime)
+            manager.stop()
+            advanceTimeBy(60.seconds)
+
+            launch { manager.start(restartDelay = 5.seconds) }
+            advanceTimeBy(4.seconds)
+            assertEquals(State.Starting, manager.state.value)
+            assertFalse(proxy.isRunning)
+
+            advanceTimeBy(1.seconds)
+            runCurrent()
+            assertTrue(proxy.isRunning)
+        }
+
+    @Test
     fun staysStoppedWhenStoppedWhileWaiting() =
         runTest {
             val manager = manager()
