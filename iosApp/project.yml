@@ -1,7 +1,7 @@
 name: Snowflake
 options:
   # Writes Localizable.xcstrings
-  preGenCommand: python3 generate_texts.py
+  preGenCommand: python3 generate_texts.py && python3 generate_icon.py
   deploymentTarget:
     iOS: "18.0"
 
@@ -52,8 +52,7 @@ targets:
         # Every text is a key in Localizable.xcstrings. A key that doesn't exist fails the build
         STRING_CATALOG_GENERATE_SYMBOLS: YES
         SWIFT_EMIT_LOC_STRINGS: NO
-        # There is no app icon yet
-        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     preBuildScripts:
       - name: Build shared Kotlin code
         basedOnDependencyAnalysis: false

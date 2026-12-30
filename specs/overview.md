@@ -61,6 +61,7 @@ review once the owner has made its decisions and answered its questions.
 10. macOS app
 11. [Running in the background on iOS](features/011-ios-background.md), built right after feature 7
 12. [Backups on iOS](features/012-ios-backup.md)
+13. [iOS app icon](features/013-ios-icon.md)
 
 Smaller changes for later:
 
