@@ -7,3 +7,34 @@ platform :android do
     upload_to_play_store
   end
 end
+
+platform :mac do
+  desc "Build the macOS app and pack it in iosApp/build/release/Snowflake.dmg"
+  lane :dmg do
+    release = File.expand_path("../iosApp/build/release")
+    FileUtils.rm_rf(release)
+
+    sh("cd ../iosApp && xcodegen generate --quiet")
+    build_mac_app(
+      project: "iosApp/Snowflake.xcodeproj",
+      scheme: "SnowflakeMac",
+      destination: "generic/platform=macOS",
+      derived_data_path: "iosApp/build/DerivedData",
+      archive_path: "#{release}/Snowflake.xcarchive",
+      output_directory: release,
+      skip_package_pkg: true
+    )
+
+    # What people see when they open the image: the app, and where to drag it
+    contents = "#{release}/contents"
+    FileUtils.mkdir_p(contents)
+    sh("ditto", "#{release}/Snowflake.app", "#{contents}/Snowflake.app")
+    FileUtils.ln_s("/Applications", "#{contents}/Applications")
+    sh("codesign", "--verify", "--deep", "--strict", "#{contents}/Snowflake.app")
+    sh(
+      "hdiutil", "create", "-volname", "Snowflake", "-srcfolder", contents,
+      "-fs", "APFS", "-format", "ULFO", "#{release}/Snowflake.dmg"
+    )
+    sh("shasum", "-a", "256", "#{release}/Snowflake.dmg")
+  end
+end

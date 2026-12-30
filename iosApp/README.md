@@ -94,3 +94,17 @@ To check locally, install it (`brew install swiftlint`) and run:
 cd iosApp
 swiftlint lint --strict
 ```
+
+## Release
+
+The macOS app is shared as a `.dmg`. fastlane makes it in `build/release`, from the folder above this one:
+
+```sh
+bundle install
+bundle exec fastlane mac dmg
+```
+
+To publish one, change `MARKETING_VERSION` of `SnowflakeMac` in `project.yml` and merge it. Then start the
+"macOS release" workflow in GitHub's Actions tab. It tests the app, makes the `.dmg` and creates a draft release, which
+stays hidden until someone publishes it. The [spec](../specs/features/015-macos-release.md) explains how people can check
+the file.
