@@ -29,7 +29,7 @@ Not in scope: the about screen, translations (feature 9), charts, and any change
 | Traffic numbers | "654 MB" | "653.7 MB", in Apple's format, as on the home screen |
 | Dates | In the phone's language, such as "Jan 15" | Same, written by Apple's own formatter |
 | Screen readers | TalkBack reads each cell on its own | VoiceOver reads one row at a time and names each number (decision 43) |
-| Data | Kept in the Google account's backup | Only on the device (decision 26) |
+| Data | Kept in the Google account's backup | Kept in iCloud or computer backups (decision 51) |
 
 ## Acceptance criteria
 

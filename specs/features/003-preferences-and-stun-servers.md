@@ -20,7 +20,7 @@ Not in scope: using them from the iOS app.
 
 | | Android | iOS and iPadOS |
 |---|---|---|
-| Preferences | DataStore, same file and keys as today | DataStore, in a file that backups skip |
+| Preferences | DataStore, same file and keys as today | DataStore, in a file of its own |
 | HTTP | Ktor with CIO, as today | CIO can't use HTTPS there. It uses the Darwin engine |
 | Logs | Timber, only in debug builds | `NSLog`, only in debug builds |
 

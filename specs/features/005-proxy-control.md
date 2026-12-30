@@ -12,7 +12,8 @@ Share how the proxy starts, stops and reports what it does, and prepare the iOS 
 - Add the `SnowflakeProxy` interface to `shared`. Each app implements it with its own IPtProxy library:
   `AndroidSnowflakeProxy` in Kotlin and `AppleSnowflakeProxy` in Swift.
 - Add `Dependencies` for Apple platforms, which creates the shared classes like the Android app does.
-- Save data on Apple platforms in `Application Support/Snowflake`, out of backups.
+- Save data on Apple platforms in `Application Support/Snowflake`. Backups skipped it until
+  [feature 12](012-ios-backup.md).
 - Log only in debug builds on Apple platforms.
 
 Not in scope: starting the proxy from the iOS app. No screen uses this yet, that is feature 7.
@@ -24,7 +25,7 @@ Not in scope: starting the proxy from the iOS app. No screen uses this yet, that
 | IPtProxy | 5.9.0, a Java library from Maven | 5.9.0, an Objective-C framework from its Swift package |
 | Calls IPtProxy | Kotlin | Swift |
 | Where data is saved | The app's private folder | The app's private folder |
-| Device backups | Included, in the Google account's backup | Not included |
+| Device backups | Included, in the Google account's backup | Included since [feature 12](012-ios-backup.md) |
 
 ## Acceptance criteria
 
@@ -33,4 +34,4 @@ Not in scope: starting the proxy from the iOS app. No screen uses this yet, that
    saving traffic, on the JVM, macOS and the iOS simulator.
 3. On the iOS simulator, Swift starts and stops the real library, and gets its events. The test uses local
    addresses, so it never joins the Tor network.
-4. Preferences and statistics are saved in a folder that is marked as excluded from backups.
+4. Preferences and statistics are saved in that folder.

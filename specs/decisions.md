@@ -57,6 +57,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 48 | Texts that only iOS has go in `iosApp/Translations`, in Android's format. Portuguese comes first | Weblate can translate them too, once Bloco adds the files | Most languages show these texts in English at first |
 | 49 | iOS has the same languages as Android, Persian included | Same app on both platforms | Most of the app is in English in Persian for now |
 | 50 | On iOS, the proxy only starts again 5 seconds after the app wakes up, for a background run or because someone opened it | Lets work from before iOS froze the app end first, which probably crashed it once in 46 runs | 5 of the 296 seconds of each run, a slower start when coming back to the app, and slower work can still crash it |
+| 51 | On iOS, include statistics and settings in the device's normal backups, in iCloud or on a computer. Replaces decision 26 | Same as Android, with almost no code | The data leaves the device, and only comes back when the whole device is restored |
 
 ## Open
 

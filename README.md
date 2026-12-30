@@ -26,7 +26,7 @@ Android app is usable today. The [specs](specs/overview.md) explain the plan.
 | Limit how many people to help | Yes | Yes | Not started |
 | Run only on Wi-Fi or while charging | Yes | Yes | Not started |
 | Statistics | Yes | Yes | Not started |
-| Settings and statistics included in device backups | Yes, in the Google account's backup | No, by design. They stay on the device | To be decided |
+| Settings and statistics included in device backups | Yes, in the Google account's backup | Yes, in iCloud or computer backups | To be decided |
 | Translations | Yes | Yes, the same ones | Not started |
 | Quick Settings tile | Yes | Not planned for the first version | To be decided |
 | Panic button support | Yes | Not planned for the first version | To be decided |
