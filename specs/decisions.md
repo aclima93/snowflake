@@ -70,6 +70,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 61 | macOS 15 or later, only on Apple silicon | The oldest that Swift export and Kotlin 2.5 support | Leaves out Intel Macs |
 | 62 | The macOS menu bar icon is the snowflake of the iOS icon as a stencil | Matches the app and the other icons in the menu bar | macOS picks white or black, depending on the menu bar |
 | 63 | On macOS, the Dock icon shows only while the window is open, and the menu has an option to never show it | An app that stays open doesn't take up space in the Dock | Harder to notice that the app is running |
+| 64 | While Snowflake is off, the menu bar icon has a pause sign in a ring, with the tips of the snowflake around it. While it is on, it is the whole snowflake | People can see the state without opening the menu | It follows the switch. It doesn't show when Snowflake is on but its settings keep it stopped |
 
 ## Open
 

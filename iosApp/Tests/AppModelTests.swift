@@ -5,8 +5,8 @@ import Testing
 
 @MainActor
 struct AppModelTests {
-    private let proxy = FakeProxy()
-    private let scheduler = FakeBackgroundScheduler()
+    let proxy = FakeProxy()
+    let scheduler = FakeBackgroundScheduler()
 
     @Test(.timeLimit(.minutes(1)))
     func runsTheProxyWhileEnabledAndOpen() async throws {
@@ -28,40 +28,6 @@ struct AppModelTests {
 
         model.setEnabled(false)
         try await wait { !model.isProxyActive }
-    }
-
-    @Test(.timeLimit(.minutes(1)))
-    func aBackgroundRunEndsWhenIOSAsks() async throws {
-        let model = makeModel()
-        model.setEnabled(true)
-        try await wait { scheduler.isScheduled }
-        #expect(!model.isProxyActive)
-
-        let task = FakeTask()
-        model.run(task)
-        try await wait { proxy.isRunning }
-        #expect(task.success == nil)
-
-        // iOS only needs to know once the proxy has stopped
-        task.onCompleted = { [proxy] in #expect(!proxy.isRunning) }
-        task.expirationHandler?()
-        try await wait { task.success != nil }
-        #expect(task.success == false)
-    }
-
-    @Test(.timeLimit(.minutes(1)))
-    func aBackgroundRunEndsWhenTheRulesNoLongerAllowIt() async throws {
-        let model = makeModel()
-        model.setEnabled(true)
-        let task = FakeTask()
-        model.run(task)
-        try await wait { proxy.isRunning }
-
-        model.setEnabled(false)
-        try await wait { task.success != nil }
-        #expect(task.success == true)
-        #expect(!proxy.isRunning)
-        try await wait { !scheduler.isScheduled }
     }
 
     @Test(.timeLimit(.minutes(1)))
@@ -107,7 +73,7 @@ struct AppModelTests {
         try await wait { !model.isProxyActive }
     }
 
-    private func makeModel() -> AppModel {
+    func makeModel() -> AppModel {
         let dependencies = Dependencies(
             snowflakeProxy: proxy,
             backgroundScheduler: scheduler,
@@ -119,20 +85,9 @@ struct AppModelTests {
         return AppModel(dependencies: dependencies)
     }
 
-    private func wait(until condition: () -> Bool) async throws {
+    func wait(until condition: () -> Bool) async throws {
         while !condition() {
             try await Task.sleep(for: .milliseconds(10))
         }
-    }
-}
-
-private final class FakeTask: BackgroundTask {
-    var expirationHandler: (() -> Void)?
-    var onCompleted: () -> Void = {}
-    private(set) var success: Bool?
-
-    func setTaskCompleted(success: Bool) {
-        onCompleted()
-        self.success = success
     }
 }

@@ -26,10 +26,4 @@ struct HomeNotice: View {
         case (true, true): .homeNoticeOpenWifiCharging
         }
     }
-
-    var whenClosed: LocalizedStringResource {
-        config?.background == true
-            ? .homeNoticeClosedBackground
-            : .homeNoticeClosedStops
-    }
 }

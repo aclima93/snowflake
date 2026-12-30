@@ -6,27 +6,15 @@ struct StatsScreen: View {
     let close: () -> Void
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                StatsRows(table: table)
-                    .frame(maxWidth: 560)
-                    .padding(16)
-                    .frame(maxWidth: .infinity)
-            }
-            .scrollBounceBehavior(.basedOnSize)
-            .background(Theme.background)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(.close, systemImage: "xmark", action: close)
-                }
-                ToolbarItem(placement: .principal) {
-                    Text(.stats)
-                        .font(.app(20, relativeTo: .headline, weight: .semibold))
-                        .accessibilityAddTraits(.isHeader)
-                }
-            }
+        ScrollView {
+            StatsRows(table: table)
+                .frame(maxWidth: 560)
+                .padding(16)
+                .frame(maxWidth: .infinity)
         }
+        .scrollBounceBehavior(.basedOnSize)
+        .background(Theme.background)
+        .titleBar(.stats, close: close)
         .tint(Theme.primary)
     }
 }
