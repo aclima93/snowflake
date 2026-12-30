@@ -4,6 +4,7 @@ import io.bloco.snowflake.models.AppConfig
 import io.bloco.snowflake.models.NetworkState
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -72,6 +73,10 @@ class ProxyRunner(
         // The system forgets a request once it starts the run
         schedule(getAppConfig().first())
 
+        // iOS freezes the app right after each run. Work that the proxy had left then ends when the app wakes up, and can
+        // crash a proxy that has just started
+        delay(WAKE_UP_PAUSE)
+
         isInBackgroundRun.value = true
         try {
             withTimeoutOrNull(START_TIMEOUT) { isActive.first { it } } ?: return
@@ -100,5 +105,6 @@ class ProxyRunner(
 
     companion object {
         private val START_TIMEOUT = 10.seconds
+        private val WAKE_UP_PAUSE = 5.seconds
     }
 }

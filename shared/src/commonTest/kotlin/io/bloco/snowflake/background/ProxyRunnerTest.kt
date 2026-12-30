@@ -7,12 +7,14 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
 
 class ProxyRunnerTest {
     private val config = MutableStateFlow(config(isEnabled = true))
@@ -131,6 +133,7 @@ class ProxyRunnerTest {
             requests()
 
             val run = launch { runner.runInBackground() }
+            advanceTimeBy(5.seconds)
             assertCalls("start")
             assertEquals(listOf("schedule"), requests())
             assertTrue(run.isActive)
@@ -144,6 +147,26 @@ class ProxyRunnerTest {
         }
 
     @Test
+    fun aBackgroundRunWaitsFiveSecondsUnlessTheAppOpens() =
+        runTest {
+            val runner = runner()
+            assertCalls("stop")
+
+            val run = launch { runner.runInBackground() }
+            advanceTimeBy(4.seconds)
+            assertCalls()
+            run.cancel()
+            advanceTimeBy(5.seconds)
+            assertCalls()
+
+            val nextRun = launch { runner.runInBackground() }
+            advanceTimeBy(4.seconds)
+            runner.setAppOpen(true)
+            assertCalls("start")
+            nextRun.cancel()
+        }
+
+    @Test
     fun aCancelledBackgroundRunEndsOnlyAfterTheProxyStops() =
         runTest {
             var canStop = CompletableDeferred(Unit)
@@ -154,6 +177,7 @@ class ProxyRunnerTest {
             assertCalls("stop")
 
             val run = launch { runner.runInBackground() }
+            advanceTimeBy(5.seconds)
             assertCalls("start")
 
             canStop = CompletableDeferred()
@@ -183,6 +207,7 @@ class ProxyRunnerTest {
             val runner = runner()
             assertCalls("stop")
             val run = launch { runner.runInBackground() }
+            advanceTimeBy(5.seconds)
             assertCalls("start")
 
             runner.setAppOpen(true)
