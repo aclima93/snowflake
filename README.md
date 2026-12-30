@@ -1,8 +1,11 @@
 # <img src="assets/logo.svg" width="400" alt="Snowflake Volunteer"/>
 
-Android app for [Tor Snowflake](https://snowflake.torproject.org) volunteers.
+App for [Tor Snowflake](https://snowflake.torproject.org) volunteers. It is available for Android, and this fork is
+bringing it to iOS, iPadOS and macOS.
 
 **Help people in censored countries access the Internet without restrictions.**
+
+The badges, stores and releases below are those of the [original Android app](https://github.com/blocoio/snowflake).
 
 [![check](https://github.com/blocoio/snowflake/actions/workflows/check.yml/badge.svg)](https://github.com/blocoio/snowflake/actions/workflows/check.yml)
 <a href="https://hosted.weblate.org/engage/snowflake-volunteers/"><img src="https://hosted.weblate.org/widget/snowflake-volunteers/svg-badge.svg" alt="Translation status" /></a>
@@ -14,26 +17,34 @@ Android app for [Tor Snowflake](https://snowflake.torproject.org) volunteers.
 
 ## Platforms
 
-This fork is bringing the Android app to iOS and iPadOS, and then to macOS. Only the
-Android app is usable today. The [specs](specs/overview.md) explain the plan.
+Only the Android app can be downloaded today. To try the others, [build them](#build). The [specs](specs/overview.md)
+explain the plan, the decisions and what each system can't do.
 
 | | Android | iOS and iPadOS | macOS |
 |---|---|---|---|
 | App | Available | All of Android's screens, in development | The same screens, in development |
 | Minimum version | Android 8.0 | 18 | 15, on Apple silicon |
-| Run a Snowflake proxy | Yes | Yes | Yes, only tried with local addresses |
+| Run a Snowflake proxy | Yes | Yes | Yes |
 | Keep running in the background | Yes | Only when iOS allows it, about 5 minutes every half hour on the first iPad tried | Yes, while the Mac is awake |
 | Limit how many people to help | Yes | Yes | Yes |
 | Run only on Wi-Fi or while charging | Yes | Yes | Yes |
 | Statistics | Yes | Yes | Yes |
 | Settings and statistics included in device backups | Yes, in the Google account's backup | Yes, in iCloud or computer backups | Yes, in backups such as Time Machine |
 | Translations | Yes | Yes, the same ones | Yes, the same ones |
-| Quick Settings tile | Yes | Not planned for the first version | Yes, as a menu bar icon |
+| Turn on and off without opening the app | Yes, with a Quick Settings tile | Planned for later, with widgets or controls | Yes, as a menu bar icon |
 | Panic button support | Yes | Not planned for the first version | Not planned for the first version |
 
 ## Screenshots
 
+### Android
+
 <img src="assets/screenshot_home.png" height="500" alt="Home screen"/><img src="assets/screenshot_about.png" height="500" alt="About screen"/><img src="assets/screenshot_settings.png" height="500" alt="Settings screen"/>
+
+### iOS and macOS
+
+<img src="iosApp/Tests/__Snapshots__/ScreenSnapshots/homeRunning.iOS26-iPhone-light.png" height="500" alt="Home screen on an iPhone"/>&nbsp;&nbsp;<img src="iosApp/Tests/Mac/__Snapshots__/MacSnapshots/homeRunning.light.png" height="500" alt="Home screen on a Mac"/>
+
+These come from the tests, so they always show the current app.
 
 ## What’s Snowflake?
 
@@ -46,7 +57,7 @@ censors.
 
 ## Verifying GitHub releases
 
-App APKs are also available attached to [GitHub releases](https://github.com/blocoio/snowflake/releases).
+Android's APKs are also available attached to [GitHub releases](https://github.com/blocoio/snowflake/releases).
 They are built from the corresponding git tag and signed by the developer. You can verify them with
 [AppVerifier](https://github.com/soupslurpr/AppVerifier) or `apksigner verify --print-certs`:
 
@@ -55,21 +66,47 @@ io.bloco.snowflake
 D4:75:4E:FF:DD:C6:12:BE:97:B2:D8:29:85:75:22:90:CB:D7:B2:01:A1:38:B5:B7:23:0E:36:55:D1:44:EB:F5
 ```
 
+## Build
+
+| Folder | What it has |
+|---|---|
+| [`app`](app) | The Android app |
+| [`iosApp`](iosApp) | The iOS and macOS apps |
+| [`shared`](shared) | The Kotlin code that all of them use |
+| [`specs`](specs/overview.md) | The plan, one document per feature, and the decisions |
+
+For Android you need JDK 25 and the Android SDK, with its path in `ANDROID_HOME` or in `local.properties`:
+
+```sh
+./gradlew :app:assembleDebug
+./gradlew :shared:testAndroidHostTest :app:testDebugUnitTest
+```
+
+The Android snapshot tests compare images recorded in CI, so a few pixels can differ on other computers.
+
+For iOS and macOS, see the [README in `iosApp`](iosApp/README.md).
+
 ## Contribute
 
 ### Bugs & Ideas
 
-Create a [new issue](https://github.com/blocoio/snowflake/issues/new) here in this repository with
-your bug reports and ideas for the app.
+For the Android app, create a [new issue](https://github.com/blocoio/snowflake/issues/new) in the original repository
+with your bug reports and ideas.
 
 ### Translations
 
 Help us translate the app! We're using [Weblate](https://hosted.weblate.org/projects/snowflake-volunteers/)
 to manage the translations. If you can't find your language there, feel free to add it.
+The iOS and macOS apps use the same translations. The few texts that only they have are in
+[`iosApp/Translations`](iosApp/Translations), and aren't on Weblate yet.
 
 ## Panic Kit Support
 
-This app responds to "Panic Button" apps such as [Ripple](https://github.com/guardianproject/ripple).
+The Android app responds to "Panic Button" apps such as [Ripple](https://github.com/guardianproject/ripple).
 If the panic button is triggered, the app will delete all data, reset user preferences, and hide
-itself has an app called "Plants" 🪴. If you open that Plants app, the app's name and icon will be
+itself as an app called "Plants" 🪴. If you open that Plants app, the app's name and icon will be
 restored.
+
+## License
+
+[GNU General Public License v3.0](LICENSE)
