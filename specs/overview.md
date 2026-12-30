@@ -73,6 +73,16 @@ Smaller changes for later:
   [Tor's own page](https://support.torproject.org/tor-browser/getting-started/installing/), which has steps for all
   five and names Onion Browser for iOS. iOS then no longer needs its own version in `iosApp/Translations`
   (decision 45). The new text has to be translated again in every language.
+- iOS has no shortcut to Snowflake outside the app, while Android has a Quick Settings tile and a notification. We want
+  to add widgets, and to explore these too:
+  - [Controls](https://developer.apple.com/documentation/widgetkit/creating-controls-to-perform-actions-across-the-system)
+    are the closest to a Quick Settings tile. They are buttons and switches for Control Center, the Lock Screen and the
+    Action button. They need iOS 18, which is already our minimum, and use the same framework as widgets.
+  - [Live Activities](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)
+    are the closest to the notification. They show on the Lock Screen and in the Dynamic Island, for up to 8 hours.
+
+  None of them is likely to keep the proxy running, because iOS still decides how long an app runs in the background.
+  First we have to find out if a switch can start the proxy, or has to open the app to do it.
 
 The order can change as we learn.
 
