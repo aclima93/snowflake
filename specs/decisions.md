@@ -71,10 +71,15 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 62 | The macOS menu bar icon is the snowflake of the iOS icon as a stencil | Matches the app and the other icons in the menu bar | macOS picks white or black, depending on the menu bar |
 | 63 | On macOS, the Dock icon shows only while the window is open, and the menu has an option to never show it | An app that stays open doesn't take up space in the Dock | Harder to notice that the app is running |
 | 64 | While Snowflake is off, the menu bar icon has a pause sign in a ring, with the tips of the snowflake around it. While it is on, it is the whole snowflake | People can see the state without opening the menu | It follows the switch. It doesn't show when Snowflake is on but its settings keep it stopped |
+| 65 | The macOS app is shared as a `.dmg` in GitHub's releases, first without Apple's signature and as a pre-release, with a hash and an attestation | Free, and anyone can check where the file came from | macOS blocks the first launch until people allow it in System Settings |
+| 66 | Bloco's Apple membership signs it later, if Bloco has one and agrees | People see that name when they open the app | Depends on Bloco |
+| 67 | fastlane builds and packages the Apple apps, and GitHub Actions runs it | The iOS app will go to TestFlight, so both share one pipeline | One more tool than a script |
+| 68 | Published releases are immutable | Nobody can replace a file that people already checked | A mistake needs a new version |
+| 69 | Versions are tagged `macos-0.1`, and later `ios-0.1` when the owner is happy with the iOS app | They don't mix with Android's versions | Each app has its own numbers |
 
 ## Open
 
 | | Question | Options | Needed by |
 |---|---|---|---|
 | D | What bundle identifier? | `io.github.aclima93.snowflake` as a placeholder, or another | Before registering with Apple |
-| F | Can a GPL-3.0 app go on the App Store? | Needs an answer from Bloco and possibly other copyright holders | Before any release |
+| F | Can a GPL-3.0 app go on the App Store? | Needs an answer from Bloco and possibly other copyright holders | Before TestFlight or the App Store |

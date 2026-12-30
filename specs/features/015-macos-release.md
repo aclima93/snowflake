@@ -1,6 +1,6 @@
 # 015: Sharing the macOS app on GitHub
 
-**Status:** proposed. The owner still has to settle the decisions at the end
+**Status:** proposed. The owner settled its decisions (65 to 69)
 
 ## Purpose
 
@@ -33,13 +33,14 @@ On the owner's Mac, with the app as it is in development:
   image, as expected.
 - The personal team used to try the iOS app is free. It can't make a Developer ID certificate.
 
-## Proposal
+## How it works
 
-Start with what is free, and add Apple's signature without changing anything else once there is a membership.
+Start with what is free, and add Apple's signature once there is a membership. fastlane runs the steps and GitHub Actions
+runs fastlane, so the iOS app can use the same pipeline for TestFlight.
 
-1. **A script**, `iosApp/package_dmg.sh`, builds the app and makes the `.dmg`. It does the same on a Mac and in CI.
-2. **A GitHub Actions workflow** that the owner starts by hand, from `main` only. It runs the macOS tests, runs the script,
-   adds the attestation and creates a **draft** release with the `.dmg`. Nobody sees it until the owner publishes it.
+1. **A fastlane lane**, `mac dmg`, builds the app and makes the `.dmg`. It does the same on a Mac and in CI.
+2. **A GitHub Actions workflow** that the owner starts by hand, from `main` only. It runs the macOS tests, runs the lane,
+   adds the attestation and creates a **draft** pre-release with the `.dmg`. Nobody sees it until the owner publishes it.
 3. **The release text** explains how to check the file and how to open the app:
 
    ```sh
@@ -49,23 +50,32 @@ Start with what is free, and add Apple's signature without changing anything els
 
 4. **[Immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)**,
    a setting of the repository. After publishing, nobody can replace the file or move its tag.
-5. **Later, with a membership:** the workflow also signs the app and the image with Developer ID, sends the image to
-   Apple and attaches Apple's answer to it (`notarytool` and `stapler`, both part of Xcode).
 
-Only the job that creates the release gets permission to write to the repository. The jobs that build and test can only
+Only the job that creates the release gets permission to write to the repository. The job that builds and tests can only
 read it.
 
-## GitHub Actions or fastlane
+## Later, with an Apple membership
 
-| | GitHub Actions and a script | fastlane |
+| Step | macOS | iOS |
 |---|---|---|
-| Build and `.dmg` | Apple's own tools | Wraps the same tools. It has nothing of its own for a `.dmg` |
-| Attestation | Built in | Not possible, it has to run in Actions anyway |
-| Developer ID certificate | A [secret](https://docs.github.com/en/actions/guides/installing-an-apple-certificate-on-macos-runners-for-xcode-development) in the repository | [`match`](https://docs.fastlane.tools/actions/match/) keeps it encrypted in a private repository, which helps when several people or repositories share it |
-| Notarization | `notarytool` | The `notarize` action, which wraps it |
+| Certificates | [`match`](https://docs.fastlane.tools/actions/match/) with a Developer ID, kept encrypted in a private repository | `match` with a distribution certificate |
+| In CI | [`setup_ci`](https://docs.fastlane.tools/actions/setup_ci/) keeps them in a keychain that lasts only for the run | The same |
+| Send to Apple | `notarize` | [`upload_to_testflight`](https://docs.fastlane.tools/getting-started/ios/beta-deployment/) |
+| People get it from | The same GitHub release, now without a warning | TestFlight. Each build lasts [90 days](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/), and Apple may review it first for people outside the team |
 
-We propose only GitHub Actions. The repository already has fastlane, but only to upload the Android app to Google Play.
-It becomes useful here if the iOS app goes to TestFlight or the App Store, or if several people have to sign.
+TestFlight and Developer ID need the same membership, so one is enough for both. We don't write these lanes before we can
+try them.
+
+## What does what
+
+| | fastlane | GitHub Actions |
+|---|---|---|
+| Runs | On a Mac and in CI | Only in CI |
+| Build, certificates, notarization, TestFlight | Yes | No |
+| `.dmg` | A lane that calls Apple's `hdiutil`, because fastlane has no action for it | No |
+| Attestation, hash and draft release | No | Yes |
+
+The repository already used fastlane to upload the Android app to Google Play. That lane doesn't change.
 
 ## Android vs iOS vs macOS
 
@@ -76,7 +86,7 @@ It becomes useful here if the iOS app goes to TestFlight or the App Store, or if
 
 ## Not in scope
 
-The Mac App Store, updates from inside the app, Intel Macs, and releases of the original project.
+The Mac App Store, the TestFlight lane itself, updates from inside the app, Intel Macs, and releases of the original project.
 
 ## Risks
 
@@ -89,22 +99,18 @@ The Mac App Store, updates from inside the app, Intel Macs, and releases of the 
 
 ## Acceptance criteria
 
-1. One command makes the `.dmg` on a Mac, and the workflow uses the same one.
+1. `bundle exec fastlane mac dmg` makes the `.dmg` on a Mac, and the workflow runs the same lane.
 2. The workflow only runs when the owner starts it, and creates a draft release.
 3. `gh attestation verify` accepts the published `.dmg`, and rejects it after changing one byte.
 4. The hash on the release page is the hash of the downloaded file.
 5. On another Mac, or another account, the app opens from the downloaded `.dmg` by following the release text.
 6. With Developer ID: the same Mac opens it with no trip to System Settings, and `spctl` accepts it.
 
-## Decisions for the owner
+## Before the first public release
 
-| | Question | Recommendation |
-|---|---|---|
-| 1 | Release without Apple's signature first? | Yes, marked as a pre-release for people who want to try it. Wait for Developer ID before recommending it to everyone |
-| 2 | Whose Apple membership would sign it? | Bloco's, if it has one and agrees, because people see that name. Apple can [waive the fee](https://developer.apple.com/help/account/membership/fee-waivers/) for some nonprofits, but not for individuals |
-| 3 | GitHub Actions, fastlane or both? | Only GitHub Actions, with a script |
-| 4 | Turn on immutable releases? | Yes. It is a setting that only the owner can change |
-| 5 | How to name versions? | Tags such as `macos-0.1`, so they don't mix with Android's |
-
-The final bundle identifier (open question D) should be settled before the first public release. Changing it later makes
-macOS treat the app as a different one, without the settings and statistics people had.
+- Settle the final bundle identifier (open question D). Changing it later makes macOS treat the app as a different one,
+  without the settings and statistics people had.
+- Settle if a GPL-3.0 app can go on the App Store (open question F) before using TestFlight, which has Apple's terms too.
+- Ask Bloco if it has an Apple membership and agrees to sign the app. People see that name. Apple can
+  [waive the fee](https://developer.apple.com/help/account/membership/fee-waivers/) for some nonprofits, but not for
+  individuals.
