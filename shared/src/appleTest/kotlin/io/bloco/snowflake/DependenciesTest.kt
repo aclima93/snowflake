@@ -52,10 +52,10 @@ class DependenciesTest {
         }
 
     @Test
-    fun keepsDataOutOfBackups() {
+    fun includesDataInBackups() {
         val values = NSURL.fileURLWithPath(directory).resourceValuesForKeys(listOf(NSURLIsExcludedFromBackupKey), null)
 
-        assertEquals(true, values?.get(NSURLIsExcludedFromBackupKey))
+        assertEquals(false, values?.get(NSURLIsExcludedFromBackupKey))
     }
 
     private class FakeProxy : SnowflakeProxy {
