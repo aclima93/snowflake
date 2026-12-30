@@ -1,6 +1,6 @@
 """Writes Sources/Localizable.xcstrings. XcodeGen runs it, see README.md
 
-The texts come from Android's strings.xml files. The ones in Translations exist only on iOS, or replace Android's.
+The texts come from Android's strings.xml files. The ones in Translations exist only on iOS and macOS.
 """
 
 import json

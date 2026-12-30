@@ -16,3 +16,5 @@ iosApp/Sources/Localizable.xcstrings
 iosApp/build
 xcuserdata
 iosApp/Sources/AppIcon.icon
+iosApp/Mac/Info.plist
+iosApp/Sources/Mac/MenuBar.xcassets

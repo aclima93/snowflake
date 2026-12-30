@@ -94,6 +94,7 @@ struct HomeScreen: View {
                 .foregroundStyle(Theme.text)
                 .frame(width: 44, height: 44)
         }
+        .buttonStyle(.borderless)
         .accessibilityLabel(label)
         .accessibilityShowsLargeContentViewer {
             Image(systemName: icon)
@@ -107,6 +108,7 @@ struct HomeScreen: View {
                 .font(.app(16, relativeTo: .headline, weight: .semibold))
                 .foregroundStyle(isEnabled ? Theme.onEnabledCard : Theme.text)
         }
+        .appControls()
         .tint(Theme.primary)
         // VoiceOver already says if it is on. Voice Control also accepts the text on the screen
         .accessibilityLabel(Text(.appName))

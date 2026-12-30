@@ -1,0 +1,48 @@
+import BackgroundTasks
+import SwiftUI
+
+@main
+struct SnowflakeApp: App {
+    // Tests create what they need, without real data or network
+    private static let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+
+    init() {
+        guard !Self.isTesting else { return }
+
+        // iOS requires this before the app finishes launching
+        BGTaskScheduler.shared.register(
+            forTaskWithIdentifier: AppleBackgroundScheduler.identifier,
+            using: .main
+        ) { task in
+            MainActor.assumeIsolated {
+                AppModel.shared.run(task)
+                Task { await AppModel.shared.refreshStunServers() }
+            }
+        }
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            if !Self.isTesting {
+                PhoneRoot()
+            }
+        }
+    }
+}
+
+private struct PhoneRoot: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var model = AppModel.shared
+
+    var body: some View {
+        RootView(model: model)
+            .onChange(of: scenePhase, initial: true) {
+                model.setOpen(scenePhase != .background)
+            }
+            // Locking the screen stops the proxy, until iOS runs it in the background
+            .onChange(of: model.isProxyActive, initial: true) {
+                UIApplication.shared.isIdleTimerDisabled = model.isProxyActive
+            }
+            .task { await model.refreshStunServers() }
+    }
+}

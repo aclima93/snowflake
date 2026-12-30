@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_background_context">Chúng tôi sẽ yêu cầu iOS để bắt đầu chạy ứng dụng dưới nền</string>
-    <string name="about_text4">Không. Nếu bạn muốn vượt thoát kiểm duyệt, bạn cần tải về ứng dụng vận hành mạng Tor như Onion Browser hoặc Orbot và chọn Snowflake trong cài đặt của ứng dụng.</string>
+    <string name="settings_background_context_ios">Chúng tôi sẽ yêu cầu iOS để bắt đầu chạy ứng dụng dưới nền</string>
+    <string name="about_text4_ios">Không. Nếu bạn muốn vượt thoát kiểm duyệt, bạn cần tải về ứng dụng vận hành mạng Tor như Onion Browser hoặc Orbot và chọn Snowflake trong cài đặt của ứng dụng.</string>
 </resources>

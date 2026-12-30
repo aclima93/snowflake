@@ -23,8 +23,9 @@ Show the iOS app in the same languages as the Android app, without anyone transl
   placeholders and escaped characters, and uses English where a translation is missing. Without that, iOS shows the
   name of the key.
 - The texts that only iOS has go in `iosApp/Translations`, in Android's format, so Weblate can translate them too. A
-  text there replaces Android's text with the same name. Two need that: `settings_background_context`, which says "iOS"
-  instead of "Android", and `about_text4`, which names Onion Browser (decision 45).
+  text there replaces Android's text with the same name. Two differ from
+  Android: `settings_background_context_ios`, which says "iOS", and `about_text4_ios`, which names Onion Browser
+  (decision 45).
 - The Swift code does not change, because the names of the texts stay the same.
 
 Not in scope: new languages, better translations of existing texts, the App Store page, and any change to Android.

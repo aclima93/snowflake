@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_background_context">Pediremos ao iOS para correr o aplicativo em segundo plano</string>
-    <string name="about_text4">Não. Se quiser contornar a censura, precisa de baixar um aplicativo com suporte para o Tor como o Onion Browser ou o Orbot e selecionar Snowflake nas configurações do aplicativo.</string>
+    <string name="settings_background_context_ios">Pediremos ao iOS para correr o aplicativo em segundo plano</string>
+    <string name="about_text4_ios">Não. Se quiser contornar a censura, precisa de baixar um aplicativo com suporte para o Tor como o Onion Browser ou o Orbot e selecionar Snowflake nas configurações do aplicativo.</string>
     <string name="home_notice_open">Mantenha esta app aberta para ajudar ao máximo.</string>
     <string name="home_notice_open_wifi">Mantenha esta app aberta e ligada ao Wi-Fi para ajudar ao máximo.</string>
     <string name="home_notice_open_charging">Mantenha esta app aberta e o dispositivo a carregar para ajudar ao máximo.</string>
@@ -16,4 +16,11 @@
         <item quantity="many">%d de ligações</item>
         <item quantity="other">%d ligações</item>
     </plurals>
+
+    <string name="settings_background_context_mac">Abrir a app ao iniciar sessão</string>
+    <string name="settings_login_item_off">O Snowflake está desligado nos itens de início de sessão do Mac, por isso não vai abrir quando inicias sessão</string>
+    <string name="home_notice_closed_mac">Continua a correr quando esta janela é fechada e para enquanto o Mac está em repouso.</string>
+    <string name="menu_open">Abrir o Snowflake</string>
+    <string name="menu_show_in_dock">Mostrar na Dock</string>
+    <string name="menu_quit">Sair do Snowflake</string>
 </resources>

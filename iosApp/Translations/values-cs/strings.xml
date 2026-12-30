@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_background_context">Požádáme iOS, aby spustil aplikaci na pozadí</string>
-    <string name="about_text4">Ne. Pokud chcete obejít cenzuru, musíte si stáhnout aplikaci využívající Tor, například Onion Browser nebo Orbot, a v nastavení aplikace vybrat připojení skrz Snowflake.</string>
+    <string name="settings_background_context_ios">Požádáme iOS, aby spustil aplikaci na pozadí</string>
+    <string name="about_text4_ios">Ne. Pokud chcete obejít cenzuru, musíte si stáhnout aplikaci využívající Tor, například Onion Browser nebo Orbot, a v nastavení aplikace vybrat připojení skrz Snowflake.</string>
 </resources>
