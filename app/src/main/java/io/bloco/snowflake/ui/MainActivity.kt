@@ -22,6 +22,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.core.net.toUri
@@ -70,6 +71,7 @@ class MainActivity : ComponentActivity() {
                                 dependencies = dependencies,
                                 screenBackgroundColor = containerColor,
                             )
+                            ProxyAnnouncement(state.isRunning, Modifier.align(Alignment.BottomEnd))
                         }
                     }
                 }

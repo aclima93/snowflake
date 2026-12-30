@@ -2,6 +2,7 @@
 <resources>
     <string name="close">Fechar</string>
     <string name="snowflake_disabled">Ativar Snowflake. Ajude outros contornar a censura.</string>
+    <string name="home_about_hint">Saber mais sobre o Snowflake</string>
     <string name="snowflake_enabled">Snowflake Ativo. Está a ajudar contornar a censura.</string>
     <string name="snowflake_stopped">Parado</string>
     <string name="snowflake_starting">A iniciar…</string>

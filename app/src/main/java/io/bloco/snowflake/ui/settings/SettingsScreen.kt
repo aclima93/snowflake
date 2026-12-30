@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Icon
@@ -30,6 +30,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -86,12 +90,12 @@ private fun BackgroundSetting(
         verticalAlignment = Alignment.CenterVertically,
         modifier =
             Modifier
-                .selectable(
-                    selected = background,
+                .toggleable(
+                    value = background,
                     role = Role.Switch,
-                    onClick = {
-                        onEvent(SettingsViewModel.Event.BackgroundChange(!background))
-                        hapticFeedback.forSwitch(!background)
+                    onValueChange = {
+                        onEvent(SettingsViewModel.Event.BackgroundChange(it))
+                        hapticFeedback.forSwitch(it)
                     },
                 ).padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
@@ -127,12 +131,12 @@ private fun UnmeteredSetting(
         verticalAlignment = Alignment.CenterVertically,
         modifier =
             Modifier
-                .selectable(
-                    selected = unmeteredOnly,
+                .toggleable(
+                    value = unmeteredOnly,
                     role = Role.Switch,
-                    onClick = {
-                        onEvent(SettingsViewModel.Event.UnmeteredOnlyChange(!unmeteredOnly))
-                        hapticFeedback.forSwitch(!unmeteredOnly)
+                    onValueChange = {
+                        onEvent(SettingsViewModel.Event.UnmeteredOnlyChange(it))
+                        hapticFeedback.forSwitch(it)
                     },
                 ).padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
@@ -168,12 +172,12 @@ private fun ChargingSetting(
         verticalAlignment = Alignment.CenterVertically,
         modifier =
             Modifier
-                .selectable(
-                    selected = chargingOnly,
+                .toggleable(
+                    value = chargingOnly,
                     role = Role.Switch,
-                    onClick = {
-                        onEvent(SettingsViewModel.Event.ChargingOnlyChange(!chargingOnly))
-                        hapticFeedback.forSwitch(!chargingOnly)
+                    onValueChange = {
+                        onEvent(SettingsViewModel.Event.ChargingOnlyChange(it))
+                        hapticFeedback.forSwitch(it)
                     },
                 ).padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
@@ -204,11 +208,26 @@ private fun CapacitySetting(
     onEvent: (SettingsViewModel.Event) -> Unit,
 ) {
     val hapticFeedback = LocalHapticFeedback.current
+    val title = stringResource(R.string.settings_capacity)
+    val text =
+        when (val capacity = state.capacity) {
+            is Capacity.Specific ->
+                pluralStringResource(
+                    R.plurals.settings_capacity_specific,
+                    capacity.value.toInt(),
+                    capacity.value,
+                )
+
+            Capacity.Unlimited -> stringResource(R.string.settings_capacity_unlimited)
+            null -> ""
+        }
+    // TalkBack reads both texts in the slider, instead of a percentage
     Text(
-        text = stringResource(R.string.settings_capacity),
+        text = title,
         style = MaterialTheme.typography.titleMediumEmphasized,
         modifier =
             Modifier
+                .semantics { hideFromAccessibility() }
                 .padding(horizontal = 16.dp, vertical = 8.dp),
     )
     Slider(
@@ -226,26 +245,19 @@ private fun CapacitySetting(
         steps = CAPACITY_RANGE_VALUES.size - 2,
         modifier =
             Modifier
-                .padding(horizontal = 16.dp)
+                .semantics {
+                    contentDescription = title
+                    stateDescription = text
+                }.padding(horizontal = 16.dp)
                 .padding(bottom = 8.dp),
     )
     Text(
-        text =
-            when (val capacity = state.capacity) {
-                is Capacity.Specific ->
-                    pluralStringResource(
-                        R.plurals.settings_capacity_specific,
-                        capacity.value.toInt(),
-                        capacity.value,
-                    )
-
-                Capacity.Unlimited -> stringResource(R.string.settings_capacity_unlimited)
-                null -> ""
-            },
+        text = text,
         textAlign = TextAlign.End,
         style = MaterialTheme.typography.labelLarge,
         modifier =
             Modifier
+                .semantics { hideFromAccessibility() }
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
     )

@@ -1,6 +1,6 @@
 # 014: Accessibility
 
-**Status:** in development. iOS first, then Android in its own pull request
+**Status:** in development. Each platform has its own pull request
 
 ## Purpose
 
@@ -31,6 +31,8 @@ only read the code. The contrast of every text is above the recommended minimum 
 |---|---|---|
 | Very large text | Up to 200%, chosen by the person | Up to about 300%, in five extra sizes. Fixes 1, 2, 3 and 11 apply only to those |
 | Text that doesn't fit | Slides sideways | Goes to the next line, or the layout changes |
+| When the proxy starts, screen readers say | "Snowflake is Active. You’re helping bypass censorship." | "Snowflake: Looking for someone to help…" |
+| How it is announced | An invisible element at the end of every screen, which TalkBack reads when its text changes. TalkBack can also stop on it, so its text must stay true while the proxy runs | A direct announcement. Android's equivalent is deprecated, and TalkBack may ignore it |
 
 ## Acceptance criteria
 
@@ -42,3 +44,5 @@ only read the code. The contrast of every text is above the recommended minimum 
 5. VoiceOver says when the proxy starts and stops, but not each time someone connects.
 6. VoiceOver says what the home screen's large text opens.
 7. TalkBack does the same on Android, and fixes 4 to 7 are in place.
+8. With normal text sizes, no Android screen changes. With the largest text, the whole home screen can be reached by
+   scrolling.

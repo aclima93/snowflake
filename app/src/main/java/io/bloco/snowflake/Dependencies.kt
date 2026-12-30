@@ -107,6 +107,7 @@ class Dependencies(
 
     val mainViewModel by lazy {
         MainViewModel(
+            getSnowflakeState = snowflakeManager::state,
             getAppConfig = appDataStore::appConfig,
         )
     }

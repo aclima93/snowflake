@@ -8,7 +8,6 @@
     <string name="home_notice_open_wifi_charging">Mantenha esta app aberta, com Wi-Fi e a carregar, para ajudar ao máximo.</string>
     <string name="home_notice_closed_background">Quando está fechada, é o iOS que decide quando o Snowflake pode correr.</string>
     <string name="home_notice_closed_stops">O Snowflake para quando a app é fechada.</string>
-    <string name="home_about_hint">Saiba mais sobre o Snowflake</string>
     <string name="settings_background_refresh_off">A “Atualização em segundo plano” está desligada, por isso o iOS não vai abrir a app</string>
     <string name="settings_open_system">Abrir Definições</string>
     <string name="stats_row">%1$s, %2$s, %3$s recebidos, %4$s enviados</string>
