@@ -18,17 +18,26 @@ open Snowflake.xcodeproj
 
 Choose the `Snowflake` scheme for iOS, or `SnowflakeMac` for macOS.
 
-You can also build and open the macOS app without Xcode's window:
+You can also build and open the apps without Xcode's window, from the folder above this one. The scripts generate the
+project too:
 
 ```sh
-xcodebuild build -project Snowflake.xcodeproj -scheme SnowflakeMac -derivedDataPath build
-open build/Build/Products/Debug/Snowflake.app
+bash scripts/ios.sh
+bash scripts/macos.sh
 ```
 
-It needs no Apple account. An iPhone or iPad does: choose your team and a bundle identifier of your own in Xcode, under
-Signing & Capabilities. A free team is enough, but the app stops opening after 7 days. `xcodegen generate` clears both.
-Don't commit them.
+To only generate it, for example after pulling changes, use `bash scripts/generate.sh`.
 
+If your own `xcodebuild` commands fail with "requires Xcode", the Mac is using Apple's Command Line Tools instead. The
+scripts find Xcode by themselves. For everything else choose it once, with the path of yours:
+
+```sh
+sudo xcode-select -s /Applications/Xcode.app
+```
+
+The macOS app needs no Apple account. An iPhone or iPad does: choose your team and a bundle identifier of your own in
+Xcode, under Signing & Capabilities. A free team is enough, but the app stops opening after 7 days. `xcodegen generate`
+clears both. Don't commit them.
 
 `Snowflake.xcodeproj` is generated and not committed. Change `project.yml` instead, then run
 `xcodegen generate` again. Xcode builds the Kotlin code as part of every
