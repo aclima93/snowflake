@@ -31,6 +31,10 @@ struct ScreenSnapshots {
         assertScreen(settings, colorScheme: colorScheme)
     }
 
+    @Test func settingsLargestText() {
+        assertLargestText(settings)
+    }
+
     private var settings: some View {
         let config = models.AppConfig(isEnabled: true, background: true, unmeteredOnly: true, chargingOnly: false)
         return SettingsScreen(
