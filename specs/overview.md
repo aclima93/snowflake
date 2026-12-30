@@ -32,7 +32,7 @@ iOS and macOS share, and anything that can't work on both stays in the app.
 The proxy runs while the app is open, and in the background when iOS allows it. The user can turn it on
 and off, see connected clients and today's traffic, change settings, and see past statistics.
 
-Not included: the panic button, a Control Center control and App Store release.
+Not included: the panic button, a Control Center control and App Store release. TestFlight comes later.
 
 ## How we work
 
@@ -63,6 +63,7 @@ review once the owner has made its decisions and answered its questions.
 12. [Backups on iOS](features/012-ios-backup.md)
 13. [iOS app icon](features/013-ios-icon.md)
 14. [Accessibility](features/014-accessibility.md) of both apps
+15. [Sharing the macOS app on GitHub](features/015-macos-release.md)
 
 Smaller changes for later:
 
