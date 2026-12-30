@@ -15,3 +15,4 @@ iosApp/Info.plist
 iosApp/Sources/Localizable.xcstrings
 iosApp/build
 xcuserdata
+iosApp/Sources/AppIcon.icon
