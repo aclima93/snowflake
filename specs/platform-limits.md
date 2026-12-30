@@ -25,6 +25,7 @@ official documentation, and **to test** when we expect it but have no proof.
 | Swift export also exports every library whose types appear in public code, even as an `implementation` dependency | DataStore's generated Swift does not compile. `AppDataStore` and `FetchStunServers` are hidden from Swift with `@HiddenFromObjC`, so Kotlin has to create them | Confirmed on the Mac |
 | `@HiddenFromObjC` does not work with Room | Room generates public subclasses without the annotation, and Kotlin rejects them. The database stays visible to Swift, and so does Room | Confirmed on the Mac |
 | Swift export keeps the type of a `Flow` or `StateFlow`, but not of an `ImmutableList` | Swift can read a view model's state. The lists in `StatsViewModel` need a cast | Confirmed in generated code |
+| On macOS, the shared library links only when Xcode removes unused code | Kotlin includes every function of the system's libraries, some of which the macOS SDK doesn't offer. iOS targets remove unused code by default, and the macOS target needs `DEAD_CODE_STRIPPING` | Confirmed on the Mac |
 | Everything else in the moved models works from Swift | Data classes compare by value and keep `copy` with every argument, enums become Swift enums, and sealed interfaces can be used in a `switch` through `sealedType()` | Tested in Swift |
 | Kotlin 2.5 [no longer treats values from Java as non-null after `==`](https://kotlinlang.org/docs/compatibility-guide-25.html) | `StatsStore.today()` needed an explicit null check. The only source change for the upgrade | Confirmed in CI |
 | Kotlin 2.5.0 is [fully compatible up to Gradle 9.8.1](https://kotlinlang.org/docs/whatsnew25.html) | We use 9.9.2. Android, iOS and macOS all build and pass the shared test with this pair | No problem found in CI |
@@ -44,7 +45,9 @@ These would apply to an app written entirely in Swift too.
 | No WorkManager equivalent that enforces Wi-Fi and charging rules on a running proxy | The app watches network and power itself. The rules are shared Kotlin | Works in tests, not tried on a device yet |
 | No battery optimisation exemption to request | The Android prompt has no iOS version | To test |
 | An app can change its icon but not its name | The panic button's "Plants" disguise is only partly possible | To test |
-| iOS and macOS read battery state through different APIs | The iOS app reads it in Swift and tells the shared code | Confirmed in code |
+| iOS and macOS read battery state through different APIs | Each app reads it in Swift and tells the shared code | Confirmed in code |
+| On macOS, iOS background tasks [don't open an app that isn't running](https://developer.apple.com/forums/thread/807388) | The macOS app stays open and opens at login instead | Documented by Apple's support |
+| SwiftUI draws the same controls differently on a Mac | Switches become checkboxes, and forms and buttons change too. Screens need small adjustments to look like the iOS ones | Confirmed on the Mac |
 
 ## Limits on every platform
 
@@ -59,4 +62,4 @@ These would apply to an app written entirely in Swift too.
 Confirmed for 5.9.0, the version Android uses. The published binary contains macOS (arm64 and x86_64),
 iOS device (arm64) and iOS simulator (arm64 and x86_64) builds, and matches the checksum in its Swift
 package. The package requires iOS 15 or macOS 12. It has no Mac Catalyst build. It runs in the iOS
-simulator. We have not run it on macOS or on a device yet.
+simulator, on an iPad and on macOS inside Apple's sandbox. On macOS we only tried it with local addresses.

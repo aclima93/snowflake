@@ -14,22 +14,22 @@ Android app for [Tor Snowflake](https://snowflake.torproject.org) volunteers.
 
 ## Platforms
 
-This fork is bringing the Android app to iOS and iPadOS, and then to macOS if that goes well. Only the
+This fork is bringing the Android app to iOS and iPadOS, and then to macOS. Only the
 Android app is usable today. The [specs](specs/overview.md) explain the plan.
 
 | | Android | iOS and iPadOS | macOS |
 |---|---|---|---|
-| App | Available | All of Android's screens, in development | Not started |
-| Minimum version | Android 8.0 | 18 | To be decided |
+| App | Available | All of Android's screens, in development | [Planned](specs/features/010-macos-app.md) |
+| Minimum version | Android 8.0 | 18 | 15, on Apple silicon |
 | Run a Snowflake proxy | Yes | Yes | Not started |
-| Keep running in the background | Yes | Only when iOS allows it, about 5 minutes every half hour on the first iPad tried | To be decided |
+| Keep running in the background | Yes | Only when iOS allows it, about 5 minutes every half hour on the first iPad tried | Planned, while the Mac is awake |
 | Limit how many people to help | Yes | Yes | Not started |
 | Run only on Wi-Fi or while charging | Yes | Yes | Not started |
 | Statistics | Yes | Yes | Not started |
-| Settings and statistics included in device backups | Yes, in the Google account's backup | Yes, in iCloud or computer backups | To be decided |
+| Settings and statistics included in device backups | Yes, in the Google account's backup | Yes, in iCloud or computer backups | Planned, in backups such as Time Machine |
 | Translations | Yes | Yes, the same ones | Not started |
-| Quick Settings tile | Yes | Not planned for the first version | To be decided |
-| Panic button support | Yes | Not planned for the first version | To be decided |
+| Quick Settings tile | Yes | Not planned for the first version | Planned, as a menu bar icon |
+| Panic button support | Yes | Not planned for the first version | Not planned for the first version |
 
 ## Screenshots
 

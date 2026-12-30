@@ -9,7 +9,7 @@ Learning Kotlin is not a goal.
 ## Targets
 
 1. **iOS and iPadOS 18 or later**, in one app.
-2. **macOS on Apple silicon**, if the first target goes well.
+2. **macOS 15 or later on Apple silicon**, in a native app.
 
 Android keeps working throughout.
 
@@ -58,7 +58,7 @@ review once the owner has made its decisions and answered its questions.
 8. [Settings](features/008-ios-settings.md), [statistics](features/008-ios-statistics.md) and
    [about](features/008-ios-about.md) screens
 9. [Translations](features/009-ios-translations.md)
-10. macOS app
+10. [macOS app](features/010-macos-app.md)
 11. [Running in the background on iOS](features/011-ios-background.md), built right after feature 7
 12. [Backups on iOS](features/012-ios-backup.md)
 13. [iOS app icon](features/013-ios-icon.md)
@@ -80,5 +80,6 @@ The order can change as we learn.
 
 Apple builds and tests run in CI, on GitHub's free macOS machines, which are often scarce, and on the
 owner's Mac. The Mac has Xcode 26.6, JDK 25 and XcodeGen, and can install more iOS versions with Xcodes.
-It has only part of the Android SDK, so Android is checked in CI. The same tests, including snapshots,
-must run there with the same command, plus the iOS versions CI doesn't have.
+The same tests, including snapshots, must run there with the same command, plus the iOS versions CI
+doesn't have. The Mac also builds and tests the Android app, but its images differ from CI's in a few pixels that
+nobody can see, so the approved Android images still come from CI.
