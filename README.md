@@ -27,7 +27,7 @@ Android app is usable today. The [specs](specs/overview.md) explain the plan.
 | Run only on Wi-Fi or while charging | Yes | Yes | Not started |
 | Statistics | Yes | Yes | Not started |
 | Settings and statistics included in device backups | Yes, in the Google account's backup | No, by design. They stay on the device | To be decided |
-| Translations | Yes | Planned | Not started |
+| Translations | Yes | Yes, the same ones | Not started |
 | Quick Settings tile | Yes | Not planned for the first version | To be decided |
 | Panic button support | Yes | Not planned for the first version | To be decided |
 

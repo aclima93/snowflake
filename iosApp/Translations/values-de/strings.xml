@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_background_context">Wir bitten iOS, die App im Hintergrund zu starten</string>
+    <string name="about_text4">Nein. Wenn du Zensur umgehen möchtest, musst du eine Tor-basierte App wie den Onion Browser oder Orbot herunterladen und in den Einstellungen der App „Snowflake“ auswählen.</string>
+</resources>

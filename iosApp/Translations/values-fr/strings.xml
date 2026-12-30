@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_background_context">Nous allons demander à iOS de lancer l\'application en arrière-plan</string>
+    <string name="about_text4">Non. Si vous souhaitez contourner la censure, vous devez télécharger une application utilisant le réseau Tor, telle qu\'Onion Browser ou Orbot, puis sélectionner « Snowflake » dans les paramètres de l\'application.</string>
+</resources>

@@ -57,7 +57,7 @@ review once the owner has made its decisions and answered its questions.
 7. [iOS home screen with a working proxy](features/007-ios-home-screen.md)
 8. [Settings](features/008-ios-settings.md), [statistics](features/008-ios-statistics.md) and
    [about](features/008-ios-about.md) screens
-9. Translations, Wi-Fi and charging rules
+9. [Translations](features/009-ios-translations.md)
 10. macOS app
 11. [Running in the background on iOS](features/011-ios-background.md), built right after feature 7
 
@@ -65,6 +65,11 @@ Smaller changes for later:
 
 - On Android and iOS, the home screen says "You're helping bypass censorship" even while the settings keep the proxy
   stopped, for example without a charger. It should say what Snowflake is waiting for.
+- The about screen's answer on how to get around censorship (`about_text4`) should be the same text on Android and iOS.
+  It should cover Windows, macOS, Linux, Android and iOS, and link to
+  [Tor's own page](https://support.torproject.org/tor-browser/getting-started/installing/), which has steps for all
+  five and names Onion Browser for iOS. iOS then no longer needs its own version in `iosApp/Translations`
+  (decision 45). The new text has to be translated again in every language.
 
 The order can change as we learn.
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_background_context">我们将要求 iOS 在后台启动该应用</string>
+    <string name="about_text4">不可以。如果您想绕过审查，您需要下载一个基于 Tor 的应用程序，例如 Onion Browser 或 Orbot，并在应用程序的设置中选择 Snowflake。</string>
+</resources>

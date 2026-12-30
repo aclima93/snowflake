@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_background_context">iOS\'e uygulamayı arkada çalışması için izin isteyeceğiz</string>
+    <string name="about_text4">Hayır, eğer sansürden kaçınmak istiyorsanız Onion Browser gibi Tor ya da Orbot\'la güçlendirilmiş bir uygulama yüklemeniz gereklidir ve uygulama ayarlarından Snowflake\'i seçmeniz gerek.</string>
+</resources>

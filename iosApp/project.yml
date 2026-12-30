@@ -1,5 +1,7 @@
 name: Snowflake
 options:
+  # Writes Localizable.xcstrings
+  preGenCommand: python3 generate_texts.py
   deploymentTarget:
     iOS: "18.0"
 

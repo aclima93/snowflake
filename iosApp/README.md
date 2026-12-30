@@ -17,6 +17,17 @@ open Snowflake.xcodeproj
 `xcodegen generate` again. Xcode builds the Kotlin code as part of every
 build, using [Swift export](https://kotlinlang.org/docs/native-swift-export.html).
 
+## Texts
+
+`Sources/Localizable.xcstrings` is generated and not committed. `xcodegen generate` writes it from two places:
+
+- [`app/src/main/res`](../app/src/main/res), Android's texts and translations. Both apps use them.
+- [`Translations`](Translations), in the same format, for texts that only iOS has. A text here replaces Android's
+  text with the same name.
+
+To add or change a text, edit the `strings.xml` and run `xcodegen generate`. Swift then has it by name:
+`stats_today` is `Text(.statsToday)`. A missing translation shows English.
+
 ## Test
 
 The tests check that Swift can use the shared Kotlin code, and that no screen changed by accident:
