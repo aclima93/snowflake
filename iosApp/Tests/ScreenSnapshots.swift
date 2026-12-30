@@ -34,6 +34,11 @@ struct ScreenSnapshots {
         assertScreen(screen, colorScheme: colorScheme)
     }
 
+    @Test(arguments: [ColorScheme.light, .dark])
+    func about(colorScheme: ColorScheme) {
+        assertScreen(AboutScreen(close: {}), colorScheme: colorScheme)
+    }
+
     // More rows than the Android snapshot, which has no months or years
     @Test(arguments: [ColorScheme.light, .dark])
     func statistics(colorScheme: ColorScheme) {
@@ -70,6 +75,7 @@ struct ScreenSnapshots {
         return HomeScreen(
             state: .init(snowflakeState: state, config: config, stats: stats, isIgnoringBatteryOptimizations: true),
             onEnabledChange: { _ in },
+            openAbout: {},
             openStats: {},
             openSettings: {}
         )
@@ -94,9 +100,20 @@ struct ScreenSnapshots {
                 perceptualPrecision: 0.98,
                 size: UIScreen.main.bounds.size,
                 traits: UITraitCollection(userInterfaceStyle: style)
-            ),
+            ).comparingSavedImages,
             named: "iOS\(version)-\(model)-\(colorScheme)",
             testName: String(testName.prefix { $0 != "(" })
         )
+    }
+}
+
+private extension Snapshotting where Format == UIImage {
+    // An image in memory can hold colors that a PNG can't, so without this small differences look like big ones
+    var comparingSavedImages: Snapshotting {
+        Snapshotting(pathExtension: pathExtension, diffing: diffing, asyncSnapshot: { value in
+            snapshot(value).map { image in
+                image.pngData().flatMap { UIImage(data: $0, scale: image.scale) } ?? image
+            }
+        })
     }
 }

@@ -1,6 +1,128 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "about" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        }
+      }
+    },
+    "about_text1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snowflake allows people to connect to the Tor network in places where Tor is blocked by routing your connection through volunteer proxies located in uncensored countries.\n\nSimilar to VPNs, which help users bypass Internet censorship, Snowflake disguises your Internet activity as though they’re making a video or voice call, making you less detectable to Internet censors."
+          }
+        }
+      }
+    },
+    "about_text2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snowflake uses a technology called WebRTC, which is commonly employed by videoconferencing software. This helps mask your use of Tor from censors by making it appear as though you’re on an audio or video call instead.\n\nLearn more at https://snowflake.torproject.org"
+          }
+        }
+      }
+    },
+    "about_text3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no need to worry about which websites people are accessing through your Snowflake app. Their visible browsing IP address will match their Tor exit node, not yours (since you’re an entrypoint)."
+          }
+        }
+      }
+    },
+    "about_text4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No. If you want to circumvent censorship, you need to download a Tor-powered app such as Onion Browser or Orbot and select Snowflake on the app’s settings."
+          }
+        }
+      },
+      "comment" : "Android's text, with Onion Browser instead of Tor Browser, which does not exist on iOS"
+    },
+    "about_text5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This app was made by Bloco, an Android studio based in Portugal. It was built upon great work by the Tor and Guardian Project teams."
+          }
+        }
+      }
+    },
+    "about_title1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is Snowflake?"
+          }
+        }
+      }
+    },
+    "about_title2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How does Snowflake work?"
+          }
+        }
+      }
+    },
+    "about_title3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is this safe for me?"
+          }
+        }
+      }
+    },
+    "about_title4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can I circumvent censorship using this app?"
+          }
+        }
+      }
+    },
+    "about_title5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who made this app?"
+          }
+        }
+      }
+    },
     "app_name" : {
       "extractionState" : "manual",
       "localizations" : {

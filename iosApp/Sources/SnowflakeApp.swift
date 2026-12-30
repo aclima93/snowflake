@@ -33,6 +33,7 @@ struct SnowflakeApp: App {
 private struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var model = AppModel.shared
+    @State private var isAboutOpen = false
     @State private var stats: StatsModel?
     @State private var settings: SettingsModel?
 
@@ -40,9 +41,13 @@ private struct RootView: View {
         HomeScreen(
             state: model.home.value,
             onEnabledChange: model.setEnabled,
+            openAbout: { isAboutOpen = true },
             openStats: { stats = model.makeStats() },
             openSettings: { settings = model.makeSettings() }
         )
+        .sheet(isPresented: $isAboutOpen) {
+            AboutScreen(close: { isAboutOpen = false })
+        }
         .sheet(item: $stats) { stats in
             StatsScreen(table: stats.table, close: { self.stats = nil })
         }

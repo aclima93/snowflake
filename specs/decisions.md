@@ -51,6 +51,8 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 42 | iOS statistics columns are as wide as their content, and text shrinks only when it can't fit | SwiftUI has no sliding text, and sliding text is harder to read | Very large text sizes are not fully respected on an iPhone |
 | 43 | VoiceOver reads the iOS statistics one row at a time | On its own, a number doesn't say what it counts | Differs from Android, where TalkBack reads each cell |
 | 44 | No hardcoded texts on iOS. Each one is a key in `Localizable.xcstrings`, with Android's name for the same text | Keys fail the build when missing, and shared names let iOS reuse Android's translations later | Until then, the English texts exist in both apps |
+| 45 | The iOS about screen names Onion Browser instead of Tor Browser | There is no Tor Browser for iOS, and people could find a fake one | One text can't reuse Android's translations as they are |
+| 46 | The iOS about screen keeps "Bloco, an Android studio" | It describes Bloco, not this app | It can read oddly on an iPhone |
 
 ## Open
 
