@@ -51,7 +51,7 @@ Not tried: a real connection, the menu bar icon, opening at login and sleep.
 
 | Where | Text |
 |---|---|
-| Below "Run in the background" | Open the app during start-up |
+| Below "Run in the background" | Open the app when you log in |
 | Home notice | It keeps running when you close this window, and stops while your Mac sleeps. |
 | Menu bar | Open Snowflake · Show in Dock · Quit Snowflake |
 
