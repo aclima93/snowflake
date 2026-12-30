@@ -73,12 +73,24 @@ D4:75:4E:FF:DD:C6:12:BE:97:B2:D8:29:85:75:22:90:CB:D7:B2:01:A1:38:B5:B7:23:0E:36
 | [`app`](app) | The Android app |
 | [`iosApp`](iosApp) | The iOS and macOS apps |
 | [`shared`](shared) | The Kotlin code that all of them use |
+| [`scripts`](scripts) | Commands to build and open each app |
 | [`specs`](specs/overview.md) | The plan, one document per feature, and the decisions |
 
-For Android you need JDK 25 and the Android SDK, with its path in `ANDROID_HOME` or in `local.properties`:
+These scripts build an app and open it. Each explains its options with `--help`, and `--build-only` doesn't open the app:
+
+| Command | What it opens |
+|---|---|
+| `bash scripts/android.sh` | The Android app, on the connected phone or an emulator |
+| `bash scripts/ios.sh` | The iOS app, in a simulator |
+| `bash scripts/macos.sh` | The macOS app |
+
+All need JDK 25 and the Android SDK. If the SDK isn't where Android Studio puts it, set its path in `ANDROID_HOME` or in
+`local.properties`. The iOS and macOS apps also need an Apple silicon Mac with Xcode and
+[XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+To test the Android app and the shared code:
 
 ```sh
-./gradlew :app:assembleDebug
 ./gradlew :shared:testAndroidHostTest :app:testDebugUnitTest
 ```
 
