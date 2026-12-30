@@ -25,7 +25,7 @@ Not in scope: the about screen, translations (feature 9), charts, and any change
 
 | | Android | iOS and iPadOS |
 |---|---|---|
-| Text that doesn't fit its column | Slides sideways. "Connections" doesn't fit on a Pixel 9 | Each column is as wide as its content. Text gets smaller only when the chosen size is too large to fit (decision 42) |
+| Text that doesn't fit its column | Slides sideways. "Connections" doesn't fit on a Pixel 9 | Each column is as wide as its content. Text gets smaller only when the chosen size is too large to fit (decision 42), and very large text becomes a list (decision 53) |
 | Traffic numbers | "654 MB" | "653.7 MB", in Apple's format, as on the home screen |
 | Dates | In the phone's language, such as "Jan 15" | Same, written by Apple's own formatter |
 | Screen readers | TalkBack reads each cell on its own | VoiceOver reads one row at a time and names each number (decision 43) |

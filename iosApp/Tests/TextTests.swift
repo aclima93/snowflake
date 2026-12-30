@@ -1,4 +1,5 @@
 import Foundation
+import Shared
 import Testing
 @testable import Snowflake
 
@@ -20,5 +21,15 @@ struct TextTests {
     @Test func statisticsRowNamesItsNumbers() {
         let row = LocalizedStringResource.statsRow("Today", "12 connections", "1.2 MB", "653.7 MB")
         #expect(String(localized: row) == "Today, 12 connections, 1.2 MB received, 653.7 MB sent")
+    }
+
+    @Test func voiceOverHearsOnlyWhenTheProxyStartsOrStops() {
+        typealias State = background.SnowflakeManager.State
+        let running = State.Running(clientsConnected: 0)
+        #expect(running.announcement.map { String($0.characters) } == "Snowflake: Looking for someone to help…")
+        #expect(State.Stopped.shared.announcement.map { String($0.characters) } == "Snowflake: Stopped")
+        #expect(State.Starting.shared.announcement == nil)
+        // Someone connecting is not news
+        #expect(running.isRunning == State.Running(clientsConnected: 2).isRunning)
     }
 }

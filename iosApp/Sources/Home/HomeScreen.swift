@@ -2,6 +2,8 @@ import Shared
 import SwiftUI
 
 struct HomeScreen: View {
+    @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.scenePhase) private var scenePhase
     let state: ui.home.HomeViewModel.State
     let onEnabledChange: (Bool) -> Void
     let openAbout: () -> Void
@@ -23,6 +25,10 @@ struct HomeScreen: View {
             $0.background(isEnabled ? Theme.enabledBackground : Theme.background)
         }
         .animation(.default, value: isEnabled)
+        .onChange(of: state.snowflakeState.isRunning) {
+            guard scenePhase == .active, let news = state.snowflakeState.announcement else { return }
+            AccessibilityNotification.Announcement(news).post()
+        }
     }
 
     private var content: some View {
@@ -38,6 +44,7 @@ struct HomeScreen: View {
                     .multilineTextAlignment(.leading)
             }
             .buttonStyle(.plain)
+            .accessibilityHint(Text(.homeAboutHint))
 
             enabledToggle
 
@@ -73,6 +80,8 @@ struct HomeScreen: View {
             headerButton(.settings, icon: "gearshape", action: openSettings)
         }
         .padding(.vertical, 4)
+        // Larger icons would overlap. Holding one shows it, and its name, in the middle of the screen
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     private func headerButton(
@@ -87,20 +96,40 @@ struct HomeScreen: View {
                 .frame(width: 44, height: 44)
         }
         .accessibilityLabel(label)
+        .accessibilityShowsLargeContentViewer {
+            Image(systemName: icon)
+            Text(label)
+        }
     }
 
     private var enabledToggle: some View {
-        Toggle(isOn: Binding(get: { isEnabled }, set: onEnabledChange)) {
-            Text(isEnabled ? .enabled : .disabled)
-                .font(.app(16, relativeTo: .headline, weight: .semibold))
-                .foregroundStyle(isEnabled ? Theme.onEnabledCard : Theme.text)
+        Group {
+            if textSize.isAccessibilitySize {
+                ViewThatFits(in: .horizontal) {
+                    toggle
+                    toggle.toggleStyle(SwitchBelowText()).frame(maxWidth: .infinity, alignment: .leading)
+                }
+            } else {
+                toggle
+            }
         }
-        .tint(Theme.primary)
         .padding(.horizontal, 32)
         .padding(.vertical, 40)
         .animation(Theme.enabledAnimation) {
             $0.background(isEnabled ? Theme.enabledCard : Theme.disabledCard, in: .rect(cornerRadius: 20))
         }
         .sensoryFeedback(.selection, trigger: isEnabled)
+    }
+
+    private var toggle: some View {
+        Toggle(isOn: Binding(get: { isEnabled }, set: onEnabledChange)) {
+            Text(isEnabled ? .enabled : .disabled)
+                .font(.app(16, relativeTo: .headline, weight: .semibold))
+                .foregroundStyle(isEnabled ? Theme.onEnabledCard : Theme.text)
+        }
+        .tint(Theme.primary)
+        // VoiceOver already says if it is on. Voice Control also accepts the text on the screen
+        .accessibilityLabel(Text(.appName))
+        .accessibilityInputLabels([Text(.appName), Text(isEnabled ? .enabled : .disabled)])
     }
 }
