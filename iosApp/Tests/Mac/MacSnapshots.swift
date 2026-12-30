@@ -37,8 +37,9 @@ struct MacSnapshots {
     private func assertScreen(_ screen: some View, colorScheme: ColorScheme, testName: String = #function) {
         use(colorScheme)
         let window = NSWindow.main(showing: fixedLocale(screen))
-        // What is behind the title bar can't be drawn into an image
-        window.styleMask.remove(.fullSizeContentView)
+        // What is behind a title bar can't be drawn into an image, and macOS makes windows that have one fit the screen
+        window.styleMask = .borderless
+        window.setContentSize(CGSize(width: 400, height: 800))
         assertWindow(window, named: "\(colorScheme)", testName: testName)
     }
 
@@ -59,11 +60,6 @@ struct MacSnapshots {
     }
 
     private func assertWindow(_ window: NSWindow, named name: String, testName: String) {
-        // Scroll bars take up space or not, depending on the mouse
-        UserDefaults.standard.setVolatileDomain(
-            ["AppleShowScrollBars": "WhenScrolling"],
-            forName: UserDefaults.argumentDomain
-        )
         window.orderBack(nil)
         // SwiftUI needs a moment to draw everything
         RunLoop.main.run(until: Date().addingTimeInterval(1))
