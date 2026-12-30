@@ -59,6 +59,9 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 50 | On iOS, the proxy only starts again 5 seconds after the app wakes up, for a background run or because someone opened it | Lets work from before iOS froze the app end first, which probably crashed it once in 46 runs | 5 of the 296 seconds of each run, a slower start when coming back to the app, and slower work can still crash it |
 | 51 | On iOS, include statistics and settings in the device's normal backups, in iCloud or on a computer. Replaces decision 26 | Same as Android, with almost no code | The data leaves the device, and only comes back when the whole device is restored |
 | 52 | Generate the iOS icon from Android's launcher icon and don't commit it | Both apps always have the same icon, with no copied images | Android's file has to keep its current structure: one path and one inset |
+| 53 | With very large text, iOS statistics are a list, and the home screen's boxes are one per row. Replaces part of decision 42 | The person chose that size to be able to read | More scrolling, and a different layout from Android's |
+| 54 | Screen readers call the main switch "Snowflake" | "Disabled, off" doesn't say what is off | What they say differs from the visible text, so Voice Control accepts both |
+| 55 | Screen readers announce when the proxy starts and stops, but not each person who connects | It can stop because of a setting, with no other sign | None for people who don't use a screen reader |
 
 ## Open
 

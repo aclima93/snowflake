@@ -2,21 +2,46 @@ import Shared
 import SwiftUI
 
 struct HomeStats: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.locale) private var locale
     let state: ui.home.HomeViewModel.State
 
     var body: some View {
-        Grid(horizontalSpacing: 2, verticalSpacing: 2) {
-            GridRow {
-                clients
-                cell(title: .snowflakeStatsConnections, text: today("\(state.stats.connections)"))
-            }
-            GridRow {
-                cell(title: .snowflakeStatsInbound, text: today(state.stats.inboundBytes.formattedAsBytes(locale)))
-                cell(title: .snowflakeStatsOutbound, text: today(state.stats.outboundBytes.formattedAsBytes(locale)))
+        Group {
+            // Two columns would break words in the middle
+            if textSize.isAccessibilitySize {
+                VStack(spacing: 2) {
+                    clients
+                    connections
+                    received
+                    sent
+                }
+            } else {
+                Grid(horizontalSpacing: 2, verticalSpacing: 2) {
+                    GridRow {
+                        clients
+                        connections
+                    }
+                    GridRow {
+                        received
+                        sent
+                    }
+                }
             }
         }
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var connections: some View {
+        cell(title: .snowflakeStatsConnections, text: today("\(state.stats.connections)"))
+    }
+
+    private var received: some View {
+        cell(title: .snowflakeStatsInbound, text: today(state.stats.inboundBytes.formattedAsBytes(locale)))
+    }
+
+    private var sent: some View {
+        cell(title: .snowflakeStatsOutbound, text: today(state.stats.outboundBytes.formattedAsBytes(locale)))
     }
 
     @ViewBuilder private var clients: some View {

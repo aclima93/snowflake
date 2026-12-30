@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsScreen: View {
     typealias ViewModel = ui.settings.SettingsViewModel
 
+    @Environment(\.dynamicTypeSize) private var textSize
     let state: ViewModel.State
     let isBackgroundRefreshOff: Bool
     let onEvent: (any ViewModel.Event) -> Void
@@ -56,10 +57,13 @@ struct SettingsScreen: View {
         )
         if isBackgroundOn, isBackgroundRefreshOff {
             Section {
-                Label(
-                    .settingsBackgroundRefreshOff,
-                    systemImage: "exclamationmark.triangle"
-                )
+                Group {
+                    if textSize.isAccessibilitySize {
+                        Text(.settingsBackgroundRefreshOff)
+                    } else {
+                        Label(.settingsBackgroundRefreshOff, systemImage: "exclamationmark.triangle")
+                    }
+                }
                 .foregroundStyle(Theme.onNotice)
                 Button(.settingsOpenSystem, action: openSystemSettings)
             }
@@ -70,6 +74,7 @@ struct SettingsScreen: View {
 }
 
 private struct SettingsSwitch: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     let title: LocalizedStringResource
     let context: LocalizedStringResource
     let isOn: Bool
@@ -77,8 +82,13 @@ private struct SettingsSwitch: View {
 
     var body: some View {
         Section {
-            Toggle(isOn: Binding(get: { isOn }, set: onChange)) {
-                Text(title).font(.app(16, relativeTo: .headline, weight: .semibold))
+            Group {
+                // Next to the switch, very large words would break in the middle
+                if textSize.isAccessibilitySize {
+                    toggle.toggleStyle(SwitchBelowText())
+                } else {
+                    toggle
+                }
             }
             .sensoryFeedback(.selection, trigger: isOn)
             .listRowBackground(Theme.cell)
@@ -86,6 +96,12 @@ private struct SettingsSwitch: View {
             Text(context).font(.app(14, relativeTo: .subheadline))
         }
         .foregroundStyle(Theme.text)
+    }
+
+    private var toggle: some View {
+        Toggle(isOn: Binding(get: { isOn }, set: onChange)) {
+            Text(title).font(.app(16, relativeTo: .headline, weight: .semibold))
+        }
     }
 }
 
