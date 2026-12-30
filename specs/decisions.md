@@ -56,7 +56,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 47 | `Localizable.xcstrings` is generated from Android's `strings.xml` files and not committed | Nobody translates a text twice, and changes from Weblate don't fail CI | New texts go in a `strings.xml`, and not in Xcode's own editor |
 | 48 | Texts that only iOS has go in `iosApp/Translations`, in Android's format. Portuguese comes first | Weblate can translate them too, once Bloco adds the files | Most languages show these texts in English at first |
 | 49 | iOS has the same languages as Android, Persian included | Same app on both platforms | Most of the app is in English in Persian for now |
-| 50 | On iOS, each background run waits 5 seconds before it starts the proxy | Lets work from the previous run end first, which probably crashed the app once in 46 runs | 5 of the 296 seconds of each run, and slower work can still crash it |
+| 50 | On iOS, the proxy only starts again 5 seconds after the app wakes up, for a background run or because someone opened it | Lets work from before iOS froze the app end first, which probably crashed it once in 46 runs | 5 of the 296 seconds of each run, a slower start when coming back to the app, and slower work can still crash it |
 
 ## Open
 

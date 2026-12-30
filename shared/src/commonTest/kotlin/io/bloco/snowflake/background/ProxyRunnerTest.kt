@@ -10,10 +10,12 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.testTimeSource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 class ProxyRunnerTest {
@@ -133,7 +135,6 @@ class ProxyRunnerTest {
             requests()
 
             val run = launch { runner.runInBackground() }
-            advanceTimeBy(5.seconds)
             assertCalls("start")
             assertEquals(listOf("schedule"), requests())
             assertTrue(run.isActive)
@@ -147,26 +148,6 @@ class ProxyRunnerTest {
         }
 
     @Test
-    fun aBackgroundRunWaitsFiveSecondsUnlessTheAppOpens() =
-        runTest {
-            val runner = runner()
-            assertCalls("stop")
-
-            val run = launch { runner.runInBackground() }
-            advanceTimeBy(4.seconds)
-            assertCalls()
-            run.cancel()
-            advanceTimeBy(5.seconds)
-            assertCalls()
-
-            val nextRun = launch { runner.runInBackground() }
-            advanceTimeBy(4.seconds)
-            runner.setAppOpen(true)
-            assertCalls("start")
-            nextRun.cancel()
-        }
-
-    @Test
     fun aCancelledBackgroundRunEndsOnlyAfterTheProxyStops() =
         runTest {
             var canStop = CompletableDeferred(Unit)
@@ -177,7 +158,6 @@ class ProxyRunnerTest {
             assertCalls("stop")
 
             val run = launch { runner.runInBackground() }
-            advanceTimeBy(5.seconds)
             assertCalls("start")
 
             canStop = CompletableDeferred()
@@ -207,7 +187,6 @@ class ProxyRunnerTest {
             val runner = runner()
             assertCalls("stop")
             val run = launch { runner.runInBackground() }
-            advanceTimeBy(5.seconds)
             assertCalls("start")
 
             runner.setAppOpen(true)
@@ -219,8 +198,42 @@ class ProxyRunnerTest {
             assertCalls("stop")
         }
 
+    @Test
+    fun theProxyMayOnlyRestartFiveSecondsAfterTheAppWakesUp() =
+        runTest {
+            val delays = mutableListOf<Duration>()
+            val runner = runner(start = { delays += it })
+            runCurrent()
+
+            runner.setAppOpen(true)
+            runCurrent()
+            runner.setAppOpen(false)
+            runCurrent()
+            advanceTimeBy(60.seconds)
+            val run = launch { runner.runInBackground() }
+            runCurrent()
+            assertEquals(listOf(5.seconds, 5.seconds), delays.toList())
+            delays.clear()
+
+            // The app has been awake for a while
+            advanceTimeBy(2.seconds)
+            network.value = NetworkState.None
+            runCurrent()
+            assertTrue(run.isCompleted)
+            runner.setAppOpen(true)
+            advanceTimeBy(2.seconds)
+            network.value = NetworkState.NotMetered
+            runCurrent()
+            config.value = config(isEnabled = false)
+            runCurrent()
+            advanceTimeBy(60.seconds)
+            config.value = config(isEnabled = true)
+            runCurrent()
+            assertEquals(listOf(3.seconds, 0.seconds), delays.toList())
+        }
+
     private fun TestScope.runner(
-        start: suspend () -> Unit = { calls += "start" },
+        start: suspend (Duration) -> Unit = { calls += "start" },
         stop: suspend () -> Unit = { calls += "stop" },
     ): ProxyRunner {
         val runner =
@@ -239,6 +252,7 @@ class ProxyRunnerTest {
                             requests += "cancel"
                         }
                     },
+                timeSource = testTimeSource,
             )
         backgroundScope.launch { runner.run() }
         return runner

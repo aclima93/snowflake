@@ -18,8 +18,9 @@ Let the proxy help while nobody is using the app, as far as iOS allows.
 - The "Wi-Fi only" and "Charging only" settings are followed during the whole run, not only at the start.
 - `ProxyRunner` holds all the rules. The app only passes on its requests to `BGTaskScheduler` and tells it whether
   the device is charging, because both exist only on iOS.
-- Each run waits 5 seconds before it starts the proxy (decision 50). Opening the app during that time starts it at
-  once.
+- The proxy only starts again 5 seconds after the app wakes up, for a background run or because someone opened it
+  (decision 50). The home screen shows "Starting…" meanwhile. There is no wait if the proxy has not run since the app
+  was launched.
 
 Not in scope: the settings screen, Android changes and macOS.
 
@@ -55,7 +56,7 @@ that is still in 2.15.5, the newest version. All starts share one count of free 
 after the next start, it gives back a place that the new count never gave out, and the library closes the app.
 
 iOS makes this more likely, because it freezes the app right after each run. The work that was left only ends when iOS
-wakes the app for the next one, so the 30 seconds between a stop and a start don't help.
+wakes the app, so the 30 seconds between a stop and a start don't help.
 
 ## Risks
 
@@ -63,7 +64,6 @@ wakes the app for the next one, so the 30 seconds between a stop and a start don
 - Apple describes these tasks as being for syncing and maintenance, so App Review could object to a proxy.
 - The 5-second wait lowers the risk of that crash but can't rule it out. The proxy can take 20 seconds or more to
   give up on a client. Only a fix in Snowflake removes it.
-- The same crash can happen when someone opens the app after iOS froze it. The wait doesn't cover that.
 - iOS can end a run in its first moments. Stopping IPtProxy that early can crash it, as described in
   `platform-limits.md`.
 
