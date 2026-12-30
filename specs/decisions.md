@@ -63,11 +63,17 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 54 | Screen readers call the main switch "Snowflake" | "Disabled, off" doesn't say what is off | What they say differs from the visible text, so Voice Control accepts both |
 | 55 | Screen readers announce when the proxy starts and stops, but not each person who connects | It can stop because of a setting, with no other sign | None for people who don't use a screen reader |
 | 56 | On iOS, switches stay next to their text at any text size | Same layout as Android and as with normal text | With very large text, long words can break in the middle |
+| 57 | The macOS app is native SwiftUI, not the iPad app running on a Mac. Settles open question E | iOS background runs don't open apps on a Mac, and a native app can also be shared outside the App Store | Some Swift for each system, and one more set of images |
+| 58 | On macOS, the proxy keeps running after the window closes, with an icon in the menu bar | Closest to Android, where a notification and a Quick Settings tile do this | People may not notice that it is still running |
+| 59 | On macOS, "Run in the background" opens the app at login. Closing the window never stops the proxy | As on Android, where the setting makes the app start again by itself and closing the screen stops nothing | To stop helping, people have to turn Snowflake off or quit. macOS shows a message when the app adds itself to the login items |
+| 60 | The macOS app lets the Mac sleep, and the proxy stops meanwhile | No surprises with battery or energy use | Helps fewer people than a Mac kept awake |
+| 61 | macOS 15 or later, only on Apple silicon | The oldest that Swift export and Kotlin 2.5 support | Leaves out Intel Macs |
+| 62 | The macOS menu bar icon is the snowflake of the iOS icon as a stencil | Matches the app and the other icons in the menu bar | macOS picks white or black, depending on the menu bar |
+| 63 | On macOS, the Dock icon shows only while the window is open, and the menu has an option to never show it | An app that stays open doesn't take up space in the Dock | Harder to notice that the app is running |
 
 ## Open
 
 | | Question | Options | Needed by |
 |---|---|---|---|
 | D | What bundle identifier? | `io.github.aclima93.snowflake` as a placeholder, or another | Before registering with Apple |
-| E | Which kind of macOS app? | Native SwiftUI, or the iPad app on Apple silicon Macs. IPtProxy has no Mac Catalyst build | Feature 10 |
 | F | Can a GPL-3.0 app go on the App Store? | Needs an answer from Bloco and possibly other copyright holders | Before any release |
