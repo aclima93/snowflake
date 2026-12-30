@@ -12,9 +12,6 @@
     <string name="home_notice_closed_background">When it is closed, iOS decides when Snowflake can run.</string>
     <string name="home_notice_closed_stops">It stops when you close the app.</string>
 
-    <!-- VoiceOver reads it after the home screen's large text, which opens the about screen -->
-    <string name="home_about_hint">Learn more about Snowflake</string>
-
     <!-- Background App Refresh is a setting of iOS. The button opens this app's page in the Settings app -->
     <string name="settings_background_refresh_off">Background App Refresh is off, so iOS won’t start the app</string>
     <string name="settings_open_system">Open Settings</string>

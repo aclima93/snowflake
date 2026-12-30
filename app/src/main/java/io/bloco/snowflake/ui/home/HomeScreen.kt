@@ -24,8 +24,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +51,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -73,6 +77,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
 ) {
     val hapticFeedback = LocalHapticFeedback.current
+    val appName = stringResource(R.string.app_name)
     val isEnabled = state.config?.isEnabled == true
     val enabledTransition = updateTransition(isEnabled, label = "enabled")
     val sizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
@@ -84,6 +89,8 @@ fun HomeScreen(
         modifier =
             modifier
                 .fillMaxSize()
+                // The spacers still fill the screen when everything fits
+                .verticalScroll(rememberScrollState())
                 .padding(WindowInsets.systemBars.asPaddingValues()),
     ) {
         Row(
@@ -100,7 +107,7 @@ fun HomeScreen(
             ) {
                 Image(
                     painterResource(R.drawable.logo),
-                    contentDescription = stringResource(R.string.app_name),
+                    contentDescription = appName,
                     colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
                     contentScale = ContentScale.Inside,
                     modifier = Modifier.align(Alignment.CenterStart),
@@ -155,8 +162,10 @@ fun HomeScreen(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = { openAbout() })
-                    .padding(horizontal = 16.dp),
+                    .clickable(
+                        onClickLabel = stringResource(R.string.home_about_hint),
+                        onClick = { openAbout() },
+                    ).padding(horizontal = 16.dp),
         )
 
         val surfaceColor by enabledTransition.animateColor(
@@ -171,19 +180,20 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .padding(16.dp)
                     .clip(MaterialTheme.shapes.medium)
-                    .selectable(
-                        selected = isEnabled,
+                    // The content description makes TalkBack say "Snowflake, on" instead of "Enabled, on"
+                    .toggleable(
+                        value = isEnabled,
                         role = Role.Switch,
-                        onClick = {
-                            onEvent(HomeViewModel.Event.EnabledChange(!isEnabled))
+                        onValueChange = {
+                            onEvent(HomeViewModel.Event.EnabledChange(it))
                             hapticFeedback.performHapticFeedback(
                                 when {
-                                    isEnabled -> HapticFeedbackType.ToggleOff
-                                    else -> HapticFeedbackType.ToggleOn
+                                    it -> HapticFeedbackType.ToggleOn
+                                    else -> HapticFeedbackType.ToggleOff
                                 },
                             )
                         },
-                    ),
+                    ).semantics { contentDescription = appName },
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,

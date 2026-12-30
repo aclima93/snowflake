@@ -9,6 +9,8 @@
     <string name="disabled">Disabled</string>
 
     <string name="snowflake_disabled">Enable Snowflake. Help others bypass censorship.</string>
+    <!-- Screen readers say it after the text above, which opens the about screen. On Android: "Double-tap to learn more…" -->
+    <string name="home_about_hint">Learn more about Snowflake</string>
     <string name="snowflake_enabled">Snowflake is Active. You’re helping bypass censorship.</string>
     <string name="snowflake_stopped">Stopped</string>
     <string name="snowflake_starting">Starting…</string>
