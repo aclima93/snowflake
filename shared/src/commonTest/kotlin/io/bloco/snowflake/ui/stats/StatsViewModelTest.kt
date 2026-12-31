@@ -3,6 +3,7 @@ package io.bloco.snowflake.ui.stats
 import io.bloco.snowflake.common.now
 import io.bloco.snowflake.models.DayStats
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -10,6 +11,7 @@ import kotlinx.coroutines.test.setMain
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -68,5 +70,16 @@ class StatsViewModelTest {
         assertEquals(7, state.total?.connections)
     }
 
-    private fun state(vararg stats: DayStats) = StatsViewModel { flowOf(stats.toList()) }.state.value
+    @Test
+    fun addsTheNewDayAtMidnight() {
+        val date = MutableStateFlow(today)
+        val viewModel = StatsViewModel({ flowOf(listOf(DayStats(today, 1))) }, { date })
+        assertEquals(listOf(DayStats(today, 1)), viewModel.state.value.days)
+
+        val tomorrow = today.plus(1, DateTimeUnit.DAY)
+        date.value = tomorrow
+        assertEquals(listOf(DayStats(tomorrow), DayStats(today, 1)), viewModel.state.value.days)
+    }
+
+    private fun state(vararg stats: DayStats) = StatsViewModel({ flowOf(stats.toList()) }, { flowOf(today) }).state.value
 }

@@ -62,7 +62,7 @@ that is still in 2.15.5, the newest version. All starts share one count of free 
 after the next start, it gives back a place that the new count never gave out, and the library closes the app.
 
 iOS makes this more likely, because it freezes the app right after each run. The work that was left only ends when iOS
-wakes the app, so the 30 seconds between a stop and a start don't help.
+wakes the app, so the wait between a stop and a start doesn't help.
 
 ## Risks
 

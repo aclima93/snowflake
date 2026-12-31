@@ -21,15 +21,15 @@ class AppDatabaseTest {
     @Test
     fun savesOneRowPerDay() =
         runTest {
-            assertNull(dao.getLastDate().first())
             val first = DayStats(LocalDate(2026, 1, 15), 1, 2, 3, 4)
+            assertNull(dao.getDay(first.date).first())
             val second = DayStats(LocalDate(2026, 1, 16), 5, 6, 7, 8)
 
             dao.insertOrUpdate(second)
             dao.insertOrUpdate(first.copy(connections = 100))
             dao.insertOrUpdate(first)
 
-            assertEquals(second, dao.getLastDate().first())
+            assertEquals(first, dao.getDay(first.date).first())
             assertEquals(listOf(first, second), dao.getAll().first())
         }
 }

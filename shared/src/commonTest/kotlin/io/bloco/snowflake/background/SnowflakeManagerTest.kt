@@ -14,8 +14,10 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.testTimeSource
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 class SnowflakeManagerTest {
@@ -58,6 +60,22 @@ class SnowflakeManagerTest {
         }
 
     @Test
+    fun aPlatformCanWaitLongerBeforeStartingAgain() =
+        runTest {
+            val manager = manager(restartCooldown = 90.seconds)
+            manager.start()
+            manager.stop()
+
+            launch { manager.start() }
+            advanceTimeBy(89.seconds)
+            assertFalse(proxy.isRunning)
+
+            advanceTimeBy(1.seconds)
+            runCurrent()
+            assertTrue(proxy.isRunning)
+        }
+
+    @Test
     fun theRestartDelayOnlyAppliesOnceTheProxyHasRun() =
         runTest {
             val manager = manager()
@@ -94,6 +112,32 @@ class SnowflakeManagerTest {
         }
 
     @Test
+    fun isStoppedAfterAStartThatFailsAndCanStartAgain() =
+        runTest {
+            val manager = manager()
+            proxy.error = IllegalStateException("No proxy")
+            assertFailsWith<IllegalStateException> { manager.start() }
+            assertEquals(State.Stopped, manager.state.value)
+
+            proxy.error = null
+            manager.start()
+            assertEquals(State.Running(), manager.state.value)
+        }
+
+    @Test
+    fun keepsRunningWhenStatisticsCanNotBeSaved() =
+        runTest {
+            val manager = manager(save = { error("The disk is full") })
+            manager.start()
+
+            proxy.events.connected()
+            proxy.events.stats(1, 2, 3, 4, "KB", "MB", 10)
+            runCurrent()
+
+            assertEquals(State.Running(clientsConnected = 1), manager.state.value)
+        }
+
+    @Test
     fun countsClients() =
         runTest {
             val manager = manager()
@@ -122,18 +166,28 @@ class SnowflakeManagerTest {
             assertEquals(listOf(StatsInstant(2, 3 * 1024, 4 * 1024 * 1024)), savedStats.toList())
         }
 
-    private fun TestScope.manager() =
-        SnowflakeManager(
-            snowflakeProxyProvider = { proxy },
-            backgroundContext = UnconfinedTestDispatcher(testScheduler),
-            getSnowflakeConfig = { flowOf(config) },
-            storeStatsInstant = { savedStats += it },
-            storeClientConnection = { savedConnections++ },
-            timeSource = testTimeSource,
-        )
+    private fun TestScope.manager(
+        restartCooldown: Duration = 30.seconds,
+        save: () -> Unit = {},
+    ) = SnowflakeManager(
+        snowflakeProxyProvider = { proxy },
+        backgroundContext = UnconfinedTestDispatcher(testScheduler),
+        getSnowflakeConfig = { flowOf(config) },
+        storeStatsInstant = {
+            save()
+            savedStats += it
+        },
+        storeClientConnection = {
+            save()
+            savedConnections++
+        },
+        timeSource = testTimeSource,
+        restartCooldown = restartCooldown,
+    )
 
     private class FakeProxy : SnowflakeProxy {
         override var isRunning = false
+        var error: Exception? = null
         var config: SnowflakeConfig? = null
         lateinit var events: SnowflakeProxyEvents
 
@@ -141,6 +195,7 @@ class SnowflakeManagerTest {
             config: SnowflakeConfig,
             events: SnowflakeProxyEvents,
         ) {
+            error?.let { throw it }
             isRunning = true
             this.config = config
             this.events = events

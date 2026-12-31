@@ -95,6 +95,8 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 86 | The colors and the drawing on the home screen don't change while waiting | In gray it could look like the switch didn't work | Only the text shows the difference |
 | 87 | While waiting, the Mac's menu bar icon is half of the snowflake with macOS's hourglass on the right | The icon is often all that people see on a Mac | A small detail at that size |
 | 88 | On Android, changing a rule while Snowflake is waiting applies at once | The text and the system agree on what is missing | Changes the Android app's behavior |
+| 90 | On iOS and macOS, the proxy waits 90 seconds after a stop before it starts again. Android still waits 30 | Snowflake can take about 85 seconds to end its work, and that work can crash the app after a start | "Starting…" for longer after turning Snowflake off and on, or losing the network for a moment |
+| 91 | On iOS and macOS, when the proxy fails to start, the app tries again after 30 seconds | Without it, the app stayed at "Starting…" until people closed it | Meanwhile the home screen says that it will start as soon as possible. On Android, WorkManager tries again later |
 
 ## Open
 
