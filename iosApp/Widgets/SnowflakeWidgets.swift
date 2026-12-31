@@ -5,6 +5,7 @@ import WidgetKit
 struct SnowflakeWidgets: WidgetBundle {
     var body: some Widget {
         StatusWidget()
+        SwitchWidget()
         SnowflakeSwitch()
     }
 }
@@ -21,12 +22,25 @@ struct StatusWidget: Widget {
     }
 }
 
+// The same, with a switch
+struct SwitchWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "statusWithSwitch", provider: StatusProvider()) { entry in
+            StatusWidgetEntryView(entry: entry, hasSwitch: true)
+        }
+        .configurationDisplayName(Text(.appName))
+        .description(Text(.switchDescription))
+        .supportedFamilies([.systemSmall, .systemMedium])
+    }
+}
+
 private struct StatusWidgetEntryView: View {
     @Environment(\.widgetFamily) private var family
     let entry: StatusEntry
+    var hasSwitch = false
 
     var body: some View {
-        StatusWidgetView(family: family, state: entry.state, date: entry.date)
+        StatusWidgetView(family: family, state: entry.state, date: entry.date, hasSwitch: hasSwitch)
             .containerBackground(entry.state.background, for: .widget)
     }
 }
@@ -40,7 +54,8 @@ struct StatusProvider: TimelineProvider {
     func placeholder(in _: Context) -> StatusEntry { .sample }
 
     func getSnapshot(in context: Context, completion: @escaping (StatusEntry) -> Void) {
-        completion(context.isPreview ? .sample : StatusEntry(date: .now, state: .load()))
+        guard !context.isPreview else { return completion(.sample) }
+        completion(StatusEntry(date: .now, state: .load() ?? .initial))
     }
 
     // The app asks for a new timeline when something changes. Until then, only a new day changes the numbers
@@ -48,8 +63,8 @@ struct StatusProvider: TimelineProvider {
         let state = WidgetState.load()
         let today = Calendar.current.startOfDay(for: .now)
         let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: today) ?? .distantFuture
-        let entries = [Date.now, tomorrow].map { StatusEntry(date: $0, state: state) }
-        completion(Timeline(entries: entries, policy: .never))
+        let entries = [Date.now, tomorrow].map { StatusEntry(date: $0, state: state ?? .initial) }
+        completion(Timeline(entries: entries, policy: state == nil ? .after(.now + 15 * 60) : .never))
     }
 }
 
@@ -57,6 +72,6 @@ private extension StatusEntry {
     // What people see before they add the widget
     static var sample: StatusEntry {
         let stats = WidgetState.Stats(connections: 12, inboundBytes: 1_234_000, outboundBytes: 653_682_000)
-        return StatusEntry(date: .now, state: WidgetState(status: .helping(2), stats: stats, day: .now))
+        return StatusEntry(date: .now, state: WidgetState(status: .running(.helping(2)), stats: stats, day: .now))
     }
 }

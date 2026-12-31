@@ -2,15 +2,4 @@
 <resources>
     <string name="settings_background_context_ios">Požádáme iOS, aby spustil aplikaci na pozadí</string>
     <string name="about_text4_ios">Ne. Pokud chcete obejít cenzuru, musíte si stáhnout aplikaci využívající Tor, například Onion Browser nebo Orbot, a v nastavení aplikace vybrat připojení skrz Snowflake.</string>
-
-    <string name="widget_waiting">Čeká na spuštění</string>
-    <string name="widget_needs_open_app">Otevřete aplikaci a pomáhejte</string>
-    <plurals name="widget_helping">
-        <item quantity="one">Pomáhá %d osobě</item>
-        <item quantity="few">Pomáhá %d osobám</item>
-        <item quantity="many">Pomáhá %d osoby</item>
-        <item quantity="other">Pomáhá %d osobám</item>
-    </plurals>
-    <string name="widget_description">Podívejte se, zda Snowflake běží a co dnes udělal.</string>
-    <string name="switch_description">Zapnout nebo vypnout Snowflake</string>
 </resources>

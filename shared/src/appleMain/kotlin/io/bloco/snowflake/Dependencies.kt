@@ -4,6 +4,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.room.Room
+import androidx.room.RoomDatabase.JournalMode
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import io.bloco.snowflake.background.BackgroundScheduler
 import io.bloco.snowflake.background.ProxyRunner
@@ -35,9 +36,10 @@ class Dependencies(
     snowflakeProxy: SnowflakeProxy,
     backgroundScheduler: BackgroundScheduler,
     dataDirectory: String,
+    hasWidgets: Boolean,
 ) {
     constructor(snowflakeProxy: SnowflakeProxy, backgroundScheduler: BackgroundScheduler) :
-        this(snowflakeProxy, backgroundScheduler, defaultDataDirectory())
+        this(snowflakeProxy, backgroundScheduler, defaultDataDirectory(), hasWidgets = false)
 
     init {
         createDataDirectory(dataDirectory)
@@ -63,6 +65,8 @@ class Dependencies(
             .databaseBuilder<AppDatabase>("$dataDirectory/snowflake")
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
+            // Write-ahead logging keeps the file locked. iOS closes suspended apps that lock a file shared with widgets
+            .setJournalMode(if (hasWidgets) JournalMode.TRUNCATE else JournalMode.WRITE_AHEAD_LOGGING)
             .build()
             .statsDao()
     }

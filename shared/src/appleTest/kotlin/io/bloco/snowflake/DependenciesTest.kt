@@ -23,7 +23,7 @@ import kotlin.test.assertTrue
 class DependenciesTest {
     private val directory = NSTemporaryDirectory() + NSUUID().UUIDString
     private val proxy = FakeProxy()
-    private val dependencies = Dependencies(proxy, FakeBackgroundScheduler, directory)
+    private val dependencies = Dependencies(proxy, FakeBackgroundScheduler, directory, hasWidgets = true)
 
     @AfterTest
     fun deleteDirectory() {
@@ -49,6 +49,8 @@ class DependenciesTest {
 
             val files = NSFileManager.defaultManager.contentsOfDirectoryAtPath(directory, null).orEmpty()
             assertTrue(files.containsAll(listOf("preferences.preferences_pb", "snowflake")), "$files")
+            // Write-ahead logging, which keeps the file locked, would have these
+            assertTrue(files.none { "$it".endsWith("-wal") || "$it".endsWith("-shm") }, "$files")
         }
 
     @Test
