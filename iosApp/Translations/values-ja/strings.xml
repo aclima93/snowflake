@@ -2,11 +2,4 @@
 <resources>
     <string name="settings_background_context_ios">iOS がアプリをバックグラウンドで起動するようにします</string>
     <string name="about_text4_ios">いいえ。検閲を回避したい場合は、Onion Browser や Orbot などの Tor 搭載アプリをダウンロードし、アプリの設定で Snowflake を選択する必要があります。</string>
-
-    <string name="widget_waiting">実行を待っています</string>
-    <string name="widget_needs_open_app">アプリを開いて支援する</string>
-    <plurals name="widget_helping">
-        <item quantity="other">%d人を支援中</item>
-    </plurals>
-    <string name="widget_description">Snowflakeが動作中かどうかと、今日の実績を確認できます。</string>
 </resources>

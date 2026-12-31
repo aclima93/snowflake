@@ -49,6 +49,8 @@ These would apply to an app written entirely in Swift too.
 | On macOS, iOS background tasks [don't open an app that isn't running](https://developer.apple.com/forums/thread/807388) | The macOS app stays open and opens at login instead | Documented by Apple's support |
 | iOS froze the app 0.3 seconds after the proxy stopped, when closing it | The app asks for more time, so the proxy always stops and widgets show it | Seen in the simulator |
 | iOS limits how often a closed app can [update its widgets](https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date) | During a background run, widgets update only when the proxy starts and stops | Documented |
+| iOS gives widgets [little memory](https://developer.apple.com/forums/thread/713561), about 30 MB | Widgets can't use the shared Kotlin code, which takes 12 MB before drawing anything | Reported by developers. Our numbers are from the simulator |
+| iOS closes a suspended app that [keeps a shared file locked](https://developer.apple.com/documentation/xcode/sigkill) | On iOS, the database doesn't use SQLite's write-ahead log, which would keep it locked | Documented |
 | SwiftUI draws the same controls differently on a Mac | Switches become checkboxes, and forms and buttons change too. Screens need small adjustments to look like the iOS ones | Confirmed on the Mac |
 
 ## Limits on every platform

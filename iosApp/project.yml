@@ -73,7 +73,7 @@ targets:
           cd "$SRCROOT/.."
           ./gradlew :shared:embedSwiftExportForXcode
 
-  # Has no Kotlin code, because iOS gives widgets little memory
+  # Has no Kotlin code. With it, widgets used 25 MB before drawing anything, and iOS allows about 30
   SnowflakeWidgets:
     type: app-extension
     platform: iOS

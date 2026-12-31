@@ -2,12 +2,4 @@
 <resources>
     <string name="settings_background_context_ios">iOS\'e uygulamayı arkada çalışması için izin isteyeceğiz</string>
     <string name="about_text4_ios">Hayır, eğer sansürden kaçınmak istiyorsanız Onion Browser gibi Tor ya da Orbot\'la güçlendirilmiş bir uygulama yüklemeniz gereklidir ve uygulama ayarlarından Snowflake\'i seçmeniz gerek.</string>
-
-    <string name="widget_waiting">Çalışmayı bekliyor</string>
-    <string name="widget_needs_open_app">Yardım etmek için uygulamayı açın</string>
-    <plurals name="widget_helping">
-        <item quantity="one">%d kişiye yardım ediliyor</item>
-        <item quantity="other">%d kişiye yardım ediliyor</item>
-    </plurals>
-    <string name="widget_description">Snowflake’in çalışıp çalışmadığını ve bugün ne yaptığını görün.</string>
 </resources>

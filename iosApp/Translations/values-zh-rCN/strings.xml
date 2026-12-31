@@ -2,11 +2,4 @@
 <resources>
     <string name="settings_background_context_ios">我们将要求 iOS 在后台启动该应用</string>
     <string name="about_text4_ios">不可以。如果您想绕过审查，您需要下载一个基于 Tor 的应用程序，例如 Onion Browser 或 Orbot，并在应用程序的设置中选择 Snowflake。</string>
-
-    <string name="widget_waiting">等待运行</string>
-    <string name="widget_needs_open_app">打开应用以提供帮助</string>
-    <plurals name="widget_helping">
-        <item quantity="other">正在帮助 %d 人</item>
-    </plurals>
-    <string name="widget_description">查看 Snowflake 是否正在运行以及今天的成果。</string>
 </resources>

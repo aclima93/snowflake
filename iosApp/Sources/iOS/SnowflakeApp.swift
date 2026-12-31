@@ -19,6 +19,7 @@ struct SnowflakeApp: App {
                 Task { await AppModel.shared.refreshStunServers() }
             }
         }
+        SwitchIntent.action = { await AppModel.shared.setEnabledFromSwitch($0) }
         Task { await AppModel.shared.updateWidgets() }
         // Someone closed it in the app switcher
         NotificationCenter.default.addObserver(

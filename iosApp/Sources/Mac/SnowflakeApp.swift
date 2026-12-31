@@ -9,7 +9,10 @@ struct SnowflakeApp: App {
 
     var body: some Scene {
         MenuBarExtra(isInserted: .constant(!Self.isTesting)) {
-            MenuBarMenu(openWindow: delegate.showWindow)
+            // Just creating it opens the real data
+            if !Self.isTesting {
+                MenuBarMenu(openWindow: delegate.showWindow)
+            }
         } label: {
             MenuBarIcon(model: Self.isTesting ? nil : .shared)
         }

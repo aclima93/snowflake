@@ -7,10 +7,7 @@ import Shared
 @Observable
 final class AppModel {
     static let shared = {
-        let model = AppModel(dependencies: Dependencies(
-            snowflakeProxy: AppleSnowflakeProxy(),
-            backgroundScheduler: AppleBackgroundScheduler()
-        ))
+        let model = AppModel(dependencies: .shared)
         Task { await model.followPower() }
         return model
     }()
@@ -63,11 +60,11 @@ final class AppModel {
 
     var isEnabled: Bool { home.value.config?.isEnabled == true }
 
-    // For what has to follow the state without a screen, as in a background run. Never returns
-    func followHome(_ action: (ui.home.HomeViewModel.State) -> Void) async {
+    // For what has to follow the state without a screen, as in a background run. Ends when the action returns false
+    func followHome(_ action: (ui.home.HomeViewModel.State) -> Bool) async {
         do {
-            for try await state in homeViewModel.state.asAsyncSequence() {
-                action(state)
+            for try await state in homeViewModel.state.asAsyncSequence() where !action(state) {
+                return
             }
         } catch {}
     }

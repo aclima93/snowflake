@@ -2,11 +2,4 @@
 <resources>
     <string name="settings_background_context_ios">Chúng tôi sẽ yêu cầu iOS để bắt đầu chạy ứng dụng dưới nền</string>
     <string name="about_text4_ios">Không. Nếu bạn muốn vượt thoát kiểm duyệt, bạn cần tải về ứng dụng vận hành mạng Tor như Onion Browser hoặc Orbot và chọn Snowflake trong cài đặt của ứng dụng.</string>
-
-    <string name="widget_waiting">Đang chờ chạy</string>
-    <string name="widget_needs_open_app">Mở ứng dụng để giúp đỡ</string>
-    <plurals name="widget_helping">
-        <item quantity="other">Đang giúp %d người</item>
-    </plurals>
-    <string name="widget_description">Xem Snowflake có đang chạy không và hôm nay đã làm được gì.</string>
 </resources>

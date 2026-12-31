@@ -21,52 +21,46 @@ enum ClosingTime {
 extension AppModel {
     // Never returns
     func updateWidgets() async {
-        var last = WidgetState.load()
+        var wasRunning: Bool?
         await followHome { home in
-            guard let state = WidgetState(home) else { return }
-            defer { if !state.isRunning { ClosingTime.end() } }
-            guard state != last else { return }
+            guard home.config != nil else { return true }
 
-            state.save()
+            let activity = ProxyActivity(home.snowflakeState)
+            let isRunning = activity != nil
+            ProxyActivity.save(activity)
             // iOS limits how often this works while the app is closed, so only a start or stop counts then
-            if UIApplication.shared.applicationState != .background || state.isRunning != last.isRunning {
+            if UIApplication.shared.applicationState != .background || isRunning != wasRunning {
                 WidgetCenter.shared.reloadAllTimelines()
             }
-            last = state
+            if !isRunning { ClosingTime.end() }
+            wasRunning = isRunning
+            return true
         }
     }
 
     // For the last moments of the app, when there is no time to wait for the state to change
     func showStoppedInWidgets() {
-        let stopped = ui.home.HomeViewModel.State(
-            snowflakeState: background.SnowflakeManager.State.Stopped.shared,
-            config: home.value.config,
-            stats: home.value.stats,
-            isIgnoringBatteryOptimizations: home.value.isIgnoringBatteryOptimizations
-        )
-        WidgetState(stopped)?.save()
+        ProxyActivity.save(nil)
         WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    // For switches outside the app. iOS can freeze it as soon as this returns, so everything is saved by then
+    func setEnabledFromSwitch(_ isEnabled: Bool) async {
+        setEnabled(isEnabled)
+        await followHome { $0.config?.isEnabled != isEnabled }
+        WidgetCenter.shared.reloadAllTimelines()
+        try? await proxyRunner.schedule()
     }
 }
 
-extension WidgetState {
-    // Nil until the app has read its settings
-    init?(_ home: ui.home.HomeViewModel.State, now: Date = .now) {
-        guard let config = home.config else { return nil }
-        status = switch home.snowflakeState.sealedType() {
-        case _ where !config.isEnabled: .disabled
-        case .stopped: config.background ? .waiting : .needsOpenApp
-        case .starting: .starting
+extension ProxyActivity {
+    // Nil if it is stopped
+    init?(_ state: any background.SnowflakeManager.State) {
+        switch state.sealedType() {
+        case .stopped: return nil
+        case .starting: self = .starting
         case .running(let running):
-            running.value.clientsConnected > 0 ? .helping(Int(running.value.clientsConnected)) : .looking
+            self = running.value.clientsConnected > 0 ? .helping(Int(running.value.clientsConnected)) : .looking
         }
-        stats = LocalDay(home.stats.date).isToday
-            ? Stats(
-                connections: home.stats.connections,
-                inboundBytes: home.stats.inboundBytes,
-                outboundBytes: home.stats.outboundBytes
-            )
-            : Stats()
-        day = Calendar.current.startOfDay(for: now)
     }
 }
