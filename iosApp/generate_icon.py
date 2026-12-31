@@ -1,6 +1,7 @@
 # Writes Sources/AppIcon.icon and the icon for the Mac's menu bar from Android's launcher icon, so all apps always
 # have the same one. XcodeGen runs it
 import json
+import math
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -69,25 +70,74 @@ icon = {
 (ICON / "Assets/snowflake.svg").write_text(svg)
 (ICON / "icon.json").write_text(json.dumps(icon, indent=2) + "\n")
 
-# The icons for the menu bar: the whole snowflake while Snowflake is on. While it is off, only its tips, around a ring
-# with a pause sign. Lengths are in the units of Android's drawing. macOS picks the color
-RADIUS = 5.5
-LINE = 1.2
+# The icons for the menu bar: the whole snowflake while Snowflake is on, and with a slash across it while it is off.
+# Lengths are in the units of Android's drawing. macOS picks the color
+SLASH = 1.5
+GAP = 2.6
+REACH = 7.6
+CURVE_STEPS = 8
 x, y = width / 2, height / 2
-snowflake = path.get(NAMESPACE + "pathData")
-bars = "".join(
-    f'<rect x="{x + side * 1.6 - LINE / 2:g}" y="{y - 2.5:g}" width="{LINE}" height="5" rx="{LINE / 2}"/>'
-    for side in (-1, 1)
-)
-around = f"a{RADIUS},{RADIUS} 0 1,0 {2 * RADIUS:g},0a{RADIUS},{RADIUS} 0 1,0 {-2 * RADIUS:g},0Z"
+
+
+def outline(data):
+    """The points around the drawing. Android's has a single outline, made of lines and curves"""
+    points = [(0, 0)]
+    for command, numbers in re.findall(r"([A-Z])([^A-Z]*)", data):
+        values = [float(number) for number in re.findall(r"-?[\d.]+", numbers)]
+        last = points[-1]
+        match command:
+            case "M":
+                points = [tuple(values)]
+            case "L":
+                points.append(tuple(values))
+            case "H":
+                points.append((values[0], last[1]))
+            case "V":
+                points.append((last[0], values[0]))
+            case "C":
+                corners = [last, *zip(values[::2], values[1::2])]
+                for step in range(1, CURVE_STEPS + 1):
+                    end = step / CURVE_STEPS
+                    shares = ((1 - end) ** 3, 3 * end * (1 - end) ** 2, 3 * end**2 * (1 - end), end**3)
+                    points.append(tuple(sum(s * c[axis] for s, c in zip(shares, corners)) for axis in (0, 1)))
+            case "Z":
+                pass
+            case _:
+                raise ValueError(f"Android's icon has a new kind of line: {command}")
+    return points
+
+
+def beside_slash(points, side):
+    """The part of the drawing on one side of the slash, after the gap"""
+    distances = [side * ((px - x) - (py - y)) / 2**0.5 - SLASH / 2 - GAP for px, py in points]
+    kept = []
+    for i, (point, distance) in enumerate(zip(points, distances)):
+        if (distance > 0) != (distances[i - 1] > 0):
+            share = distance / (distance - distances[i - 1])
+            kept.append(tuple(here + share * (before - here) for here, before in zip(point, points[i - 1])))
+        if distance > 0:
+            kept.append(point)
+    return kept
+
+
+def slash():
+    """A line from the top left to the bottom right, with round ends"""
+    ends = [(-REACH, math.pi * 3 / 4), (REACH, math.pi * 7 / 4)]
+    return [
+        (x + end + SLASH / 2 * math.cos(angle), y + end + SLASH / 2 * math.sin(angle))
+        for end, start in ends
+        for angle in (start + math.pi * step / CURVE_STEPS for step in range(CURVE_STEPS + 1))
+    ]
+
+
+def drawn(*shapes):
+    return "".join("M" + "L".join(f"{px:.3f},{py:.3f}" for px, py in shape) + "Z" for shape in shapes)
+
+
+snowflake = outline(path.get(NAMESPACE + "pathData"))
 menu_bar_icons = {
-    "MenuBarOn": f'<path d="{snowflake}"/>',
-    "MenuBarOff": f"""<clipPath id="tips">
-    <path clip-rule="evenodd" d="M0,0H{width:g}V{height:g}H0ZM{x - RADIUS:g},{y:g}{around}"/>
-  </clipPath>
-  <path clip-path="url(#tips)" d="{snowflake}"/>
-  <circle cx="{x:g}" cy="{y:g}" r="{RADIUS}" fill="none" stroke="#000" stroke-width="{LINE}"/>
-  {bars}""",
+    "MenuBarOn": drawn(snowflake),
+    "MenuBarOff": drawn(beside_slash(snowflake, 1), beside_slash(snowflake, -1), slash()),
 }
 info = {"author": "xcode", "version": 1}
 for name, drawing in menu_bar_icons.items():
@@ -95,7 +145,7 @@ for name, drawing in menu_bar_icons.items():
     image.mkdir(parents=True, exist_ok=True)
     (image / "icon.svg").write_text(
         f"""<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 {width:g} {height:g}">
-  {drawing}
+  <path d="{drawing}"/>
 </svg>
 """
     )

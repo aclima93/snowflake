@@ -14,8 +14,7 @@ Let people help from a Mac, where the proxy can run for as long as the computer 
 - Closing the window never stops the proxy, as on Android. Turning Snowflake off or quitting the app does.
 - An icon in the menu bar, with a menu to turn Snowflake on and off, open the window, show the app in the Dock or not,
   and quit. The icon is the snowflake of the iOS icon as a stencil, which macOS draws in white or black to match the
-  menu bar. While Snowflake is off, only its tips stay, around a ring with a pause sign. Both are generated from
-  Android's icon too (decision 52).
+  menu bar. While Snowflake is off, it has a slash across it. Both are generated from Android's icon too (decision 52).
 - The Dock icon is the iOS one. It shows only while the window is open, or never if the person turns off "Show in Dock".
 - "Run in the background" opens the app when the person logs in, without its window. On Android it also only makes the
   app start again by itself, and doesn't change what happens when the screen closes.
