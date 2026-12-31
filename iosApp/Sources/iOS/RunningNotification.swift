@@ -85,7 +85,6 @@ extension AppModel {
         await followHome { home in
             let isAppOpen = UIApplication.shared.applicationState != .background
             notification.update(ProxyActivity(home.snowflakeState), isAppOpen: isAppOpen)
-            return true
         }
     }
 }

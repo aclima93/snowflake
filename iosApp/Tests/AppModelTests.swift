@@ -78,8 +78,7 @@ struct AppModelTests {
         let dependencies = Dependencies(
             snowflakeProxy: proxy,
             backgroundScheduler: scheduler,
-            dataDirectory: dataDirectory,
-            hasWidgets: true
+            dataDirectory: dataDirectory
         )
         // So the test also passes on a computer that uses a phone's hotspot
         _ = dependencies.settingsViewModel()

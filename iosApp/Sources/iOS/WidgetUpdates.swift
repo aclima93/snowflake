@@ -1,3 +1,4 @@
+import KotlinCoroutineSupport
 import Shared
 import UIKit
 import WidgetKit
@@ -27,37 +28,77 @@ private func reloadWidgets() {
 
 extension AppModel {
     // Never returns
-    func updateWidgets() async {
+    func updateWidgets(in defaults: UserDefaults = SharedStorage.defaults) async {
         var wasRunning: Bool?
-        await followHome { home in
-            guard home.config != nil else { return true }
-
-            let activity = ProxyActivity(home.snowflakeState)
-            let isRunning = activity != nil
-            ProxyActivity.save(activity)
+        await followWidgetState { state in
+            state.save(to: defaults)
             // iOS limits how often this works while the app is closed, so only a start or stop counts then
-            if UIApplication.shared.applicationState != .background || isRunning != wasRunning {
+            if UIApplication.shared.applicationState != .background || state.isRunning != wasRunning {
                 reloadWidgets()
             }
-            if !isRunning { ClosingTime.end() }
-            wasRunning = isRunning
+            if !state.isRunning { ClosingTime.end() }
+            wasRunning = state.isRunning
             return true
         }
     }
 
     // For the last moments of the app, when there is no time to wait for the state to change
-    func showStoppedInWidgets() {
-        ProxyActivity.save(nil)
+    func showStoppedInWidgets(in defaults: UserDefaults = SharedStorage.defaults) {
+        if var state = WidgetState.load(from: defaults), let config = home.value.config {
+            state.status = WidgetState.Status(config, activity: nil)
+            state.save(to: defaults)
+        }
         reloadWidgets()
     }
 
     // For switches outside the app. iOS can freeze it as soon as this returns, so everything is saved by then
-    func setEnabledFromSwitch(_ isEnabled: Bool) async {
+    func setEnabledFromSwitch(_ isEnabled: Bool, savingIn defaults: UserDefaults = SharedStorage.defaults) async {
         Diary.note("switch outside the app \(isEnabled)")
         setEnabled(isEnabled)
-        await followHome { $0.config?.isEnabled != isEnabled }
+        await followWidgetState { state in
+            guard state.isEnabled == isEnabled else { return true }
+            state.save(to: defaults)
+            return false
+        }
         reloadWidgets()
         try? await proxyRunner.schedule()
+    }
+
+    // Ends when the action returns false
+    private func followWidgetState(_ action: (WidgetState) -> Bool) async {
+        do {
+            for try await state in dependencies.savedHomeState().asAsyncSequence() {
+                guard let state = WidgetState(state) else { continue }
+                if !action(state) { return }
+            }
+        } catch {}
+    }
+}
+
+extension WidgetState {
+    // Nil if the settings are unknown
+    init?(_ home: ui.home.HomeViewModel.State) {
+        guard let config = home.config else { return nil }
+        status = Status(config, activity: ProxyActivity(home.snowflakeState))
+        stats = Stats(
+            connections: home.stats.connections,
+            inboundBytes: home.stats.inboundBytes,
+            outboundBytes: home.stats.outboundBytes
+        )
+        let date = Date(timeIntervalSince1970: Double(home.stats.date.toEpochDays()) * 86400)
+        day = Self.day(of: date, in: .gmt)
+    }
+}
+
+extension WidgetState.Status {
+    init(_ config: models.AppConfig, activity: ProxyActivity?) {
+        self = if !config.isEnabled {
+            .disabled
+        } else if let activity {
+            .running(activity)
+        } else {
+            config.background ? .waiting : .needsOpenApp
+        }
     }
 }
 

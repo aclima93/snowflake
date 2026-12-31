@@ -4,7 +4,6 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.room.Room
-import androidx.room.RoomDatabase.JournalMode
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import io.bloco.snowflake.background.BackgroundScheduler
 import io.bloco.snowflake.background.ProxyRunner
@@ -41,10 +40,9 @@ class Dependencies(
     snowflakeProxy: SnowflakeProxy,
     backgroundScheduler: BackgroundScheduler,
     dataDirectory: String,
-    hasWidgets: Boolean,
 ) {
     constructor(snowflakeProxy: SnowflakeProxy, backgroundScheduler: BackgroundScheduler) :
-        this(snowflakeProxy, backgroundScheduler, defaultDataDirectory(), hasWidgets = false)
+        this(snowflakeProxy, backgroundScheduler, defaultDataDirectory())
 
     init {
         createDataDirectory(dataDirectory)
@@ -70,8 +68,6 @@ class Dependencies(
             .databaseBuilder<AppDatabase>("$dataDirectory/snowflake")
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
-            // Write-ahead logging keeps the file locked. iOS closes suspended apps that lock a file shared with widgets
-            .setJournalMode(if (hasWidgets) JournalMode.TRUNCATE else JournalMode.WRITE_AHEAD_LOGGING)
             .build()
             .statsDao()
     }
@@ -144,6 +140,13 @@ class Dependencies(
             isIgnoringBatteryOptimizations = { flowOf(true) },
             getTodayStats = statsStore::today,
         )
+
+    // For the widgets, which only know what the app saves for them. The view model's state starts with empty statistics,
+    // and this one waits for the saved ones
+    fun savedHomeState(): Flow<HomeViewModel.State> =
+        combine(snowflakeManager.state, appDataStore.appConfig, statsStore.today()) { state, config, stats ->
+            HomeViewModel.State(snowflakeState = state, config = config, stats = stats)
+        }
 
     fun settingsViewModel() =
         SettingsViewModel(

@@ -19,7 +19,7 @@ struct WidgetStateTests {
     @Test func aNewDayStartsFromZero() throws {
         let now = Date.now
         let stats = WidgetState.Stats(connections: 5, inboundBytes: 10, outboundBytes: 20)
-        let state = WidgetState(status: .waiting, stats: stats, day: now)
+        let state = WidgetState(status: .waiting, stats: stats, day: WidgetState.day(of: now))
         #expect(state.stats(on: now) == stats)
         let tomorrow = try #require(Calendar.current.date(byAdding: .day, value: 1, to: now))
         #expect(state.stats(on: tomorrow) == WidgetState.Stats())
@@ -30,32 +30,28 @@ struct WidgetStateTests {
         canRunInBackground: Bool = true,
         _ proxy: any ProxyState
     ) -> WidgetState.Status {
-        let settings = SavedData.Settings(isEnabled: isEnabled, runsInBackground: canRunInBackground)
-        return WidgetState(settings: settings, stats: WidgetState.Stats(), activity: ProxyActivity(proxy)).status
+        let config = models.AppConfig(
+            isEnabled: isEnabled, background: canRunInBackground, unmeteredOnly: true, chargingOnly: false
+        )
+        return WidgetState.Status(config, activity: ProxyActivity(proxy))
     }
 }
 
 extension AppModelTests {
-    // Fails if the Kotlin code saves something in another way
     @Test(.timeLimit(.minutes(1)))
-    func widgetsReadTheAppsFiles() async throws {
-        let name = UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: name))
+    func widgetsShowWhatTheAppSaves() async throws {
+        let (defaults, name) = try makeDefaults()
         defer { defaults.removePersistentDomain(forName: name) }
-        let saved = SavedData(directory: dataDirectory)
-        #expect(try saved.settings() == SavedData.Settings())
-        #expect(try saved.stats(on: .now) == WidgetState.Stats())
+        #expect(WidgetState.load(from: defaults) == nil)
 
         let model = makeModel()
+        let updates = Task { await model.updateWidgets(in: defaults) }
+        defer { updates.cancel() }
+        try await wait { WidgetState.load(from: defaults)?.status == .disabled }
+
         model.setOpen(true)
         model.setEnabled(true)
-        try await wait { proxy.isRunning }
-        #expect(try saved.settings() == SavedData.Settings(isEnabled: true, runsInBackground: true))
-        let settings = model.makeSettings()
-        settings.onEvent(ui.settings.SettingsViewModel.Event.BackgroundChange(value: false))
-        try await wait { model.home.value.config?.background == false }
-        #expect(try saved.settings() == SavedData.Settings(isEnabled: true, runsInBackground: false))
-        #expect(WidgetState.load(from: saved, defaults: defaults)?.status == .needsOpenApp)
+        try await wait { WidgetState.load(from: defaults)?.status == .running(.looking) }
 
         proxy.events?.connected()
         proxy.events?.stats(
@@ -67,43 +63,48 @@ extension AppModelTests {
             outboundUnit: "KB",
             summaryInterval: 60
         )
-        try await wait { model.home.value.stats.connections == 1 && model.home.value.stats.inboundBytes > 0 }
-        let stats = model.home.value.stats
-        #expect(try saved.stats(on: .now) == WidgetState.Stats(
-            connections: 1,
-            inboundBytes: stats.inboundBytes,
-            outboundBytes: stats.outboundBytes
-        ))
-        ProxyActivity.save(ProxyActivity(model.home.value.snowflakeState), to: defaults)
-        #expect(WidgetState.load(from: saved, defaults: defaults)?.status == .running(.helping(1)))
-
-        ProxyActivity.save(nil, to: defaults)
-        #expect(WidgetState.load(from: saved, defaults: defaults)?.isRunning == false)
-        model.setEnabled(false)
-        try await wait { !model.isProxyActive }
-    }
-
-    @Test func damagedFilesAreNotReadAsSettings() throws {
-        try FileManager.default.createDirectory(atPath: dataDirectory, withIntermediateDirectories: true)
-        for bytes in [[0x0A, 0xFF], [0x0A, 0x05, 0x01], [0xFF], [0x0B]] as [[UInt8]] {
-            try Data(bytes).write(to: URL(filePath: dataDirectory + "/preferences.preferences_pb"))
-            #expect(throws: SavedData.ReadingError.self) { try SavedData(directory: dataDirectory).settings() }
+        try await wait {
+            let stats = WidgetState.load(from: defaults)?.stats(on: .now)
+            return stats?.connections == 1 && stats?.outboundBytes ?? 0 > 0
         }
+        let saved = try #require(WidgetState.load(from: defaults))
+        #expect(saved.status == .running(.helping(1)))
+        #expect(saved.stats.inboundBytes == model.home.value.stats.inboundBytes)
+        #expect(saved.stats.outboundBytes == model.home.value.stats.outboundBytes)
+
+        let settings = model.makeSettings()
+        settings.onEvent(ui.settings.SettingsViewModel.Event.BackgroundChange(value: false))
+        try await wait { model.home.value.config?.background == false }
+        // Someone closes the app before the proxy can stop
+        model.showStoppedInWidgets(in: defaults)
+        let closed = try #require(WidgetState.load(from: defaults))
+        #expect(closed.status == .needsOpenApp)
+        #expect(closed.stats == saved.stats)
+
+        model.setEnabled(false)
+        try await wait { WidgetState.load(from: defaults)?.status == .disabled }
     }
 
     // iOS can freeze the app as soon as the switch's action returns
     @Test(.timeLimit(.minutes(1)))
     func switchesOutsideTheAppSaveEverythingBeforeTheyReturn() async throws {
+        let (defaults, name) = try makeDefaults()
+        defer { defaults.removePersistentDomain(forName: name) }
         let model = makeModel()
 
-        await model.setEnabledFromSwitch(true)
+        await model.setEnabledFromSwitch(true, savingIn: defaults)
         #expect(scheduler.isScheduled)
-        #expect(try SavedData(directory: dataDirectory).settings().isEnabled)
+        #expect(WidgetState.load(from: defaults)?.status == .waiting)
         // The app is closed, so only a background run can start it
         #expect(!model.isProxyActive)
 
-        await model.setEnabledFromSwitch(false)
+        await model.setEnabledFromSwitch(false, savingIn: defaults)
         #expect(!scheduler.isScheduled)
-        #expect(try !SavedData(directory: dataDirectory).settings().isEnabled)
+        #expect(WidgetState.load(from: defaults)?.status == .disabled)
+    }
+
+    private func makeDefaults() throws -> (UserDefaults, String) {
+        let name = UUID().uuidString
+        return try (#require(UserDefaults(suiteName: name)), name)
     }
 }

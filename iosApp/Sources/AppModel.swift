@@ -18,7 +18,7 @@ final class AppModel {
         if case .stopped = home.value.snowflakeState.sealedType() { false } else { true }
     }
 
-    @ObservationIgnored private let dependencies: Dependencies
+    @ObservationIgnored let dependencies: Dependencies
     @ObservationIgnored private let homeViewModel: ui.home.HomeViewModel
     @ObservationIgnored let proxyRunner: background.ProxyRunner
     @ObservationIgnored private let refreshServers: domain.RefreshStunServers
@@ -60,11 +60,11 @@ final class AppModel {
 
     var isEnabled: Bool { home.value.config?.isEnabled == true }
 
-    // For what has to follow the state without a screen, as in a background run. Ends when the action returns false
-    func followHome(_ action: (ui.home.HomeViewModel.State) -> Bool) async {
+    // For what has to follow the state without a screen, as in a background run. Never returns
+    func followHome(_ action: (ui.home.HomeViewModel.State) -> Void) async {
         do {
-            for try await state in homeViewModel.state.asAsyncSequence() where !action(state) {
-                return
+            for try await state in homeViewModel.state.asAsyncSequence() {
+                action(state)
             }
         } catch {}
     }
