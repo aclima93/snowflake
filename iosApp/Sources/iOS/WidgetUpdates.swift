@@ -18,6 +18,13 @@ enum ClosingTime {
     }
 }
 
+// Includes the switch in Control Center
+@MainActor
+private func reloadWidgets() {
+    WidgetCenter.shared.reloadAllTimelines()
+    ControlCenter.shared.reloadAllControls()
+}
+
 extension AppModel {
     // Never returns
     func updateWidgets() async {
@@ -30,7 +37,7 @@ extension AppModel {
             ProxyActivity.save(activity)
             // iOS limits how often this works while the app is closed, so only a start or stop counts then
             if UIApplication.shared.applicationState != .background || isRunning != wasRunning {
-                WidgetCenter.shared.reloadAllTimelines()
+                reloadWidgets()
             }
             if !isRunning { ClosingTime.end() }
             wasRunning = isRunning
@@ -41,14 +48,14 @@ extension AppModel {
     // For the last moments of the app, when there is no time to wait for the state to change
     func showStoppedInWidgets() {
         ProxyActivity.save(nil)
-        WidgetCenter.shared.reloadAllTimelines()
+        reloadWidgets()
     }
 
     // For switches outside the app. iOS can freeze it as soon as this returns, so everything is saved by then
     func setEnabledFromSwitch(_ isEnabled: Bool) async {
         setEnabled(isEnabled)
         await followHome { $0.config?.isEnabled != isEnabled }
-        WidgetCenter.shared.reloadAllTimelines()
+        reloadWidgets()
         try? await proxyRunner.schedule()
     }
 }

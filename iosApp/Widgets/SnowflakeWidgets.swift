@@ -6,6 +6,7 @@ struct SnowflakeWidgets: WidgetBundle {
     var body: some Widget {
         StatusWidget()
         SwitchWidget()
+        SnowflakeSwitch()
     }
 }
 
