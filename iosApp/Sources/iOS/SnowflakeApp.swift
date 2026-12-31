@@ -22,6 +22,9 @@ struct SnowflakeApp: App {
             }
         }
         SwitchIntent.action = { await AppModel.shared.setEnabledFromSwitch($0) }
+        #if DEBUG
+            Task { await AppModel.shared.keepDiary() }
+        #endif
         Task { await AppModel.shared.updateWidgets() }
         Task { await AppModel.shared.updateNotification(Self.notification) }
         // Someone closed it in the app switcher
@@ -51,6 +54,7 @@ private struct PhoneRoot: View {
             .onChange(of: scenePhase, initial: true) {
                 if scenePhase == .background, model.isProxyActive { ClosingTime.start() }
                 model.setOpen(scenePhase != .background)
+                Diary.note("app \(scenePhase)")
                 if scenePhase != .background { Task { await notification.hide() } }
             }
             // Locking the screen stops the proxy, until iOS runs it in the background

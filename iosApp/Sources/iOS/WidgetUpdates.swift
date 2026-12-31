@@ -53,6 +53,7 @@ extension AppModel {
 
     // For switches outside the app. iOS can freeze it as soon as this returns, so everything is saved by then
     func setEnabledFromSwitch(_ isEnabled: Bool) async {
+        Diary.note("switch outside the app \(isEnabled)")
         setEnabled(isEnabled)
         await followHome { $0.config?.isEnabled != isEnabled }
         reloadWidgets()
