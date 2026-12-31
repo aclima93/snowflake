@@ -21,10 +21,11 @@ struct SnowflakeApp: App {
         }
         SwitchIntent.action = { await AppModel.shared.setEnabledFromSwitch($0) }
         Task { await AppModel.shared.updateWidgets() }
+        // Someone closed it in the app switcher
         NotificationCenter.default.addObserver(
             forName: UIApplication.willTerminateNotification, object: nil, queue: .main
         ) { _ in
-            MainActor.assumeIsolated { AppModel.shared.updateWidgetsBeforeQuitting() }
+            MainActor.assumeIsolated { AppModel.shared.showStoppedInWidgets() }
         }
     }
 
