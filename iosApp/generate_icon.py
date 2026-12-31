@@ -1,5 +1,4 @@
-# Writes Sources/AppIcon.icon and the icon for the Mac's menu bar from Android's launcher icon, so all apps always
-# have the same one. XcodeGen runs it
+# Writes Sources/AppIcon.icon from Android's launcher icon, so all apps always have the same one. XcodeGen runs it
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -8,7 +7,6 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ANDROID = HERE / "../app/src/main/res"
 ICON = HERE / "Sources/AppIcon.icon"
-MENU_BAR = HERE / "Sources/Mac/MenuBar.xcassets"
 NAMESPACE = "{http://schemas.android.com/apk/res/android}"
 SIZE = 1024
 
@@ -68,41 +66,3 @@ icon = {
 (ICON / "Assets").mkdir(parents=True, exist_ok=True)
 (ICON / "Assets/snowflake.svg").write_text(svg)
 (ICON / "icon.json").write_text(json.dumps(icon, indent=2) + "\n")
-
-# The icons for the menu bar: the whole snowflake while Snowflake is on. While it is off, only its tips, around a ring
-# with a pause sign. Lengths are in the units of Android's drawing. macOS picks the color
-RADIUS = 5.5
-LINE = 1.2
-x, y = width / 2, height / 2
-snowflake = path.get(NAMESPACE + "pathData")
-bars = "".join(
-    f'<rect x="{x + side * 1.6 - LINE / 2:g}" y="{y - 2.5:g}" width="{LINE}" height="5" rx="{LINE / 2}"/>'
-    for side in (-1, 1)
-)
-around = f"a{RADIUS},{RADIUS} 0 1,0 {2 * RADIUS:g},0a{RADIUS},{RADIUS} 0 1,0 {-2 * RADIUS:g},0Z"
-menu_bar_icons = {
-    "MenuBarOn": f'<path d="{snowflake}"/>',
-    "MenuBarOff": f"""<clipPath id="tips">
-    <path clip-rule="evenodd" d="M0,0H{width:g}V{height:g}H0ZM{x - RADIUS:g},{y:g}{around}"/>
-  </clipPath>
-  <path clip-path="url(#tips)" d="{snowflake}"/>
-  <circle cx="{x:g}" cy="{y:g}" r="{RADIUS}" fill="none" stroke="#000" stroke-width="{LINE}"/>
-  {bars}""",
-}
-info = {"author": "xcode", "version": 1}
-for name, drawing in menu_bar_icons.items():
-    image = MENU_BAR / f"{name}.imageset"
-    image.mkdir(parents=True, exist_ok=True)
-    (image / "icon.svg").write_text(
-        f"""<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 {width:g} {height:g}">
-  {drawing}
-</svg>
-"""
-    )
-    contents = {
-        "images": [{"filename": "icon.svg", "idiom": "universal"}],
-        "info": info,
-        "properties": {"preserves-vector-representation": True, "template-rendering-intent": "template"},
-    }
-    (image / "Contents.json").write_text(json.dumps(contents, indent=2) + "\n")
-(MENU_BAR / "Contents.json").write_text(json.dumps({"info": info}, indent=2) + "\n")

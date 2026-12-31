@@ -16,14 +16,14 @@ struct SnowflakeApp: App {
     }
 }
 
-// The whole snowflake, or a pause sign inside its tips
+// The same symbols as in the iOS widgets
 struct MenuBarIcon: View {
     let model: AppModel?
 
     private var isEnabled: Bool { model?.isEnabled == true }
 
     var body: some View {
-        Image(isEnabled ? .menuBarOn : .menuBarOff)
+        Image(systemName: isEnabled ? "snowflake" : "snowflake.slash")
             .accessibilityLabel(Text(.appName))
             .accessibilityValue(Text(isEnabled ? .enabled : .disabled))
     }
