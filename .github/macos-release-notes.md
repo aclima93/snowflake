@@ -16,7 +16,7 @@ With [GitHub's command line tool](https://cli.github.com), this confirms that Gi
 repository:
 
 ```sh
-gh attestation verify Snowflake.dmg -R aclima93/snowflake
+gh attestation verify Snowflake.dmg -R REPOSITORY
 ```
 
 Without it, compare the result of this command with the SHA-256 next to the file, below:

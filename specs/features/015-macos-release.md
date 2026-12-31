@@ -48,6 +48,8 @@ runs fastlane, so the iOS app can use the same pipeline for TestFlight.
    gh attestation verify Snowflake.dmg -R aclima93/snowflake
    ```
 
+   The workflow puts the name of its own repository in that command, so the same files work in Bloco's repository.
+
 4. **[Immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)**,
    a setting of the repository. After publishing, nobody can replace the file or move its tag.
 

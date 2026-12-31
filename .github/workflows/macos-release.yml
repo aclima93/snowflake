@@ -92,9 +92,11 @@ jobs:
                     GH_TOKEN: ${{ github.token }}
                     VERSION: ${{ needs.build.outputs.version }}
                 run: |
+                    # The command that checks the download needs the name of the repository that built it
+                    sed "s|REPOSITORY|$GITHUB_REPOSITORY|" .github/macos-release-notes.md > notes.md
                     gh release create "macos-$VERSION" Snowflake.dmg \
                         --draft \
                         --prerelease \
                         --target "$GITHUB_SHA" \
                         --title "Snowflake for macOS $VERSION" \
-                        --notes-file .github/macos-release-notes.md
+                        --notes-file notes.md
