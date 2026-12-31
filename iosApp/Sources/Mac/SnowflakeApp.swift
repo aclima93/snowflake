@@ -1,6 +1,16 @@
 import SwiftUI
 
 @main
+enum Main {
+    @MainActor
+    static func main() {
+        // Before anything opens the data
+        let lock = SnowflakeApp.isTesting ? nil : DataLock.acquire()
+        guard SnowflakeApp.isTesting || lock != nil else { return }
+        withExtendedLifetime(lock) { SnowflakeApp.main() }
+    }
+}
+
 struct SnowflakeApp: App {
     // Tests create what they need, without real data or network
     static let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
