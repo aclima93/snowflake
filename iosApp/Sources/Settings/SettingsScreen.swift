@@ -29,6 +29,7 @@ struct SettingsScreen: View {
                 onChange: { onEvent(ViewModel.Event.ChargingOnlyChange(value: $0)) }
             )
             CapacitySetting(state: state, onChange: { onEvent(ViewModel.Event.CapacityChange(value: $0)) })
+            AutomationSetting()
         }
         .appControls()
         .scrollContentBackground(.hidden)

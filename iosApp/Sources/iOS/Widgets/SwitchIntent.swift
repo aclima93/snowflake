@@ -1,15 +1,16 @@
 import AppIntents
 
-// What switches outside the app do. LiveActivityIntent makes iOS run it in the app, because only the app can change its
-// settings. Turning Snowflake on also opens the app, so the proxy starts at once
+// What switches outside the app do, and an action in the Shortcuts app. LiveActivityIntent makes iOS run it in the
+// app, because only the app can change its settings. Turning Snowflake on also opens the app, so the proxy starts at
+// once
 struct SwitchIntent: SetValueIntent, LiveActivityIntent {
     // The app sets it when it starts. Widgets never call it
     @MainActor static var action: (Bool) async -> Void = { _ in }
 
     static let title: LocalizedStringResource = "switch_description"
-    static let isDiscoverable = false
 
-    @Parameter(title: "app_name")
+    // Automations usually turn it on. Switches always choose the value
+    @Parameter(title: "app_name", default: true)
     var value: Bool
 
     init() {}

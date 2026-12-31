@@ -32,7 +32,7 @@ explain the plan, the decisions and what each system can't do.
 | **Settings and statistics included in device backups** | ✅ In the Google account's backup | ✅ In iCloud or computer backups | ✅ In backups such as Time Machine |
 | **Translations** | ✅ | ✅ The same ones | ✅ The same ones |
 | **See if it is running without opening the app** | ✅ With a notification | ✅ With a notification and widgets | ✅ As a menu bar icon |
-| **Turn on and off without opening the app** | ✅ With a Quick Settings tile | ✅ With a widget or a switch in Control Center. Turning it on opens the app | ✅ As a menu bar icon |
+| **Turn on and off without opening the app** | ✅ With a Quick Settings tile | ✅ With a widget, Control Center or the Shortcuts app. Turning it on opens the app | ✅ As a menu bar icon |
 | **Panic button support** | ✅ | ❌ Not planned for the first version | ❌ Not planned for the first version |
 
 ## Screenshots

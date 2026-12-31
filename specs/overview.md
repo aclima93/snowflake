@@ -67,6 +67,7 @@ review once the owner has made its decisions and answered its questions.
 16. [iOS widgets](features/016-ios-widgets.md)
 17. [iOS switch in Control Center](features/017-ios-control.md)
 18. [iOS notification while the proxy runs](features/018-ios-notification.md)
+19. [Snowflake in the Shortcuts app](features/019-ios-shortcuts.md)
 
 Smaller changes for later:
 
