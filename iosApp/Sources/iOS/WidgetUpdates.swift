@@ -36,8 +36,8 @@ extension AppModel {
         }
     }
 
-    // For when someone closes the app in the app switcher, which ends the proxy before the state can change
-    func updateWidgetsBeforeQuitting() {
+    // For the last moments of the app, when there is no time to wait for the state to change
+    func showStoppedInWidgets() {
         let stopped = ui.home.HomeViewModel.State(
             snowflakeState: background.SnowflakeManager.State.Stopped.shared,
             config: home.value.config,
