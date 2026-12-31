@@ -21,6 +21,8 @@ Let the proxy help while nobody is using the app, as far as iOS allows.
 - The proxy only starts again 5 seconds after the app wakes up, for a background run or because someone opened it
   (decision 50). The home screen shows "Starting…" meanwhile. There is no wait if the proxy has not run since the app
   was launched.
+- To measure this on a real device, debug builds write a diary of what happened. Release builds don't
+  (see [`iosApp/README.md`](../../iosApp/README.md#background-runs)).
 
 Not in scope: the settings screen, Android changes and macOS.
 

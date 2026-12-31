@@ -14,11 +14,10 @@ final class AppleBackgroundScheduler: KotlinBase, background.BackgroundScheduler
         request.requiresExternalPower = needsCharger
         do {
             try BGTaskScheduler.shared.submit(request)
+            Diary.note("asked iOS for a run")
         } catch {
             // Expected in the simulator, and when the user turned off Background App Refresh
-            #if DEBUG
-                NSLog("Could not schedule a background run: %@", "\(error)")
-            #endif
+            Diary.note("could not ask iOS for a run: \(error)")
         }
     }
 
@@ -39,13 +38,18 @@ extension BGTask: BackgroundTask {}
 extension AppModel {
     // iOS closes the app if it takes too long to complete the task after calling the expiration handler
     func run(_ task: some BackgroundTask, notification: RunningNotification? = nil) {
+        Diary.note("run started")
         let run = Task {
             try? await proxyRunner.runInBackground()
             // It also ends when someone opens the app, and then the proxy keeps running
             if UIApplication.shared.applicationState == .background { showStoppedInWidgets() }
             await notification?.hide()
+            Diary.note("run ended")
             task.setTaskCompleted(success: !Task.isCancelled)
         }
-        task.expirationHandler = { run.cancel() }
+        task.expirationHandler = {
+            Diary.note("iOS asked to end the run")
+            run.cancel()
+        }
     }
 }
