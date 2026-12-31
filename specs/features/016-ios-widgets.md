@@ -10,6 +10,8 @@ Show whether Snowflake is running, and what it did today, without opening the ap
 
 - One widget in four sizes: small and medium for the Home Screen, round and rectangular for the Lock Screen.
 - It shows if Snowflake is on, what it is doing and today's connections. The medium one adds today's traffic.
+- The icon is the app's snowflake, with a slash across it while Snowflake is off, as in the Mac's menu bar. It is
+  generated from Android's icon (decision 52).
 - When Snowflake is on but not running, it says so: "Waiting to run", or "Open the app to help" if "Run in the
   background" is off.
 - Tapping it opens the app.
