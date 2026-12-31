@@ -20,6 +20,11 @@ struct SnowflakeApp: App {
             }
         }
         Task { await AppModel.shared.updateWidgets() }
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.willTerminateNotification, object: nil, queue: .main
+        ) { _ in
+            MainActor.assumeIsolated { AppModel.shared.updateWidgetsBeforeQuitting() }
+        }
     }
 
     var body: some Scene {
