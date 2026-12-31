@@ -1,11 +1,14 @@
 package io.bloco.snowflake.background
 
+import io.bloco.snowflake.domain.missing
 import io.bloco.snowflake.models.AppConfig
+import io.bloco.snowflake.models.BatteryState
 import io.bloco.snowflake.models.NetworkState
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -27,9 +30,11 @@ class ProxyRunner(
     private val scheduler: BackgroundScheduler,
     private val timeSource: TimeSource.WithComparableMarks = TimeSource.Monotonic,
 ) {
+    private val _batteryState = MutableStateFlow(BatteryState.Unknown)
+    val batteryState get() = _batteryState.asStateFlow()
+
     private val isAppOpen = MutableStateFlow(false)
     private val isInBackgroundRun = MutableStateFlow(false)
-    private val isCharging = MutableStateFlow(false)
 
     // True from before the proxy starts until after it stops
     private val isActive = MutableStateFlow(false)
@@ -44,7 +49,7 @@ class ProxyRunner(
     }
 
     fun setCharging(value: Boolean) {
-        isCharging.value = value
+        _batteryState.value = if (value) BatteryState.Charging else BatteryState.NotCharging
     }
 
     // Runs until cancelled
@@ -57,12 +62,11 @@ class ProxyRunner(
                 getNetworkState(),
                 isAppOpen,
                 isInBackgroundRun,
-                isCharging,
-            ) { config, network, isAppOpen, isInBackgroundRun, isCharging ->
+                batteryState,
+            ) { config, network, isAppOpen, isInBackgroundRun, battery ->
                 config.isEnabled &&
                     (isAppOpen || (isInBackgroundRun && config.background)) &&
-                    config.allows(network) &&
-                    (isCharging || !config.chargingOnly)
+                    config.missing(network, battery) == null
             }.distinctUntilChanged()
                 .collectLatest {
                     if (it) {
@@ -109,13 +113,6 @@ class ProxyRunner(
         val elapsed = wokeUpAt?.elapsedNow() ?: return Duration.ZERO
         return (WAKE_UP_PAUSE - elapsed).coerceAtLeast(Duration.ZERO)
     }
-
-    private fun AppConfig.allows(network: NetworkState) =
-        when (network) {
-            NetworkState.NotMetered -> true
-            NetworkState.Metered -> !unmeteredOnly
-            NetworkState.None, NetworkState.Unknown -> false
-        }
 
     companion object {
         private val START_TIMEOUT = 10.seconds

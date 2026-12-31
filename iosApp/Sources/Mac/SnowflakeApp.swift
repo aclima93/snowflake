@@ -19,19 +19,6 @@ struct SnowflakeApp: App {
     }
 }
 
-// The snowflake, with a slash across it while Snowflake is off
-struct MenuBarIcon: View {
-    let model: AppModel?
-
-    private var isEnabled: Bool { model?.isEnabled == true }
-
-    var body: some View {
-        Image(isEnabled ? .menuBarOn : .menuBarOff)
-            .accessibilityLabel(Text(.appName))
-            .accessibilityValue(Text(isEnabled ? .enabled : .disabled))
-    }
-}
-
 private struct MenuBarMenu: View {
     @AppStorage(DockIcon.key) private var showsInDock = true
     @State private var model = AppModel.shared

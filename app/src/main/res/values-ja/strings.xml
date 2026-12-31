@@ -2,7 +2,8 @@
 <resources>
     <string name="close">閉じる</string>
     <string name="snowflake_disabled">Snowflake を有効にして、他のユーザーが検閲を回避できるようにしましょう。</string>
-    <string name="snowflake_enabled">Snowflake は有効です。他のユーザーが検閲を回避できるようにしています。</string>
+    <string name="snowflake_enabled">Snowflake は有効です。</string>
+    <string name="snowflake_enabled_explanation">他のユーザーが検閲を回避できるようにしています。</string>
     <string name="snowflake_stopped">停止中</string>
     <string name="snowflake_looking_to_help">支援が必要なユーザーを探しています…</string>
     <string name="snowflake_helping">支援中</string>

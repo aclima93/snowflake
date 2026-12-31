@@ -15,6 +15,7 @@ import io.bloco.snowflake.background.SnowflakeManager
 import io.bloco.snowflake.models.AppConfig
 import io.bloco.snowflake.models.Capacity
 import io.bloco.snowflake.models.DayStats
+import io.bloco.snowflake.models.WaitingReason
 import io.bloco.snowflake.ui.about.AboutScreen
 import io.bloco.snowflake.ui.home.HomeScreen
 import io.bloco.snowflake.ui.home.HomeViewModel
@@ -48,6 +49,24 @@ fun HomeRunning() =
                 config = config(isEnabled = true),
                 isIgnoringBatteryOptimizations = false,
                 stats = day.copy(connections = 3),
+            ),
+        )
+    }
+
+// The longest text
+@PreviewTest
+@LightAndDark
+@LargestText
+@Composable
+fun HomeWaiting() =
+    Snapshot {
+        Home(
+            HomeViewModel.State(
+                snowflakeState = SnowflakeManager.State.Stopped,
+                waitingReason = WaitingReason.ChargerAndUnmeteredNetwork,
+                config = config(isEnabled = true),
+                isIgnoringBatteryOptimizations = true,
+                stats = day,
             ),
         )
     }

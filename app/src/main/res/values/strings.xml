@@ -11,7 +11,16 @@
     <string name="snowflake_disabled">Enable Snowflake. Help others bypass censorship.</string>
     <!-- Screen readers say it after the text above, which opens the about screen. On Android: "Double-tap to learn more…" -->
     <string name="home_about_hint">Learn more about Snowflake</string>
-    <string name="snowflake_enabled">Snowflake is Active. You’re helping bypass censorship.</string>
+    <!-- Large, with the explanation below it -->
+    <string name="snowflake_enabled">Snowflake is Active.</string>
+    <string name="snowflake_enabled_explanation">You’re helping bypass censorship.</string>
+    <!-- Large, like the one above. One of the five that follow goes below it -->
+    <string name="snowflake_waiting">Snowflake is Waiting.</string>
+    <string name="snowflake_waiting_internet">It needs an internet connection.</string>
+    <string name="snowflake_waiting_unmetered">It needs an unmetered network like WiFi.</string>
+    <string name="snowflake_waiting_charger">It needs a charger.</string>
+    <string name="snowflake_waiting_charger_unmetered">It needs a charger and an unmetered network like WiFi.</string>
+    <string name="snowflake_waiting_system">It will start as soon as possible.</string>
     <string name="snowflake_stopped">Stopped</string>
     <string name="snowflake_starting">Starting…</string>
     <string name="snowflake_looking_to_help">Looking for someone to help…</string>

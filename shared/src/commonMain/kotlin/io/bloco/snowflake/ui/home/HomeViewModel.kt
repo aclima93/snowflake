@@ -7,6 +7,7 @@ import io.bloco.snowflake.background.SnowflakeManager
 import io.bloco.snowflake.common.PublishFlow
 import io.bloco.snowflake.models.AppConfig
 import io.bloco.snowflake.models.DayStats
+import io.bloco.snowflake.models.WaitingReason
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,6 +18,7 @@ import kotlinx.coroutines.flow.update
 
 class HomeViewModel(
     getSnowflakeState: () -> Flow<SnowflakeManager.State>,
+    getWaitingReason: () -> Flow<WaitingReason?>,
     getAppConfig: () -> Flow<AppConfig>,
     setIsEnabled: suspend (Boolean) -> Unit,
     isIgnoringBatteryOptimizations: () -> Flow<Boolean>,
@@ -32,6 +34,10 @@ class HomeViewModel(
     init {
         getSnowflakeState()
             .onEach { _state.update { state -> state.copy(snowflakeState = it) } }
+            .launchIn(viewModelScope)
+
+        getWaitingReason()
+            .onEach { _state.update { state -> state.copy(waitingReason = it) } }
             .launchIn(viewModelScope)
 
         getAppConfig()
@@ -55,6 +61,7 @@ class HomeViewModel(
     @Immutable
     data class State(
         val snowflakeState: SnowflakeManager.State = SnowflakeManager.State.Stopped,
+        val waitingReason: WaitingReason? = null,
         val config: AppConfig? = null,
         val stats: DayStats = DayStats(),
         val isIgnoringBatteryOptimizations: Boolean? = null,

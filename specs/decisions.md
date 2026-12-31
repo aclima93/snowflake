@@ -90,10 +90,10 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 81 | The settings explain how to make an automation and open the Shortcuts app at the right place | Apple doesn't let apps create or suggest automations | People still have to choose the trigger and the action |
 | 82 | The button uses an address that Apple doesn't document, `shortcuts://create-automation` | It saves people from looking for the right screen | It could stop working. The button would then only open the Shortcuts app |
 | 83 | The Shortcuts action starts out set to on | Someone who only follows the steps in the settings gets what they expect | To turn Snowflake off, people have to change it |
-| 84 | While Snowflake is on but stopped, the home screen's large text says that it is waiting, on every platform | Today it says "You're helping", which isn't true | On Android the app has to follow the network and the charger |
+| 84 | While Snowflake is on but stopped, the home screen's large text says that it is waiting, with the reason in a smaller line below, on every platform | Today it says "You're helping", which isn't true | On Android the app has to follow the network and the charger |
 | 85 | The text names what is missing: internet, an unmetered network, a charger, or the last two | People know what to do | Five texts to translate |
 | 86 | The colors and the drawing on the home screen don't change while waiting | In gray it could look like the switch didn't work | Only the text shows the difference |
-| 87 | While waiting, the Mac's menu bar icon is the snowflake with macOS's hourglass in the corner | The icon is often all that people see on a Mac | A small detail at that size |
+| 87 | While waiting, the Mac's menu bar icon is half of the snowflake with macOS's hourglass on the right | The icon is often all that people see on a Mac | A small detail at that size |
 | 88 | On Android, changing a rule while Snowflake is waiting applies at once | The text and the system agree on what is missing | Changes the Android app's behavior |
 
 ## Open

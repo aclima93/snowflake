@@ -2,7 +2,8 @@
 <resources>
     <string name="close">Kapat</string>
     <string name="snowflake_disabled">Snowflake\'i Aktive et. Diğerlerinin sensörleri aşmasına yardım et.</string>
-    <string name="snowflake_enabled">Snowflake Aktif. Sensörlerine aşılmasında yardımcı oluyorsun.</string>
+    <string name="snowflake_enabled">Snowflake Aktif.</string>
+    <string name="snowflake_enabled_explanation">Sensörlerine aşılmasında yardımcı oluyorsun.</string>
     <string name="snowflake_stopped">Durduruldu</string>
     <string name="snowflake_looking_to_help">Yardım edilecek biri aranıyor…</string>
     <string name="snowflake_helping">Yardım ediliyor</string>

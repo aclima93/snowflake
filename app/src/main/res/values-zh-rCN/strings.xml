@@ -5,7 +5,8 @@
     <string name="enabled">已启用</string>
     <string name="disabled">已禁用</string>
     <string name="snowflake_disabled">启用 Snowflake。帮助他人规避审查。</string>
-    <string name="snowflake_enabled">Snowflake 已启用。您正在帮助他人规避审查。</string>
+    <string name="snowflake_enabled">Snowflake 已启用。</string>
+    <string name="snowflake_enabled_explanation">您正在帮助他人规避审查。</string>
     <string name="snowflake_stopped">已停止</string>
     <string name="snowflake_looking_to_help">等待帮助别人中……</string>
     <string name="snowflake_helping">帮助中</string>

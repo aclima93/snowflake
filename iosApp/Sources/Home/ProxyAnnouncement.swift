@@ -19,9 +19,17 @@ extension background.SnowflakeManager.State {
         case .starting: return nil
         case .running: news = .snowflakeLookingToHelp
         }
-        var text = AttributedString("\(String(localized: .appName)): \(String(localized: news))")
-        // Waits for VoiceOver to finish what it is saying
-        text.accessibilitySpeechAnnouncementPriority = .low
-        return text
+        return quiet(AttributedString("\(String(localized: .appName)): \(String(localized: news))"))
     }
+}
+
+extension models.WaitingReason {
+    var announcement: AttributedString { quiet(AttributedString(spokenText)) }
+}
+
+// Waits for VoiceOver to finish what it is saying
+private func quiet(_ text: AttributedString) -> AttributedString {
+    var text = text
+    text.accessibilitySpeechAnnouncementPriority = .low
+    return text
 }

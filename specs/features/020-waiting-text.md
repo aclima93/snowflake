@@ -10,7 +10,7 @@ censorship." That isn't true. It should say that Snowflake is waiting, and what 
 ## Scope
 
 - On Android, iOS, iPadOS and macOS, the home screen's large text changes while Snowflake is on and the proxy is
-  stopped. It names what is missing: internet, an unmetered network, a charger, or the last two.
+  stopped. A smaller line below it names what is missing: internet, an unmetered network, a charger, or the last two.
 - It follows the network and the charger at once, and goes back to today's text when the proxy starts.
 - While the proxy is starting, or before the app knows the state of the network, today's text stays. Otherwise the text
   would flash every time the app opens.
@@ -28,7 +28,9 @@ Not in scope:
 
 ## Texts
 
-Each starts with "Snowflake is Waiting." / "Snowflake em Espera." and has about the same length as today's text.
+The large text says "Snowflake is Waiting." / "Snowflake em Espera." The reason goes below it, on its own line and two
+text sizes smaller (16 instead of 24). While the proxy runs, "You're helping bypass censorship." goes below "Snowflake is
+Active." in the same way. The text while Snowflake is off doesn't change.
 
 | Missing | English | Portuguese |
 |---|---|---|
@@ -55,13 +57,15 @@ missing too.
 
 The owner made these. They are also in [decisions.md](../decisions.md).
 
-- **84:** the reason goes in the large text, which is what is wrong today, and not in a separate notice.
+- **84:** the large text, which is what is wrong today, says that Snowflake is waiting. The reason goes right below it,
+  smaller, and not in a separate notice.
 - **85:** there is one text for each reason, as above. A single "Snowflake is Waiting." would leave people guessing.
 - **86:** the colors and the drawing don't change while waiting. They follow the switch, as today. In gray it could look
   like the switch didn't work.
-- **87:** while waiting, the Mac's menu bar icon is the snowflake with macOS's own hourglass in its bottom right corner.
-  On a Mac the icon is often all that people see, and today it looks the same as when it is helping. macOS has no
-  official symbol for waiting. We also compared a dimmed snowflake, a clock, an ellipsis and a pause sign.
+- **87:** while waiting, the Mac's menu bar icon is the left half of the snowflake, with macOS's own hourglass in
+  the space on the right. On a Mac the icon is often all that people see, and today it looks the same as when it is
+  helping. macOS has no official symbol for waiting. We also compared a dimmed snowflake, a clock, an ellipsis and a
+  pause sign.
 - **88:** on Android, changing a rule while waiting applies at once. Otherwise the text can say that nothing is missing
   while the system still waits for the charger. A proxy that is running keeps today's behavior.
 

@@ -71,7 +71,7 @@ class MainActivity : ComponentActivity() {
                                 dependencies = dependencies,
                                 screenBackgroundColor = containerColor,
                             )
-                            ProxyAnnouncement(state.isRunning, Modifier.align(Alignment.BottomEnd))
+                            ProxyAnnouncement(state, Modifier.align(Alignment.BottomEnd))
                         }
                     }
                 }

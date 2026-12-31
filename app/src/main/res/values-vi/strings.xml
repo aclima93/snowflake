@@ -5,7 +5,8 @@
     <string name="enabled">Đã bật</string>
     <string name="disabled">Đã tắt</string>
     <string name="snowflake_disabled">Bật Snowflake. Giúp đỡ người khác vượt qua kiểm duyệt.</string>
-    <string name="snowflake_enabled">Snowflake đang hoạt động. Bạn đang giúp đỡ vượt qua kiểm duyệt.</string>
+    <string name="snowflake_enabled">Snowflake đang hoạt động.</string>
+    <string name="snowflake_enabled_explanation">Bạn đang giúp đỡ vượt qua kiểm duyệt.</string>
     <string name="snowflake_stopped">Đã dừng</string>
     <string name="snowflake_looking_to_help">Đang tìm kiếm ai đó để giúp…</string>
     <string name="snowflake_helping">Đang giúp đỡ</string>

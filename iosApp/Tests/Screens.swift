@@ -6,16 +6,32 @@ import SwiftUI
 @MainActor
 enum Screens {
     // The same values as in the Android snapshots
-    static func home(isEnabled: Bool, state: any background.SnowflakeManager.State, connections: Int64) -> some View {
+    static func home(
+        isEnabled: Bool,
+        state: any background.SnowflakeManager.State,
+        waitingReason: models.WaitingReason? = nil,
+        connections: Int64
+    ) -> some View {
         let config = models.AppConfig(isEnabled: isEnabled, background: true, unmeteredOnly: true, chargingOnly: false)
         let stats = day(15, connections: connections)
         return HomeScreen(
-            state: .init(snowflakeState: state, config: config, stats: stats, isIgnoringBatteryOptimizations: true),
+            state: .init(
+                snowflakeState: state,
+                waitingReason: waitingReason,
+                config: config,
+                stats: stats,
+                isIgnoringBatteryOptimizations: true
+            ),
             onEnabledChange: { _ in },
             openAbout: {},
             openStats: {},
             openSettings: {}
         )
+    }
+
+    // The longest text
+    static var homeWaiting: some View {
+        home(isEnabled: true, state: .Stopped.shared, waitingReason: .ChargerAndUnmeteredNetwork, connections: 12)
     }
 
     static var settings: some View {

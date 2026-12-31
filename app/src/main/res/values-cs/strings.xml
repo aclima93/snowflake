@@ -5,7 +5,8 @@
     <string name="enabled">Povoleno</string>
     <string name="disabled">Vypnuto</string>
     <string name="snowflake_disabled">Povolte Snowflake. Pomozte ostatním obejít cenzuru.</string>
-    <string name="snowflake_enabled">Snowflake je Aktivní. Pomáháte obcházet cenzuru.</string>
+    <string name="snowflake_enabled">Snowflake je Aktivní.</string>
+    <string name="snowflake_enabled_explanation">Pomáháte obcházet cenzuru.</string>
     <string name="snowflake_stopped">Zastaveno</string>
     <string name="snowflake_looking_to_help">Hledání někoho, kdo chce pomoct…</string>
     <string name="snowflake_helping">Pomáhá se</string>

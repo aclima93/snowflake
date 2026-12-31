@@ -63,6 +63,7 @@ import io.bloco.snowflake.background.SnowflakeManager
 import io.bloco.snowflake.models.AppConfig
 import io.bloco.snowflake.models.DayStats
 import io.bloco.snowflake.ui.MainActivity
+import io.bloco.snowflake.ui.text
 import io.bloco.snowflake.ui.theme.SnowflakeTheme
 import io.bloco.snowflake.ui.theme.enabledTransitionSpec
 
@@ -79,6 +80,8 @@ fun HomeScreen(
     val hapticFeedback = LocalHapticFeedback.current
     val appName = stringResource(R.string.app_name)
     val isEnabled = state.config?.isEnabled == true
+    val waitingText = state.waitingReason?.text.takeIf { isEnabled }
+    val explanation = waitingText ?: R.string.snowflake_enabled_explanation.takeIf { isEnabled }
     val enabledTransition = updateTransition(isEnabled, label = "enabled")
     val sizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val isShortHeight =
@@ -146,19 +149,8 @@ fun HomeScreen(
 
         Spacer(Modifier.weight(2f))
 
-        Text(
-            text =
-                stringResource(
-                    if (isEnabled) {
-                        R.string.snowflake_enabled
-                    } else {
-                        R.string.snowflake_disabled
-                    },
-                ),
-            color = MaterialTheme.colorScheme.primary,
-            style = MaterialTheme.typography.headlineSmall,
-            maxLines = 2,
-            autoSize = TextAutoSize.StepBased(),
+        Column(
+            verticalArrangement = Arrangement.spacedBy(4.dp),
             modifier =
                 Modifier
                     .fillMaxWidth()
@@ -166,7 +158,30 @@ fun HomeScreen(
                         onClickLabel = stringResource(R.string.home_about_hint),
                         onClick = { openAbout() },
                     ).padding(horizontal = 16.dp),
-        )
+        ) {
+            Text(
+                text =
+                    stringResource(
+                        when {
+                            !isEnabled -> R.string.snowflake_disabled
+                            waitingText != null -> R.string.snowflake_waiting
+                            else -> R.string.snowflake_enabled
+                        },
+                    ),
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.headlineSmall,
+                // Fills two lines, which would make the short titles with an explanation below too large
+                maxLines = if (explanation == null) 2 else Int.MAX_VALUE,
+                autoSize = if (explanation == null) TextAutoSize.StepBased() else null,
+            )
+            explanation?.let {
+                Text(
+                    text = stringResource(it),
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+        }
 
         val surfaceColor by enabledTransition.animateColor(
             transitionSpec = { enabledTransitionSpec() },

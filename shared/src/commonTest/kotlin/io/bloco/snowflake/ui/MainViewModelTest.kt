@@ -22,7 +22,7 @@ class MainViewModelTest {
     @Test
     fun changesOnlyWhenTheProxyStartsOrStops() {
         val proxy = MutableStateFlow<State>(State.Stopped)
-        val viewModel = MainViewModel({ proxy }, { emptyFlow() })
+        val viewModel = MainViewModel({ proxy }, { emptyFlow() }, { emptyFlow() })
         val isRunning =
             listOf(
                 State.Stopped,

@@ -2,7 +2,8 @@
 <resources>
     <string name="enabled">فعال</string>
     <string name="disabled">غیر فعال</string>
-    <string name="snowflake_enabled">دانه برف فعال می باشد. شما در حال پشتیبانی از دور زدن سانسور می باشید.</string>
+    <string name="snowflake_enabled">دانه برف فعال می باشد.</string>
+    <string name="snowflake_enabled_explanation">شما در حال پشتیبانی از دور زدن سانسور می باشید.</string>
     <string name="snowflake_stopped">متوقف شد</string>
     <plurals name="persons">
         <item quantity="one">%d نفر</item>

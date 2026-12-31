@@ -15,14 +15,22 @@ import io.bloco.snowflake.R
 // An invisible element that TalkBack reads each time its text changes, on any screen
 @Composable
 fun ProxyAnnouncement(
-    isRunning: Boolean,
+    state: MainViewModel.State,
     modifier: Modifier = Modifier,
 ) {
     val text =
-        if (isRunning) {
-            stringResource(R.string.snowflake_enabled)
-        } else {
-            stringResource(R.string.app_name) + ": " + stringResource(R.string.snowflake_stopped)
+        when {
+            state.isRunning ->
+                stringResource(R.string.snowflake_enabled) + " " +
+                    stringResource(R.string.snowflake_enabled_explanation)
+
+            !state.isEnabled -> stringResource(R.string.app_name) + ": " + stringResource(R.string.snowflake_stopped)
+
+            // Says nothing until the reason is known
+            else ->
+                state.waitingReason
+                    ?.let { stringResource(R.string.snowflake_waiting) + " " + stringResource(it.text) }
+                    .orEmpty()
         }
     Box(
         modifier

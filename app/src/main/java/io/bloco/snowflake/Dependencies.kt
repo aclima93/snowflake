@@ -2,6 +2,7 @@ package io.bloco.snowflake
 
 import android.app.Application
 import android.content.Context
+import android.net.ConnectivityManager
 import android.os.PowerManager
 import androidx.core.content.getSystemService
 import androidx.datastore.core.DataStore
@@ -12,12 +13,14 @@ import androidx.work.WorkManager
 import io.bloco.snowflake.background.AndroidSnowflakeProxy
 import io.bloco.snowflake.background.BatteryOptimization
 import io.bloco.snowflake.background.ConfigureWorkers
+import io.bloco.snowflake.background.DeviceState
 import io.bloco.snowflake.background.SnowflakeManager
 import io.bloco.snowflake.data.AppDataStore
 import io.bloco.snowflake.data.FetchStunServers
 import io.bloco.snowflake.data.StatsStore
 import io.bloco.snowflake.data.database.AppDatabase
 import io.bloco.snowflake.domain.GetSnowflakeConfig
+import io.bloco.snowflake.domain.GetWaitingReason
 import io.bloco.snowflake.domain.RefreshStunServers
 import io.bloco.snowflake.ui.MainViewModel
 import io.bloco.snowflake.ui.home.HomeViewModel
@@ -35,6 +38,7 @@ class Dependencies(
 ) {
     private val backgroundContext = Dispatchers.IO
     private val powerManager = app.getSystemService<PowerManager>()!!
+    private val connectivityManager = app.getSystemService<ConnectivityManager>()!!
     private val workManager by lazy { WorkManager.getInstance(app) }
 
     // Data
@@ -73,6 +77,7 @@ class Dependencies(
     // Background
 
     val batteryOptimization by lazy { BatteryOptimization(powerManager, app) }
+    private val deviceState by lazy { DeviceState(connectivityManager, app) }
     val configureWorkers by lazy { ConfigureWorkers(workManager) }
     private val snowflakeProxy by lazy { AndroidSnowflakeProxy() }
 
@@ -94,6 +99,14 @@ class Dependencies(
             getStunServers = appDataStore::stunServers,
         )
     }
+    private val getWaitingReason by lazy {
+        GetWaitingReason(
+            getSnowflakeState = snowflakeManager::state,
+            getAppConfig = appDataStore::appConfig,
+            getNetworkState = deviceState::network,
+            getBatteryState = deviceState::battery,
+        )
+    }
     val refreshStunServers by lazy {
         RefreshStunServers(
             fetchStunServers = fetchStunServers::invoke,
@@ -108,6 +121,7 @@ class Dependencies(
     val mainViewModel by lazy {
         MainViewModel(
             getSnowflakeState = snowflakeManager::state,
+            getWaitingReason = getWaitingReason::invoke,
             getAppConfig = appDataStore::appConfig,
         )
     }
@@ -115,6 +129,7 @@ class Dependencies(
     fun homeViewModel() =
         HomeViewModel(
             getSnowflakeState = snowflakeManager::state,
+            getWaitingReason = getWaitingReason::invoke,
             getAppConfig = appDataStore::appConfig,
             setIsEnabled = appDataStore::setSnowflakeEnabled,
             isIgnoringBatteryOptimizations = batteryOptimization::isIgnoring,
