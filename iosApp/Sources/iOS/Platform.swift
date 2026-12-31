@@ -4,6 +4,32 @@ import UIKit
 
 // What the shared screens need from iOS. Sources/Mac has the same names for macOS
 
+// Apps can't create an automation, so this explains how and opens the list of triggers in the Shortcuts app
+struct AutomationSetting: View {
+    // Apple doesn't document this address
+    static let url = URL(string: "shortcuts://create-automation")
+
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Section {
+            Text(.settingsAutomation)
+                .font(.app(16, relativeTo: .headline, weight: .semibold))
+                .listRowBackground(Theme.cell)
+            Button(.settingsAutomationCreate) {
+                if let url = Self.url { openURL(url) }
+            }
+            .font(.app(16, relativeTo: .headline))
+            .foregroundStyle(Theme.primary)
+            .listRowBackground(Theme.cell)
+        } footer: {
+            Text(.settingsAutomationContext(String(localized: .switchDescription)))
+                .font(.app(14, relativeTo: .subheadline))
+        }
+        .foregroundStyle(Theme.text)
+    }
+}
+
 // "Background App Refresh", which people can turn off for each app
 @MainActor
 enum BackgroundPermission {

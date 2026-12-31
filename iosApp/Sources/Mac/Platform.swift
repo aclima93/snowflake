@@ -15,6 +15,11 @@ enum BackgroundPermission {
     }
 }
 
+// Only iOS has it. On a Mac the app can always keep running
+struct AutomationSetting: View {
+    var body: some View { EmptyView() }
+}
+
 extension Dependencies {
     static let shared = Dependencies(
         snowflakeProxy: AppleSnowflakeProxy(),

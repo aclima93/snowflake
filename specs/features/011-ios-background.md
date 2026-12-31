@@ -1,7 +1,7 @@
 # 011: Running in the background on iOS
 
-**Status:** in development. The owner settled its decisions (32, 35 to 37 and 50). Measured for one night on an iPad;
-criterion 6 asks for a few more
+**Status:** in development. The owner settled its decisions (32, 35 to 37 and 50). Measured on an iPad for two
+nights; criterion 6 asks for a few
 
 ## Purpose
 
@@ -36,19 +36,23 @@ Not in scope: the settings screen, Android changes and macOS.
 
 ## Measured on a real device
 
-An iPad mini with iPadOS 27.2.1, always charging and on Wi-Fi, with the app closed or in the background. This was before
-the 5-second wait.
+An iPad mini with iPadOS 27.2.1, always charging and on Wi-Fi, with the app closed or in the background.
 
-| | Night, 22:00 to 8:00 | 29 December 10:00 to 30 December 8:43 |
-|---|---|---|
-| Runs | 20 | 46 |
-| Time between starts | 30 to 31 minutes | 30 to 31 minutes, once 22 |
-| Length of a complete run | 4 min 56 s | 4 min 56 s |
-| Time with the proxy on | 1 h 34 min, 16% | 3 h 42 min, 16% |
-| Clients connected | 13 | 52 |
+| | Before the 5-second wait | | With the wait | |
+|---|---|---|---|---|
+| | Night, 22:00 to 8:00 | 29 December 10:00 to 30 December 8:43 | Night, 22:00 to 8:00 | 30 December 9:40 to 31 December 9:30 |
+| Runs | 20 | 46 | 20 | 48 |
+| Time between starts | 30 to 31 minutes | 30 to 31 minutes, once 22 | 30 to 31 minutes | 30 to 31 minutes |
+| Length of a complete run | 4 min 56 s | 4 min 56 s | 4 min 56 s | 4 min 56 s |
+| Time with the proxy on | 1 h 34 min, 16% | 3 h 42 min, 16% | 1 h 37 min, 16% | 3 h 53 min, 16% |
+| Clients connected | 13 | 52 | 10 | 43 |
+| Crashes | 1 | 1 | 0 | 0 |
 
-iOS ended every complete run itself, and the proxy stopped each time. One run crashed, 3 seconds after the proxy
-started, and iOS opened the app again for the next run 30 minutes later.
+iOS ended every complete run itself, and the proxy stopped each time. With the wait, no run crashed. That is a good sign
+but not proof, because only one of the first 46 did.
+
+Before the wait, one run crashed 3 seconds after the proxy started. iOS opened the app again for the next run 30 minutes
+later.
 
 The crash was in the proxy's Go code. The report has no error message, but it fits a
 [known Snowflake bug](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/issues/40590)

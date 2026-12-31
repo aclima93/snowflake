@@ -86,6 +86,10 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 77 | iOS says that the proxy runs with a normal notification, not a Live Activity | It can appear in a background run and go away after it, like Android's | Less visible than the Dynamic Island |
 | 78 | iOS asks for permission when Snowflake is turned on with "Run in the background" | People see why it asks. Without asking, iOS hides the notification from the Lock Screen | One question the first time |
 | 79 | The notification has no sound and doesn't turn the screen on | It can appear every half hour, also at night | Easy to miss |
+| 80 | The Shortcuts action does the same as the switches: turning Snowflake on also opens the app | One behavior everywhere, and the proxy starts at once. People can turn off "Open When Run" in Shortcuts | iOS may ask to unlock the device first |
+| 81 | The settings explain how to make an automation and open the Shortcuts app at the right place | Apple doesn't let apps create or suggest automations | People still have to choose the trigger and the action |
+| 82 | The button uses an address that Apple doesn't document, `shortcuts://create-automation` | It saves people from looking for the right screen | It could stop working. The button would then only open the Shortcuts app |
+| 83 | The Shortcuts action starts out set to on | Someone who only follows the steps in the settings gets what they expect | To turn Snowflake off, people have to change it |
 
 ## Open
 

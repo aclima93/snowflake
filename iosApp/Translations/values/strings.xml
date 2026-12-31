@@ -42,4 +42,9 @@
 
     <!-- Switches outside the app -->
     <string name="switch_description">Turn Snowflake on or off</string>
+
+    <!-- Settings, only on iOS. "Shortcuts" is Apple's app. %1$s is switch_description, the name of the action in it -->
+    <string name="settings_automation">Turn on and off automatically</string>
+    <string name="settings_automation_context">For example, when you start charging. In the Shortcuts app, choose when it happens and add the action “%1$s”.</string>
+    <string name="settings_automation_create">Create in Shortcuts</string>
 </resources>

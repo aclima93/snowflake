@@ -14,7 +14,7 @@ Turn Snowflake on or off without opening the app, like Android's Quick Settings 
   once. Turning it off doesn't.
 - The widgets, the switch and the app always agree.
 
-Not in scope: the Shortcuts app, which comes in a separate change (decision 76), Siri, and macOS, which has a menu bar
+Not in scope: [the Shortcuts app](019-ios-shortcuts.md) (decision 76), Siri, and macOS, which has a menu bar
 icon.
 
 ## What we found

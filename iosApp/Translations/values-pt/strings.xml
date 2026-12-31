@@ -33,4 +33,7 @@
     </plurals>
     <string name="widget_description">Vê se o Snowflake está a funcionar e o que fez hoje.</string>
     <string name="switch_description">Ligar ou desligar o Snowflake</string>
+    <string name="settings_automation">Ligar e desligar automaticamente</string>
+    <string name="settings_automation_context">Por exemplo, quando começas a carregar o dispositivo. Na app Atalhos, escolhe quando acontece e adiciona a ação “%1$s”.</string>
+    <string name="settings_automation_create">Criar nos Atalhos</string>
 </resources>
