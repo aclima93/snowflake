@@ -14,8 +14,8 @@ Say that Snowflake is running while the app is closed, like Android's notificati
 - It is quiet: no sound, and the screen stays off.
 - There is none while the app is open, because the screen already says it.
 - Tapping it opens the app.
-- iOS asks the person for permission the first time that Snowflake and "Run in the background" are both on with the app
-  open. If they say no, everything else works the same.
+- iOS asks the person for permission the first time that Snowflake and "Run in the background" are both on while the app
+  is in memory, also from the switch in Control Center. If they say no, everything else works the same.
 
 Not in scope: Android changes, and macOS, which has a menu bar icon.
 
