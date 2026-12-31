@@ -36,7 +36,7 @@ Each starts with "Snowflake is Waiting." / "Snowflake em Espera." and has about 
 | An unmetered network | It needs an unmetered network like WiFi. | Precisa de uma rede ilimitada como o WiFi. |
 | A charger | It needs a charger. | Precisa do carregador. |
 | A charger and an unmetered network | It needs a charger and an unmetered network like WiFi. | Precisa do carregador e de uma rede ilimitada como o WiFi. |
-| Nothing, but the system hasn't started it yet | It will start when it can. | Vai arrancar assim que puder. |
+| Nothing, but the system hasn't started it yet | It will start as soon as possible. | Vai arrancar assim que possível. |
 
 "Unmetered network like WiFi" is how the settings already describe that rule. Only "Wi-Fi" would be wrong for a personal
 hotspot, which is Wi-Fi but counts as metered. Without internet the text only asks for internet, even if the charger is
@@ -48,7 +48,7 @@ missing too.
 |---|---|---|
 | Who applies the rules | The system, through WorkManager | The app, in `ProxyRunner` |
 | Does the app know the network and the charger? | Not yet. It has to start following both. No new permission: WorkManager already adds the one for the network | Yes |
-| Time between the rules being met and the proxy starting | The system decides, so "It will start when it can." can stay for a while | At once, or a few seconds of "Starting…" |
+| Time between the rules being met and the proxy starting | The system decides, so "It will start as soon as possible." can stay for a while | At once, or a few seconds of "Starting…" |
 | Changing a rule while waiting | The old rules stay until Snowflake is turned off and on, because `ConfigureWorkers` uses `KEEP`. Found by reading the code, not tested | Applies at once |
 
 ## Decisions to make
@@ -64,7 +64,7 @@ missing too.
 ## Risks
 
 - On Android the system applies its own rules, for example about battery use, that the app can't see. The app then says
-  "It will start when it can."
+  "It will start as soon as possible."
 - The two sides can disagree for a moment, because Android's system and the app follow the network separately.
 
 ## Acceptance criteria
