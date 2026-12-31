@@ -6,6 +6,11 @@ options:
     iOS: "18.0"
     macOS: "15.0"
 
+settings:
+  base:
+    # The app, its widgets and the data they share all have names that start with this one
+    APP_ID: io.github.aclima93.snowflake
+
 packages:
   SnapshotTesting:
     url: https://github.com/pointfreeco/swift-snapshot-testing
@@ -34,11 +39,17 @@ targets:
         UIAppFonts: [hepta_slab_variable_font.ttf]
         UIBackgroundModes: [processing]
         BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).proxy]
+        AppGroup: &appGroup group.$(APP_ID)
+    entitlements:
+      path: Snowflake.entitlements
+      properties: &sharedData
+        com.apple.security.application-groups: [group.$(APP_ID)]
     dependencies:
       - package: IPtProxy
+      - target: SnowflakeWidgets
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.aclima93.snowflake
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID)
         MARKETING_VERSION: "0.1"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
@@ -61,6 +72,42 @@ targets:
         script: |
           cd "$SRCROOT/.."
           ./gradlew :shared:embedSwiftExportForXcode
+
+  # Has no Kotlin code. With it, widgets used 25 MB before drawing anything, and iOS allows about 30
+  SnowflakeWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+      - path: Sources/iOS/Widgets
+      - path: Sources/iOS/DynamicColor.swift
+      - path: Sources/Theme.swift
+      - path: Sources/Bytes.swift
+      - path: Sources/Localizable.xcstrings
+      - path: ../app/src/main/res/font/hepta_slab_variable_font.ttf
+        buildPhase: resources
+    info:
+      path: Widgets/Info.plist
+      properties:
+        UIAppFonts: [hepta_slab_variable_font.ttf]
+        AppGroup: *appGroup
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widgets/Widgets.entitlements
+      properties: *sharedData
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).widgets
+        INFOPLIST_KEY_CFBundleDisplayName: Snowflake
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+        TARGETED_DEVICE_FAMILY: "1,2"
+        STRING_CATALOG_GENERATE_SYMBOLS: YES
+        SWIFT_EMIT_LOC_STRINGS: NO
 
   SnowflakeTests:
     type: bundle.unit-test
@@ -104,7 +151,7 @@ targets:
       base:
         PRODUCT_NAME: Snowflake
         CODE_SIGN_ENTITLEMENTS: Mac/$(CONFIGURATION).entitlements
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.aclima93.snowflake
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID)
         MARKETING_VERSION: "0.1"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"

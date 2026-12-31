@@ -19,6 +19,14 @@ struct SnowflakeApp: App {
                 Task { await AppModel.shared.refreshStunServers() }
             }
         }
+        SwitchIntent.action = { await AppModel.shared.setEnabledFromSwitch($0) }
+        Task { await AppModel.shared.updateWidgets() }
+        // Someone closed it in the app switcher
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.willTerminateNotification, object: nil, queue: .main
+        ) { _ in
+            MainActor.assumeIsolated { AppModel.shared.showStoppedInWidgets() }
+        }
     }
 
     var body: some Scene {
@@ -37,6 +45,7 @@ private struct PhoneRoot: View {
     var body: some View {
         RootView(model: model)
             .onChange(of: scenePhase, initial: true) {
+                if scenePhase == .background, model.isProxyActive { ClosingTime.start() }
                 model.setOpen(scenePhase != .background)
             }
             // Locking the screen stops the proxy, until iOS runs it in the background

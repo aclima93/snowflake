@@ -64,6 +64,7 @@ review once the owner has made its decisions and answered its questions.
 13. [iOS app icon](features/013-ios-icon.md)
 14. [Accessibility](features/014-accessibility.md) of both apps
 15. [Sharing the macOS app on GitHub](features/015-macos-release.md)
+16. [iOS widgets](features/016-ios-widgets.md)
 
 Smaller changes for later:
 
@@ -74,8 +75,8 @@ Smaller changes for later:
   [Tor's own page](https://support.torproject.org/tor-browser/getting-started/installing/), which has steps for all
   five and names Onion Browser for iOS. iOS then no longer needs its own version in `iosApp/Translations`
   (decision 45). The new text has to be translated again in every language.
-- iOS has no shortcut to Snowflake outside the app, while Android has a Quick Settings tile and a notification. We want
-  to add widgets, and to explore these too:
+- iOS can't turn Snowflake on or off outside the app, while Android has a Quick Settings tile. It also has no
+  notification while it runs. Besides [widgets](features/016-ios-widgets.md), we want to explore these:
   - [Controls](https://developer.apple.com/documentation/widgetkit/creating-controls-to-perform-actions-across-the-system)
     are the closest to a Quick Settings tile. They are buttons and switches for Control Center, the Lock Screen and the
     Action button. They need iOS 18, which is already our minimum, and use the same framework as widgets.

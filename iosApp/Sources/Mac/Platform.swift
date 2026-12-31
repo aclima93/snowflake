@@ -1,4 +1,5 @@
 import ServiceManagement
+import Shared
 import SwiftUI
 
 // What the shared screens need from macOS. Sources/iOS has the same names for iOS
@@ -12,6 +13,13 @@ enum BackgroundPermission {
     static func openSystemSettings() {
         SMAppService.openSystemSettingsLoginItems()
     }
+}
+
+extension Dependencies {
+    static let shared = Dependencies(
+        snowflakeProxy: AppleSnowflakeProxy(),
+        backgroundScheduler: AppleBackgroundScheduler()
+    )
 }
 
 extension LocalizedStringResource {

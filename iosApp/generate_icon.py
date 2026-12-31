@@ -1,5 +1,5 @@
-# Writes Sources/AppIcon.icon and the icon for the Mac's menu bar from Android's launcher icon, so all apps always
-# have the same one. XcodeGen runs it
+# Writes Sources/AppIcon.icon and the icons for the iOS widgets and the Mac's menu bar from Android's launcher icon, so
+# all apps always have the same one. XcodeGen runs it
 import json
 import math
 import re
@@ -10,6 +10,7 @@ HERE = Path(__file__).parent
 ANDROID = HERE / "../app/src/main/res"
 ICON = HERE / "Sources/AppIcon.icon"
 MENU_BAR = HERE / "Sources/Mac/MenuBar.xcassets"
+WIDGETS = HERE / "Sources/iOS/Widgets/Widgets.xcassets"
 NAMESPACE = "{http://schemas.android.com/apk/res/android}"
 SIZE = 1024
 
@@ -70,12 +71,13 @@ icon = {
 (ICON / "Assets/snowflake.svg").write_text(svg)
 (ICON / "icon.json").write_text(json.dumps(icon, indent=2) + "\n")
 
-# The icons for the menu bar: the whole snowflake while Snowflake is on, and with a slash across it while it is off.
-# Lengths are in the units of Android's drawing. macOS picks the color
+# The icons for the menu bar and the widgets: the whole snowflake while Snowflake is on, and with a slash across it
+# while it is off. Lengths are in the units of Android's drawing. The system picks the color
 SLASH = 1.5
 GAP = 2.6
 REACH = 7.6
 CURVE_STEPS = 8
+WEIGHTS = ("Ultralight", "Thin", "Light", "Regular", "Medium", "Semibold", "Bold", "Heavy", "Black")
 x, y = width / 2, height / 2
 
 
@@ -130,29 +132,55 @@ def slash():
     ]
 
 
-def drawn(*shapes):
-    return "".join("M" + "L".join(f"{px:.3f},{py:.3f}" for px, py in shape) + "Z" for shape in shapes)
+def drawn(shapes, scale=1, left=0, top=0):
+    return "".join(
+        "M" + "L".join(f"{left + px * scale:.3f},{top + py * scale:.3f}" for px, py in shape) + "Z" for shape in shapes
+    )
+
+
+def write_images(catalog, name, kind, svg, contents):
+    folder = catalog / f"{name}.{kind}"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "icon.svg").write_text(svg)
+    for file, values in ((folder / "Contents.json", contents), (catalog / "Contents.json", {})):
+        file.write_text(json.dumps({"info": {"author": "xcode", "version": 1}, **values}, indent=2) + "\n")
 
 
 snowflake = outline(path.get(NAMESPACE + "pathData"))
-menu_bar_icons = {
-    "MenuBarOn": drawn(snowflake),
-    "MenuBarOff": drawn(beside_slash(snowflake, 1), beside_slash(snowflake, -1), slash()),
-}
-info = {"author": "xcode", "version": 1}
-for name, drawing in menu_bar_icons.items():
-    image = MENU_BAR / f"{name}.imageset"
-    image.mkdir(parents=True, exist_ok=True)
-    (image / "icon.svg").write_text(
-        f"""<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 {width:g} {height:g}">
-  <path d="{drawing}"/>
+icons = {"On": [snowflake], "Off": [beside_slash(snowflake, 1), beside_slash(snowflake, -1), slash()]}
+for name, shapes in icons.items():
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 {width:g} {height:g}">
+  <path d="{drawn(shapes)}"/>
 </svg>
 """
-    )
     contents = {
         "images": [{"filename": "icon.svg", "idiom": "universal"}],
-        "info": info,
         "properties": {"preserves-vector-representation": True, "template-rendering-intent": "template"},
     }
-    (image / "Contents.json").write_text(json.dumps(contents, indent=2) + "\n")
-(MENU_BAR / "Contents.json").write_text(json.dumps({"info": info}, indent=2) + "\n")
+    write_images(MENU_BAR, f"MenuBar{name}", "imageset", svg, contents)
+
+    # Apple's format for symbols, the only one that Control Center shows, and only if it has every size and weight.
+    # The numbers are from Apple's template
+    guides, symbols = [], []
+    for letter, size, baseline in (("S", 78.5, 696), ("M", 100, 1126), ("L", 127, 1556)):
+        capline = baseline - 70.459
+        for guide, at in (("Baseline", baseline), ("Capline", capline)):
+            guides.append(f'<line id="{guide}-{letter}" x1="263" x2="3036" y1="{at:.3f}" y2="{at:.3f}"/>')
+        for column, weight in enumerate(WEIGHTS):
+            left = 500 + 280 * column
+            right = left + size * width / height
+            for guide, at in (("left", left), ("right", right)):
+                guides.append(
+                    f'<line id="{guide}-margin-{weight}-{letter}" x1="{at:.3f}" x2="{at:.3f}"'
+                    f' y1="{capline - 24:.3f}" y2="{baseline + 24}"/>'
+                )
+            data = drawn(shapes, size / height, left, (baseline + capline - size) / 2)
+            symbols.append(f'<g id="{weight}-{letter}"><path d="{data}"/></g>')
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="3300" height="2200">
+  <g id="Notes"><text id="template-version">Template v.3.0</text></g>
+  <g id="Guides">{"".join(guides)}</g>
+  <g id="Symbols">{"".join(symbols)}</g>
+</svg>
+"""
+    contents = {"symbols": [{"filename": "icon.svg", "idiom": "universal"}]}
+    write_images(WIDGETS, f"Snowflake{name}", "symbolset", svg, contents)

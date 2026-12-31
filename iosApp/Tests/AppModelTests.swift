@@ -7,6 +7,7 @@ import Testing
 struct AppModelTests {
     let proxy = FakeProxy()
     let scheduler = FakeBackgroundScheduler()
+    let dataDirectory = URL.temporaryDirectory.appending(path: UUID().uuidString).path()
 
     @Test(.timeLimit(.minutes(1)))
     func runsTheProxyWhileEnabledAndOpen() async throws {
@@ -77,7 +78,8 @@ struct AppModelTests {
         let dependencies = Dependencies(
             snowflakeProxy: proxy,
             backgroundScheduler: scheduler,
-            dataDirectory: URL.temporaryDirectory.appending(path: UUID().uuidString).path()
+            dataDirectory: dataDirectory,
+            hasWidgets: true
         )
         // So the test also passes on a computer that uses a phone's hotspot
         _ = dependencies.settingsViewModel()

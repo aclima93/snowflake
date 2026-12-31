@@ -1,6 +1,7 @@
 import BackgroundTasks
 import KotlinRuntime
 import Shared
+import UIKit
 
 // Asks iOS to open the app in the background later. iOS decides when, and for how long
 final class AppleBackgroundScheduler: KotlinBase, background.BackgroundScheduler {
@@ -40,6 +41,8 @@ extension AppModel {
     func run(_ task: some BackgroundTask) {
         let run = Task {
             try? await proxyRunner.runInBackground()
+            // It also ends when someone opens the app, and then the proxy keeps running
+            if UIApplication.shared.applicationState == .background { showStoppedInWidgets() }
             task.setTaskCompleted(success: !Task.isCancelled)
         }
         task.expirationHandler = { run.cancel() }

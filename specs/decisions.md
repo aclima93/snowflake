@@ -76,6 +76,10 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 67 | fastlane builds and packages the Apple apps, and GitHub Actions runs it | The iOS app will go to TestFlight, so both share one pipeline | One more tool than a script |
 | 68 | Published releases are immutable | Nobody can replace a file that people already checked | A mistake needs a new version |
 | 69 | Versions are tagged `macos-0.1`, and later `ios-0.1` when the owner is happy with the iOS app | They don't mix with Android's versions | Each app has its own numbers |
+| 70 | Widgets read the app's own settings and statistics, with Swift code of their own | One place for the data. The shared Kotlin code takes too much of the memory that iOS gives widgets | That code depends on the format of the app's files. A test compares both |
+| 71 | Besides the widgets that only show the state, there are small and medium ones with a switch. Turning Snowflake on also opens the app | The proxy starts at once. iOS wouldn't let it run with the app closed | The app appears on the screen. Before iOS 18.2 it doesn't open |
+| 72 | When Snowflake is on but not running, the widget says "Waiting to run" or "Open the app to help" | Honest: on iOS it is stopped most of the time | Differs from the home screen, until that text changes too |
+| 73 | One setting, `APP_ID`, names the app, its widgets and the App Group | People who build with their own identifier change one value | One more setting in `project.yml` |
 
 ## Open
 

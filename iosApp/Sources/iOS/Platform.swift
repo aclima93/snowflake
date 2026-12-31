@@ -1,3 +1,4 @@
+import Shared
 import SwiftUI
 import UIKit
 
@@ -15,6 +16,15 @@ enum BackgroundPermission {
     }
 }
 
+extension Dependencies {
+    static let shared = Dependencies(
+        snowflakeProxy: AppleSnowflakeProxy(),
+        backgroundScheduler: AppleBackgroundScheduler(),
+        dataDirectory: SharedStorage.dataDirectory,
+        hasWidgets: true
+    )
+}
+
 extension LocalizedStringResource {
     static let backgroundContext = settingsBackgroundContextIos
     static let backgroundBlocked = settingsBackgroundRefreshOff
@@ -26,12 +36,6 @@ extension HomeNotice {
         config?.background == true
             ? .homeNoticeClosedBackground
             : .homeNoticeClosedStops
-    }
-}
-
-extension Color {
-    init(light: UInt32, dark: UInt32) {
-        self.init(uiColor: UIColor { UIColor(Color(hex: $0.userInterfaceStyle == .dark ? dark : light)) })
     }
 }
 
