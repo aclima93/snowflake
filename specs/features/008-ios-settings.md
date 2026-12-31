@@ -45,8 +45,8 @@ The owner settled these before the code. They are also in [decisions.md](../deci
 - **41:** when "Background App Refresh" is off for the app, a warning below the first switch says so, with a button
   that opens the app's page in Settings. What iOS reports in Low Power Mode has to be checked on a real device.
 
-Left for a later change, on both platforms: while Snowflake is on but its rules keep the proxy stopped, the home
-screen still says "Snowflake is Active. You're helping bypass censorship."
+While Snowflake is on but its rules keep the proxy stopped, the home screen still says "Snowflake is Active. You're
+helping bypass censorship." [Feature 20](020-waiting-text.md) changes it on every platform.
 
 ## Acceptance criteria
 
