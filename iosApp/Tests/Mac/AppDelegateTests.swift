@@ -11,14 +11,8 @@ extension AppModelTests {
         delegate.model.setEnabled(true)
         try await wait { proxy.isRunning }
 
-        // Only in memory, because the app may be installed on this Mac with another choice
-        let defaults = UserDefaults.standard
-        let arguments = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
-        defaults.setVolatileDomain(
-            arguments.merging([DockIcon.key: true]) { $1 },
-            forName: UserDefaults.argumentDomain
-        )
-        defer { defaults.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain) }
+        let arguments = setShowsInDock(true)
+        defer { UserDefaults.standard.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain) }
 
         delegate.showWindow()
         #expect(NSApp.activationPolicy() == .regular)
@@ -36,19 +30,29 @@ extension AppModelTests {
     }
 
     @Test func theDockIconCanStayHidden() {
-        let defaults = UserDefaults.standard
-        let before = defaults.object(forKey: DockIcon.key)
-        defer { defaults.set(before, forKey: DockIcon.key) }
         let delegate = AppDelegate()
         delegate.model = makeModel()
 
-        defaults.set(false, forKey: DockIcon.key)
+        let arguments = setShowsInDock(false)
+        defer { UserDefaults.standard.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain) }
         delegate.showWindow()
         #expect(NSApp.activationPolicy() == .accessory)
 
-        defaults.set(true, forKey: DockIcon.key)
+        setShowsInDock(true)
         delegate.updateDockIcon()
         #expect(NSApp.activationPolicy() == .regular)
         delegate.window?.close()
+    }
+
+    // Only in memory, because the app may be open on this Mac and would follow a saved change. Returns what was there
+    @discardableResult
+    private func setShowsInDock(_ shows: Bool) -> [String: Any] {
+        let defaults = UserDefaults.standard
+        let arguments = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
+        defaults.setVolatileDomain(
+            arguments.merging([DockIcon.key: shows]) { $1 },
+            forName: UserDefaults.argumentDomain
+        )
+        return arguments
     }
 }
