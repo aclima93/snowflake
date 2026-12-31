@@ -23,4 +23,13 @@
     <string name="menu_open">Abrir o Snowflake</string>
     <string name="menu_show_in_dock">Mostrar na Dock</string>
     <string name="menu_quit">Sair do Snowflake</string>
+
+    <string name="widget_waiting">À espera de poder funcionar</string>
+    <string name="widget_needs_open_app">Abre a app para ajudar</string>
+    <plurals name="widget_helping">
+        <item quantity="one">A ajudar %d pessoa</item>
+        <item quantity="many">A ajudar %d pessoas</item>
+        <item quantity="other">A ajudar %d pessoas</item>
+    </plurals>
+    <string name="widget_description">Vê se o Snowflake está a funcionar e o que fez hoje.</string>
 </resources>

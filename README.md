@@ -31,7 +31,8 @@ explain the plan, the decisions and what each system can't do.
 | Statistics | Yes | Yes | Yes |
 | Settings and statistics included in device backups | Yes, in the Google account's backup | Yes, in iCloud or computer backups | Yes, in backups such as Time Machine |
 | Translations | Yes | Yes, the same ones | Yes, the same ones |
-| Turn on and off without opening the app | Yes, with a Quick Settings tile | Planned for later, with widgets or controls | Yes, as a menu bar icon |
+| See if it is running without opening the app | Yes, with a notification | Yes, with widgets | Yes, as a menu bar icon |
+| Turn on and off without opening the app | Yes, with a Quick Settings tile | Planned for later | Yes, as a menu bar icon |
 | Panic button support | Yes | Not planned for the first version | Not planned for the first version |
 
 ## Screenshots

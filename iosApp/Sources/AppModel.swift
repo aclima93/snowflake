@@ -1,3 +1,4 @@
+import KotlinCoroutineSupport
 import Observation
 import Shared
 
@@ -61,6 +62,15 @@ final class AppModel {
     }
 
     var isEnabled: Bool { home.value.config?.isEnabled == true }
+
+    // For what has to follow the state without a screen, as in a background run. Never returns
+    func followHome(_ action: (ui.home.HomeViewModel.State) -> Void) async {
+        do {
+            for try await state in homeViewModel.state.asAsyncSequence() {
+                action(state)
+            }
+        } catch {}
+    }
 
     func setEnabled(_ isEnabled: Bool) {
         _ = homeViewModel.onEvent(event: ui.home.HomeViewModel.Event.EnabledChange(value: isEnabled))

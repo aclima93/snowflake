@@ -2,7 +2,8 @@
 
 SwiftUI apps on top of the Kotlin code in [`shared`](../shared). They require iOS 18, or macOS 15 on Apple silicon.
 
-Both share their screens. What only one of them has is in `Sources/iOS` or `Sources/Mac`.
+Both share their screens. What only one of them has is in `Sources/iOS` or `Sources/Mac`. The iOS widgets are in
+`Widgets`, and what they share with the app is in `Sources/iOS/Widgets`.
 
 ## Build
 
@@ -35,9 +36,10 @@ scripts find Xcode by themselves. For everything else choose it once, with the p
 sudo xcode-select -s /Applications/Xcode.app
 ```
 
-The macOS app needs no Apple account. An iPhone or iPad does: choose your team and a bundle identifier of your own in
-Xcode, under Signing & Capabilities. A free team is enough, but the app stops opening after 7 days. `xcodegen generate`
-clears both. Don't commit them.
+The macOS app needs no Apple account. An iPhone or iPad does. In Xcode, choose your team for `Snowflake` and
+`SnowflakeWidgets`, under Signing & Capabilities, and an identifier of your own as `APP_ID`, in the project's Build
+Settings. The app, its widgets and the data they share all use it. A free team is enough, but the app stops opening
+after 7 days. `xcodegen generate` clears both. Don't commit them.
 
 `Snowflake.xcodeproj` is generated and not committed. Change `project.yml` instead, then run
 `xcodegen generate` again. Xcode builds the Kotlin code as part of every

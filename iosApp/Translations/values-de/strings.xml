@@ -2,4 +2,12 @@
 <resources>
     <string name="settings_background_context_ios">Wir bitten iOS, die App im Hintergrund zu starten</string>
     <string name="about_text4_ios">Nein. Wenn du Zensur umgehen möchtest, musst du eine Tor-basierte App wie den Onion Browser oder Orbot herunterladen und in den Einstellungen der App „Snowflake“ auswählen.</string>
+
+    <string name="widget_waiting">Wartet auf den Start</string>
+    <string name="widget_needs_open_app">Öffne die App, um zu helfen</string>
+    <plurals name="widget_helping">
+        <item quantity="one">Hilft %d Person</item>
+        <item quantity="other">Hilft %d Personen</item>
+    </plurals>
+    <string name="widget_description">Sieh nach, ob Snowflake läuft und was es heute getan hat.</string>
 </resources>

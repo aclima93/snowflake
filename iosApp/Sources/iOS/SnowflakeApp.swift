@@ -19,6 +19,7 @@ struct SnowflakeApp: App {
                 Task { await AppModel.shared.refreshStunServers() }
             }
         }
+        Task { await AppModel.shared.updateWidgets() }
     }
 
     var body: some Scene {
@@ -37,6 +38,7 @@ private struct PhoneRoot: View {
     var body: some View {
         RootView(model: model)
             .onChange(of: scenePhase, initial: true) {
+                if scenePhase == .background, model.isProxyActive { ClosingTime.start() }
                 model.setOpen(scenePhase != .background)
             }
             // Locking the screen stops the proxy, until iOS runs it in the background

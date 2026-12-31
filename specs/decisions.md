@@ -76,6 +76,10 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 67 | fastlane builds and packages the Apple apps, and GitHub Actions runs it | The iOS app will go to TestFlight, so both share one pipeline | One more tool than a script |
 | 68 | Published releases are immutable | Nobody can replace a file that people already checked | A mistake needs a new version |
 | 69 | Versions are tagged `macos-0.1`, and later `ios-0.1` when the owner is happy with the iOS app | They don't mix with Android's versions | Each app has its own numbers |
+| 70 | Widgets get a small copy of the state, through an App Group, instead of reading the app's data | Only one process can use the database and settings at a time, and widgets have little memory | The app has to keep the copy up to date |
+| 71 | Widgets show the state and open the app, but have no switch | Simple, and it can't promise to start a proxy that iOS won't let run | Turning it on takes one more tap |
+| 72 | When Snowflake is on but not running, the widget says "Waiting to run" or "Open the app to help" | Honest: on iOS it is stopped most of the time | Differs from the home screen, until that text changes too |
+| 73 | One setting, `APP_ID`, names the app, its widgets and the App Group | People who build with their own identifier change one value | One more setting in `project.yml` |
 
 ## Open
 

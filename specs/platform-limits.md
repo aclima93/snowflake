@@ -47,6 +47,8 @@ These would apply to an app written entirely in Swift too.
 | An app can change its icon but not its name | The panic button's "Plants" disguise is only partly possible | To test |
 | iOS and macOS read battery state through different APIs | Each app reads it in Swift and tells the shared code | Confirmed in code |
 | On macOS, iOS background tasks [don't open an app that isn't running](https://developer.apple.com/forums/thread/807388) | The macOS app stays open and opens at login instead | Documented by Apple's support |
+| iOS froze the app 0.3 seconds after the proxy stopped, when closing it | The app asks for more time, so the proxy always stops and widgets show it | Seen in the simulator |
+| iOS limits how often a closed app can [update its widgets](https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date) | During a background run, widgets update only when the proxy starts and stops | Documented |
 | SwiftUI draws the same controls differently on a Mac | Switches become checkboxes, and forms and buttons change too. Screens need small adjustments to look like the iOS ones | Confirmed on the Mac |
 
 ## Limits on every platform

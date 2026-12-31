@@ -60,7 +60,7 @@ struct ScreenSnapshots {
         )
     }
 
-    private func assertScreen(
+    func assertScreen(
         _ screen: some View,
         colorScheme: ColorScheme,
         heights: CGFloat = 1,
