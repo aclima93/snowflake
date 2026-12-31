@@ -22,3 +22,4 @@ xcuserdata
 iosApp/Sources/AppIcon.icon
 iosApp/Mac/Info.plist
 iosApp/Sources/Mac/MenuBar.xcassets
+iosApp/Sources/iOS/Widgets/Widgets.xcassets
