@@ -6,7 +6,7 @@ import UserNotifications
 final class RunningNotification {
     private let center: any NotificationCenterProtocol
     // Not nil at first, because one can be left from a run that ended badly
-    private var shown: WidgetState.Status? = .disabled
+    private var shown: ProxyActivity? = .starting
     private var last: Task<Void, Never>?
 
     init(center: any NotificationCenterProtocol = UNUserNotificationCenter.current()) {
@@ -14,18 +14,18 @@ final class RunningNotification {
     }
 
     // Nil when there is nothing to say. While the app is open, its screen already says it
-    static func text(for status: WidgetState.Status?, isAppOpen: Bool) -> LocalizedStringResource? {
-        switch status {
+    static func text(for activity: ProxyActivity?, isAppOpen: Bool) -> LocalizedStringResource? {
+        switch activity {
         case _ where isAppOpen: nil
         case .looking: .notificationText
         case .helping(let count): .notificationTextConnected(count)
-        case .starting, .waiting, .needsOpenApp, .disabled, nil: nil
+        case .starting, nil: nil
         }
     }
 
-    func update(_ status: WidgetState.Status?, isAppOpen: Bool) {
-        let text = Self.text(for: status, isAppOpen: isAppOpen)
-        let new = text == nil ? nil : status
+    func update(_ activity: ProxyActivity?, isAppOpen: Bool) {
+        let text = Self.text(for: activity, isAppOpen: isAppOpen)
+        let new = text == nil ? nil : activity
         guard new != shown else { return }
         shown = new
 
@@ -84,7 +84,7 @@ extension AppModel {
         await notification.hide()
         await followHome { home in
             let isAppOpen = UIApplication.shared.applicationState != .background
-            notification.update(WidgetState(home)?.status, isAppOpen: isAppOpen)
+            notification.update(ProxyActivity(home.snowflakeState), isAppOpen: isAppOpen)
             return true
         }
     }
