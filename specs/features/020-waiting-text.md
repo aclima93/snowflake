@@ -1,6 +1,6 @@
 # 020: Say what Snowflake is waiting for
 
-**Status:** proposed. The owner still has to make the decisions below
+**Status:** ready for code. The owner made the decisions below
 
 ## Purpose
 
@@ -26,7 +26,7 @@ Not in scope:
 - The widgets, which already say "Waiting to run". They can't follow the network or the charger while the app is closed.
 - Android's Quick Settings tile, which already says "Stopped".
 
-## Proposed texts
+## Texts
 
 Each starts with "Snowflake is Waiting." / "Snowflake em Espera." and has about the same length as today's text.
 
@@ -51,15 +51,19 @@ missing too.
 | Time between the rules being met and the proxy starting | The system decides, so "It will start as soon as possible." can stay for a while | At once, or a few seconds of "Starting…" |
 | Changing a rule while waiting | The old rules stay until Snowflake is turned off and on, because `ConfigureWorkers` uses `KEEP`. Found by reading the code, not tested | Applies at once |
 
-## Decisions to make
+## Decisions
 
-| | Question | Recommended | Other option |
-|---|---|---|---|
-| 84 | Where does the reason go? | In the large text, which is what is wrong today | In a separate notice. The large text would still need to change |
-| 85 | Which texts? | The ones above | Only one, "Snowflake is Waiting.", without the reason. Less to translate, but people have to guess |
-| 86 | Do the colors and the drawing change while waiting? | No. They follow the switch, as today | Gray, as when Snowflake is off. On iOS it could look like the switch didn't work |
-| 87 | Does the Mac's menu bar icon change while waiting? | Yes. The whole snowflake, but dimmed, because on a Mac the icon is often all that people see | No change. It would look the same as when it is helping (decision 64) |
-| 88 | On Android, does changing a rule while waiting apply at once? | Yes. Otherwise the text can say that nothing is missing while the system still waits for the charger. A proxy that is running keeps today's behavior | Leave it, and only change the text |
+The owner made these. They are also in [decisions.md](../decisions.md).
+
+- **84:** the reason goes in the large text, which is what is wrong today, and not in a separate notice.
+- **85:** there is one text for each reason, as above. A single "Snowflake is Waiting." would leave people guessing.
+- **86:** the colors and the drawing don't change while waiting. They follow the switch, as today. In gray it could look
+  like the switch didn't work.
+- **87:** while waiting, the Mac's menu bar icon is the snowflake with macOS's own hourglass in its bottom right corner.
+  On a Mac the icon is often all that people see, and today it looks the same as when it is helping. macOS has no
+  official symbol for waiting. We also compared a dimmed snowflake, a clock, an ellipsis and a pause sign.
+- **88:** on Android, changing a rule while waiting applies at once. Otherwise the text can say that nothing is missing
+  while the system still waits for the charger. A proxy that is running keeps today's behavior.
 
 ## Risks
 
@@ -76,5 +80,5 @@ missing too.
 3. The text never asks for something that the settings don't require.
 4. Tests in the shared code cover every combination of settings, network and charger.
 5. The text fits on small phones and in the largest text size, in English and Portuguese.
-6. Snapshots cover the new texts on Android, iOS and macOS. The owner approves the images before they are committed.
+6. Snapshots cover the new text on Android, iOS and macOS. The owner approves the images before they are committed.
 7. Automated tests never join the Tor network.
