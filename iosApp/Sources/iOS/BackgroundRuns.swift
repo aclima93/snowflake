@@ -38,11 +38,12 @@ extension BGTask: BackgroundTask {}
 
 extension AppModel {
     // iOS closes the app if it takes too long to complete the task after calling the expiration handler
-    func run(_ task: some BackgroundTask) {
+    func run(_ task: some BackgroundTask, notification: RunningNotification? = nil) {
         let run = Task {
             try? await proxyRunner.runInBackground()
             // It also ends when someone opens the app, and then the proxy keeps running
             if UIApplication.shared.applicationState == .background { showStoppedInWidgets() }
+            await notification?.hide()
             task.setTaskCompleted(success: !Task.isCancelled)
         }
         task.expirationHandler = { run.cancel() }

@@ -31,7 +31,7 @@ Not in scope: the settings screen, Android changes and macOS.
 | Who decides when | The app, every 2 hours, if the rules are met | iOS. The app can only say "not before" |
 | How long | As long as the rules are met, up to the system's limits | Minutes. It ends when the user picks up the device |
 | App not opened for a while | Still scheduled, though Android may run it less often | Apple only promises to try if the app was used in the past week |
-| Notification | Shown while running | None |
+| Notification | Shown while running | [The same](018-ios-notification.md) |
 | User can block it | Battery optimization | "Background App Refresh" in the Settings app |
 
 ## Measured on a real device
