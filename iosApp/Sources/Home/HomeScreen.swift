@@ -25,9 +25,18 @@ struct HomeScreen: View {
         }
         .animation(.default, value: isEnabled)
         .onChange(of: state.snowflakeState.isRunning) {
-            guard scenePhase == .active, let news = state.snowflakeState.announcement else { return }
-            AccessibilityNotification.Announcement(news).post()
+            // While it is on, the reason follows
+            if isEnabled, state.snowflakeState.isRunning == false { return }
+            announce(state.snowflakeState.announcement)
         }
+        .onChange(of: state.waitingReason) {
+            announce(state.waitingReason?.announcement)
+        }
+    }
+
+    private func announce(_ news: AttributedString?) {
+        guard scenePhase == .active, let news else { return }
+        AccessibilityNotification.Announcement(news).post()
     }
 
     private var content: some View {
@@ -37,10 +46,16 @@ struct HomeScreen: View {
             Spacer()
 
             Button(action: openAbout) {
-                Text(isEnabled ? .snowflakeEnabled : .snowflakeDisabled)
-                    .font(.app(24, relativeTo: .title2, weight: .semibold))
-                    .foregroundStyle(Theme.primary)
-                    .multilineTextAlignment(.leading)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.app(24, relativeTo: .title2, weight: .semibold))
+                    if isEnabled, let reason = state.waitingReason {
+                        Text(reason.text)
+                            .font(.app(16, relativeTo: .headline, weight: .semibold))
+                    }
+                }
+                .foregroundStyle(Theme.primary)
+                .multilineTextAlignment(.leading)
             }
             .buttonStyle(.plain)
             .accessibilityHint(Text(.homeAboutHint))
@@ -66,6 +81,11 @@ struct HomeScreen: View {
             }
         }
         .padding(16)
+    }
+
+    private var title: LocalizedStringResource {
+        guard isEnabled else { return .snowflakeDisabled }
+        return state.waitingReason == nil ? .snowflakeEnabled : .snowflakeWaiting
     }
 
     private var header: some View {

@@ -15,6 +15,7 @@ import io.bloco.snowflake.data.FetchStunServers
 import io.bloco.snowflake.data.StatsStore
 import io.bloco.snowflake.data.database.AppDatabase
 import io.bloco.snowflake.domain.GetSnowflakeConfig
+import io.bloco.snowflake.domain.GetWaitingReason
 import io.bloco.snowflake.domain.RefreshStunServers
 import io.bloco.snowflake.ui.home.HomeViewModel
 import io.bloco.snowflake.ui.settings.SettingsViewModel
@@ -115,9 +116,19 @@ class Dependencies(
         )
     }
 
+    private val getWaitingReason by lazy {
+        GetWaitingReason(
+            getSnowflakeState = snowflakeManager::state,
+            getAppConfig = appDataStore::appConfig,
+            getNetworkState = ::getNetworkState,
+            getBatteryState = proxyRunner::batteryState,
+        )
+    }
+
     fun homeViewModel() =
         HomeViewModel(
             getSnowflakeState = snowflakeManager::state,
+            getWaitingReason = getWaitingReason::invoke,
             getAppConfig = appDataStore::appConfig,
             setIsEnabled = appDataStore::setSnowflakeEnabled,
             // Apple platforms have no battery optimization to turn off

@@ -20,6 +20,11 @@ struct MacSnapshots {
     }
 
     @Test(arguments: [ColorScheme.light, .dark])
+    func homeWaiting(colorScheme: ColorScheme) {
+        assertScreen(Screens.homeWaiting, colorScheme: colorScheme)
+    }
+
+    @Test(arguments: [ColorScheme.light, .dark])
     func settings(colorScheme: ColorScheme) {
         assertSheet(Screens.settings, colorScheme: colorScheme)
     }

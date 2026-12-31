@@ -20,6 +20,15 @@ struct ScreenSnapshots {
         assertScreen(Screens.home(isEnabled: true, state: running, connections: 3), colorScheme: colorScheme)
     }
 
+    @Test(arguments: [ColorScheme.light, .dark])
+    func homeWaiting(colorScheme: ColorScheme) {
+        assertScreen(Screens.homeWaiting, colorScheme: colorScheme)
+    }
+
+    @Test func homeWaitingLargestText() {
+        assertLargestText(Screens.homeWaiting)
+    }
+
     @Test func homeLargestText() {
         let running = background.SnowflakeManager.State.Running(clientsConnected: 2)
         assertLargestText(Screens.home(isEnabled: true, state: running, connections: 3))
