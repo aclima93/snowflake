@@ -17,6 +17,7 @@ iosApp/Widgets/Info.plist
 iosApp/Widgets/Widgets.entitlements
 iosApp/Sources/Localizable.xcstrings
 iosApp/build
+fastlane/report.xml
 xcuserdata
 iosApp/Sources/AppIcon.icon
 iosApp/Mac/Info.plist

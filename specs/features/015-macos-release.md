@@ -1,6 +1,6 @@
 # 015: Sharing the macOS app on GitHub
 
-**Status:** proposed. The owner settled its decisions (65 to 69)
+**Status:** in development. The owner settled its decisions (65 to 69)
 
 ## Purpose
 

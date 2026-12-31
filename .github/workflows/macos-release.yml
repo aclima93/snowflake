@@ -1,0 +1,100 @@
+name: macOS release
+# Only by hand. It creates a draft, and nobody sees it until someone publishes it
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: macos-release
+
+jobs:
+    build:
+        name: Test and build
+        if: github.ref == 'refs/heads/main'
+        runs-on: macos-26
+        outputs:
+            version: ${{ steps.version.outputs.version }}
+        steps:
+            -   uses: actions/checkout@v6
+
+            -   name: Check that the version is new
+                id: version
+                run: |
+                    version=$(ruby -ryaml -e 'puts YAML.load_file("iosApp/project.yml", aliases: true).dig("targets", "SnowflakeMac", "settings", "base", "MARKETING_VERSION")')
+                    if [ -n "$(git ls-remote --tags origin "refs/tags/macos-$version")" ]; then
+                        echo "::error::macos-$version already exists. Change MARKETING_VERSION of SnowflakeMac in iosApp/project.yml"
+                        exit 1
+                    fi
+                    echo "version=$version" >> "$GITHUB_OUTPUT"
+
+            # No Gradle cache, so that nothing from another run ends up in a release
+            -   name: Set up JDK
+                uses: actions/setup-java@v5
+                with:
+                    java-version: 25
+                    distribution: 'temurin'
+
+            -   name: Install XcodeGen and fastlane
+                env:
+                    BUNDLE_FROZEN: true
+                run: |
+                    brew install xcodegen
+                    bundle install
+
+            -   name: Test
+                run: |
+                    ./gradlew :shared:macosArm64Test
+                    cd iosApp
+                    xcodegen generate
+                    xcodebuild test \
+                        -project Snowflake.xcodeproj \
+                        -scheme SnowflakeMac \
+                        -destination 'platform=macOS,arch=arm64'
+
+            -   name: Make the .dmg
+                env:
+                    FASTLANE_OPT_OUT_USAGE: true
+                    FASTLANE_SKIP_UPDATE_CHECK: true
+                    LC_ALL: en_US.UTF-8
+                run: bundle exec fastlane mac dmg
+
+            -   uses: actions/upload-artifact@v6
+                with:
+                    name: macos-dmg
+                    path: iosApp/build/release/Snowflake.dmg
+                    if-no-files-found: error
+
+    # Apart from the build, because only this job can write to the repository
+    release:
+        name: Create the draft release
+        needs: build
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            id-token: write
+            attestations: write
+        steps:
+            -   uses: actions/checkout@v6
+
+            -   uses: actions/download-artifact@v7
+                with:
+                    name: macos-dmg
+
+            -   name: Attest where the .dmg was built
+                uses: actions/attest@v4
+                with:
+                    subject-path: Snowflake.dmg
+
+            -   name: Create the draft release
+                env:
+                    GH_TOKEN: ${{ github.token }}
+                    VERSION: ${{ needs.build.outputs.version }}
+                run: |
+                    gh release create "macos-$VERSION" Snowflake.dmg \
+                        --draft \
+                        --prerelease \
+                        --target "$GITHUB_SHA" \
+                        --title "Snowflake for macOS $VERSION" \
+                        --notes-file .github/macos-release-notes.md
