@@ -9,7 +9,7 @@ Turn Snowflake on or off without opening the app, like Android's Quick Settings 
 ## Scope
 
 - A switch that people can add to Control Center, the Lock Screen or the Action button. iOS calls these "controls".
-- It shows if Snowflake is on, not if the proxy is running.
+- It shows if Snowflake is on, not if the proxy is running. The icon is the same as in the widgets.
 - It changes the same setting as the switch in the app, without opening the app's screen.
 - The widgets, the switch and the app always agree.
 

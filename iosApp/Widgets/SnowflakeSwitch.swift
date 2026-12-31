@@ -12,7 +12,7 @@ struct SnowflakeSwitch: ControlWidget {
                 Label {
                     Text(isOn ? .enabled : .disabled)
                 } icon: {
-                    Image(systemName: isOn ? "snowflake" : "snowflake.slash")
+                    Image(isOn ? .snowflakeOn : .snowflakeOff)
                 }
             }
             .tint(Theme.primary)
