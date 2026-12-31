@@ -32,7 +32,7 @@ Not in scope: publishing the app, Intel Macs, the panic button and Android chang
 |---|---|---|---|
 | After closing the app's screen | Keeps running | Runs when iOS allows it, for about 5 minutes at a time | Keeps running |
 | Shows that it is running | Notification | [Widgets](016-ios-widgets.md) | Menu bar icon |
-| Turn it on or off without opening the app | Quick Settings tile | Not yet. Widgets and controls are planned for later | Menu bar icon |
+| Turn it on or off without opening the app | Quick Settings tile | [Switch in Control Center](017-ios-control.md) | Menu bar icon |
 | What "Run in the background" does | Starts the proxy every 2 hours, if it isn't running | Asks iOS for background runs | Opens the app when the person logs in |
 | Device asleep | Can keep running | Only in background runs | Stops |
 
