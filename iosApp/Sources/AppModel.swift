@@ -7,10 +7,7 @@ import Shared
 @Observable
 final class AppModel {
     static let shared = {
-        let model = AppModel(dependencies: Dependencies(
-            snowflakeProxy: AppleSnowflakeProxy(),
-            backgroundScheduler: AppleBackgroundScheduler()
-        ))
+        let model = AppModel(dependencies: .shared)
         Task { await model.followPower() }
         return model
     }()

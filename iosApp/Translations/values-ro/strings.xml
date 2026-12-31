@@ -2,14 +2,4 @@
 <resources>
     <string name="settings_background_context_ios">Vom cere sistemului iOS să pornească aplicația în fundal</string>
     <string name="about_text4_ios">Nu. Dacă vrei să eviți cenzura, trebuie să descarci o aplicație care folosește Tor, cum ar fi Onion Browser sau Orbot și să selectezi Snowflake în setările aplicației.</string>
-
-    <string name="widget_waiting">Așteaptă să ruleze</string>
-    <string name="widget_needs_open_app">Deschide aplicația pentru a ajuta</string>
-    <plurals name="widget_helping">
-        <item quantity="one">Ajută %d persoană</item>
-        <item quantity="few">Ajută %d persoane</item>
-        <item quantity="other">Ajută %d de persoane</item>
-    </plurals>
-    <string name="widget_description">Vezi dacă Snowflake rulează și ce a făcut astăzi.</string>
-    <string name="switch_description">Pornește sau oprește Snowflake</string>
 </resources>

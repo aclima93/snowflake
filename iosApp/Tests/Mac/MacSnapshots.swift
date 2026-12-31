@@ -64,14 +64,52 @@ struct MacSnapshots {
         // SwiftUI needs a moment to draw everything
         RunLoop.main.run(until: Date().addingTimeInterval(1))
 
-        // Small color differences between Macs are ignored
         assertSnapshot(
             of: window.image,
-            as: .image(perceptualPrecision: 0.98),
+            as: .almostSameImage,
             named: name,
             testName: String(testName.prefix { $0 != "(" })
         )
         window.close()
+    }
+}
+
+private extension Snapshotting where Value == NSImage, Format == NSImage {
+    // Macs draw some colors a little differently. The library's own tolerance is too strict with colors close to black
+    static var almostSameImage: Snapshotting {
+        let exact = Diffing<NSImage>.image
+        return Snapshotting(pathExtension: "png", diffing: Diffing(toData: exact.toData, fromData: exact.fromData) {
+            let saved = exact.fromData(exact.toData($1))
+            return $0.isAlmostSame(as: saved) ? nil : exact.diff($0, saved)
+        })
+    }
+}
+
+private extension NSImage {
+    // No red, green, blue or alpha value differs by more than 4 of 255
+    func isAlmostSame(as other: NSImage) -> Bool {
+        guard let mine = colorValues, let others = other.colorValues, mine.count == others.count else { return false }
+        return zip(mine, others).allSatisfy { abs(Int($0) - Int($1)) <= 4 }
+    }
+
+    private var colorValues: [UInt8]? {
+        guard let image = cgImage(forProposedRect: nil, context: nil, hints: nil),
+              let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+        var values = [UInt8](repeating: 0, count: image.width * image.height * 4)
+        let isDrawn = values.withUnsafeMutableBytes { buffer in
+            guard let context = CGContext(
+                data: buffer.baseAddress,
+                width: image.width,
+                height: image.height,
+                bitsPerComponent: 8,
+                bytesPerRow: image.width * 4,
+                space: space,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            ) else { return false }
+            context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+            return true
+        }
+        return isDrawn ? values : nil
     }
 }
 

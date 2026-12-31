@@ -76,13 +76,13 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 67 | fastlane builds and packages the Apple apps, and GitHub Actions runs it | The iOS app will go to TestFlight, so both share one pipeline | One more tool than a script |
 | 68 | Published releases are immutable | Nobody can replace a file that people already checked | A mistake needs a new version |
 | 69 | Versions are tagged `macos-0.1`, and later `ios-0.1` when the owner is happy with the iOS app | They don't mix with Android's versions | Each app has its own numbers |
-| 70 | Widgets get a small copy of the state, through an App Group, instead of reading the app's data | Only one process can use the database and settings at a time, and widgets have little memory | The app has to keep the copy up to date |
-| 71 | Widgets show the state and open the app, but have no switch | Simple, and it can't promise to start a proxy that iOS won't let run | Turning it on takes one more tap |
+| 70 | Widgets read the app's own settings and statistics, with Swift code of their own | One place for the data. The shared Kotlin code takes too much of the memory that iOS gives widgets | That code depends on the format of the app's files. A test compares both |
+| 71 | Besides the widgets that only show the state, there are small and medium ones with a switch. Turning Snowflake on also opens the app | The proxy starts at once. iOS wouldn't let it run with the app closed | The app appears on the screen. Before iOS 18.2 it doesn't open |
 | 72 | When Snowflake is on but not running, the widget says "Waiting to run" or "Open the app to help" | Honest: on iOS it is stopped most of the time | Differs from the home screen, until that text changes too |
 | 73 | One setting, `APP_ID`, names the app, its widgets and the App Group | People who build with their own identifier change one value | One more setting in `project.yml` |
-| 74 | The Control Center switch changes the setting without opening the app | Same as Android's tile | The proxy only starts in the next background run, or when the app opens |
+| 74 | Turning Snowflake on with the Control Center switch also opens the app, as with the widget's switch (decision 71) | The proxy starts at once. With the app closed, it would wait for the next background run | Android's tile doesn't open the app. Before iOS 18.2 the switch doesn't either |
 | 75 | The switch only says "Enabled" or "Disabled" | Always true. iOS doesn't update a switch when the app closes, so it would say that a stopped proxy is running | Android's tile says more. On iOS, only the widgets do |
-| 76 | The switch is not offered in the Shortcuts app | Smaller scope | People can't automate it yet, for example to turn on with the charger |
+| 76 | Support the Shortcuts app in a separate change, with a short explanation in the settings | People can automate it, for example to turn on with the charger | Another screen section to translate |
 | 77 | iOS says that the proxy runs with a normal notification, not a Live Activity | It can appear in a background run and go away after it, like Android's | Less visible than the Dynamic Island |
 | 78 | iOS asks for permission when Snowflake is turned on with "Run in the background" | People see why it asks. Without asking, iOS hides the notification from the Lock Screen | One question the first time |
 | 79 | The notification has no sound and doesn't turn the screen on | It can appear every half hour, also at night | Easy to miss |

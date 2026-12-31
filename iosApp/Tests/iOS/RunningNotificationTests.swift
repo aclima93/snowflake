@@ -12,9 +12,9 @@ struct RunningNotificationTests {
         #expect(text(.helping(3)) == "Helping 3 persons circumvent censorship")
     }
 
-    @Test(arguments: [WidgetState.Status.starting, .waiting, .needsOpenApp, .disabled])
-    func saysNothingWhileTheProxyIsNotRunning(status: WidgetState.Status) {
-        #expect(text(status) == nil)
+    @Test(arguments: [ProxyActivity.starting, nil])
+    func saysNothingWhileTheProxyIsNotRunning(activity: ProxyActivity?) {
+        #expect(text(activity) == nil)
     }
 
     @Test func saysNothingWhileTheAppIsOpen() {
@@ -41,8 +41,8 @@ struct RunningNotificationTests {
         #expect(center.shown == [nil])
     }
 
-    private func text(_ status: WidgetState.Status) -> String? {
-        RunningNotification.text(for: status, isAppOpen: false).map { String(localized: $0) }
+    private func text(_ activity: ProxyActivity?) -> String? {
+        RunningNotification.text(for: activity, isAppOpen: false).map { String(localized: $0) }
     }
 }
 

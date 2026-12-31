@@ -24,6 +24,6 @@ struct SnowflakeSwitch: ControlWidget {
     private struct Provider: ControlValueProvider {
         let previewValue = false
 
-        func currentValue() async -> Bool { WidgetState.load().isEnabled }
+        func currentValue() async -> Bool { WidgetState.load()?.isEnabled ?? false }
     }
 }
