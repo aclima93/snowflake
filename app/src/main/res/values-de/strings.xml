@@ -5,7 +5,8 @@
     <string name="enabled">Aktiviert</string>
     <string name="disabled">Deaktiviert</string>
     <string name="snowflake_disabled">Aktiviere Snowflake. Hilf anderen, Zensur zu umgehen.</string>
-    <string name="snowflake_enabled">Snowflake ist aktiv. Du hilfst dabei, Zensur zu umgehen.</string>
+    <string name="snowflake_enabled">Snowflake ist aktiv.</string>
+    <string name="snowflake_enabled_explanation">Du hilfst dabei, Zensur zu umgehen.</string>
     <string name="snowflake_stopped">Angehalten</string>
     <string name="snowflake_looking_to_help">Suche nach Hilfesuchenden…</string>
     <string name="snowflake_helping">Du hilfst</string>

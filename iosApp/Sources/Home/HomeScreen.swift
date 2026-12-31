@@ -49,8 +49,8 @@ struct HomeScreen: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
                         .font(.app(24, relativeTo: .title2, weight: .semibold))
-                    if isEnabled, let reason = state.waitingReason {
-                        Text(reason.text)
+                    if isEnabled {
+                        Text(state.waitingReason?.text ?? .snowflakeEnabledExplanation)
                             .font(.app(16, relativeTo: .headline, weight: .semibold))
                     }
                 }

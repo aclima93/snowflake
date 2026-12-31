@@ -29,7 +29,8 @@ Not in scope:
 ## Texts
 
 The large text says "Snowflake is Waiting." / "Snowflake em Espera." The reason goes below it, on its own line and two
-text sizes smaller (16 instead of 24).
+text sizes smaller (16 instead of 24). While the proxy runs, "You're helping bypass censorship." goes below "Snowflake is
+Active." in the same way. The text while Snowflake is off doesn't change.
 
 | Missing | English | Portuguese |
 |---|---|---|

@@ -3,7 +3,8 @@
     <string name="close">Fechar</string>
     <string name="snowflake_disabled">Ativar Snowflake. Ajude outros contornar a censura.</string>
     <string name="home_about_hint">Saber mais sobre o Snowflake</string>
-    <string name="snowflake_enabled">Snowflake Ativo. Está a ajudar contornar a censura.</string>
+    <string name="snowflake_enabled">Snowflake Ativo.</string>
+    <string name="snowflake_enabled_explanation">Está a ajudar contornar a censura.</string>
     <string name="snowflake_waiting">Snowflake em Espera.</string>
     <string name="snowflake_waiting_internet">Precisa de ligação à internet.</string>
     <string name="snowflake_waiting_unmetered">Precisa de uma rede ilimitada como o WiFi.</string>

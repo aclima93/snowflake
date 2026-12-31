@@ -20,7 +20,10 @@ fun ProxyAnnouncement(
 ) {
     val text =
         when {
-            state.isRunning -> stringResource(R.string.snowflake_enabled)
+            state.isRunning ->
+                stringResource(R.string.snowflake_enabled) + " " +
+                    stringResource(R.string.snowflake_enabled_explanation)
+
             !state.isEnabled -> stringResource(R.string.app_name) + ": " + stringResource(R.string.snowflake_stopped)
 
             // Says nothing until the reason is known

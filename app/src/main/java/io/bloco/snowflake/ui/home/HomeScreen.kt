@@ -81,6 +81,7 @@ fun HomeScreen(
     val appName = stringResource(R.string.app_name)
     val isEnabled = state.config?.isEnabled == true
     val waitingText = state.waitingReason?.text.takeIf { isEnabled }
+    val explanation = waitingText ?: R.string.snowflake_enabled_explanation.takeIf { isEnabled }
     val enabledTransition = updateTransition(isEnabled, label = "enabled")
     val sizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val isShortHeight =
@@ -169,11 +170,11 @@ fun HomeScreen(
                     ),
                 color = MaterialTheme.colorScheme.primary,
                 style = MaterialTheme.typography.headlineSmall,
-                // Fills two lines, which would make the short title that has a reason below too large
-                maxLines = if (waitingText == null) 2 else Int.MAX_VALUE,
-                autoSize = if (waitingText == null) TextAutoSize.StepBased() else null,
+                // Fills two lines, which would make the short titles with an explanation below too large
+                maxLines = if (explanation == null) 2 else Int.MAX_VALUE,
+                autoSize = if (explanation == null) TextAutoSize.StepBased() else null,
             )
-            waitingText?.let {
+            explanation?.let {
                 Text(
                     text = stringResource(it),
                     color = MaterialTheme.colorScheme.primary,

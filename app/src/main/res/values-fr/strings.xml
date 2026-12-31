@@ -18,7 +18,8 @@
     <string name="settings_background">Lancer en arrière-plan</string>
     <string name="snowflake_disabled">Activez Snowflake. Aidez les autres à contourner la censure.</string>
     <string name="settings_capacity_unlimited">Aidez un nombre illimité de personnes</string>
-    <string name="snowflake_enabled">Snowflake est actif. Vous participez à aider à contourner la censure.</string>
+    <string name="snowflake_enabled">Snowflake est actif.</string>
+    <string name="snowflake_enabled_explanation">Vous participez à aider à contourner la censure.</string>
     <string name="stats_today">Aujourd\'hui</string>
     <string name="snowflake_stopped">Arrêté</string>
     <string name="snowflake_looking_to_help">Je cherche quelqu\'un pour m\'aider…</string>
