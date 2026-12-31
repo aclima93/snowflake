@@ -6,6 +6,7 @@ struct StatusWidgetView: View {
     let family: WidgetFamily
     let state: WidgetState
     let date: Date
+    var hasSwitch = false
 
     private var stats: WidgetState.Stats { state.stats(on: date) }
 
@@ -14,15 +15,38 @@ struct StatusWidgetView: View {
         case .accessoryCircular: circular
         case .accessoryRectangular: rectangular
         case .systemMedium: medium
-        default: small
+        default: if hasSwitch { smallWithSwitch } else { small }
         }
     }
 
     private var small: some View {
         VStack(alignment: .leading, spacing: 4) {
-            summary
+            title
+            activity
             Spacer(minLength: 0)
             stat(.snowflakeStatsConnections, "\(stats.connections)")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var smallWithSwitch: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            title
+            toggle
+            Spacer(minLength: 0)
+            // What it is doing can need two lines, and then there is no space for both
+            ViewThatFits {
+                VStack(alignment: .leading, spacing: 2) {
+                    activity.lineLimit(1)
+                    connectionsToday
+                        .font(.app(13, relativeTo: .footnote))
+                        .foregroundStyle(Theme.text)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+                }
+                activity
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -30,7 +54,9 @@ struct StatusWidgetView: View {
     private var medium: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
-                summary
+                title
+                if hasSwitch { toggle }
+                activity
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -53,7 +79,7 @@ struct StatusWidgetView: View {
                 .font(.headline)
                 .widgetAccentable()
             Text(state.status.text)
-            Text("\(connections) ") + Text(.todayAfterValue)
+            connectionsToday
         }
         .lineLimit(1)
         .minimumScaleFactor(0.7)
@@ -76,7 +102,7 @@ struct StatusWidgetView: View {
         .accessibilityValue("\(Text(state.status.text)), \(connections) \(Text(.todayAfterValue))")
     }
 
-    @ViewBuilder private var summary: some View {
+    @ViewBuilder private var title: some View {
         icon
             .font(.title2)
             .foregroundStyle(Theme.primary)
@@ -84,6 +110,16 @@ struct StatusWidgetView: View {
         Text(state.isEnabled ? .enabled : .disabled)
             .font(.app(17, relativeTo: .headline, weight: .semibold))
             .foregroundStyle(Theme.primary)
+    }
+
+    private var toggle: some View {
+        Toggle(isOn: state.isEnabled, intent: SwitchIntent(value: !state.isEnabled)) {
+            Text(.appName)
+        }
+        .toggleStyle(WidgetSwitch())
+    }
+
+    @ViewBuilder private var activity: some View {
         if state.isEnabled {
             Text(state.status.text)
                 .font(.app(13, relativeTo: .footnote))
@@ -96,6 +132,8 @@ struct StatusWidgetView: View {
         Image(state.isEnabled ? .snowflakeOn : .snowflakeOff)
             .accessibilityHidden(true)
     }
+
+    private var connectionsToday: Text { Text("\(connections) ") + Text(.todayAfterValue) }
 
     private var connections: Text { Text(.statsConnectionsCount(Int(stats.connections))) }
 
@@ -125,9 +163,9 @@ extension WidgetState.Status {
         case .disabled: .disabled
         case .waiting: .widgetWaiting
         case .needsOpenApp: .widgetNeedsOpenApp
-        case .starting: .snowflakeStarting
-        case .looking: .snowflakeLookingToHelp
-        case .helping(let count): .widgetHelping(count)
+        case .running(.starting): .snowflakeStarting
+        case .running(.looking): .snowflakeLookingToHelp
+        case .running(.helping(let count)): .widgetHelping(count)
         }
     }
 }

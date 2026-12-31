@@ -1,3 +1,4 @@
+import Shared
 import SwiftUI
 import UIKit
 
@@ -13,6 +14,15 @@ enum BackgroundPermission {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
         UIApplication.shared.open(url)
     }
+}
+
+extension Dependencies {
+    static let shared = Dependencies(
+        snowflakeProxy: AppleSnowflakeProxy(),
+        backgroundScheduler: AppleBackgroundScheduler(),
+        dataDirectory: SharedStorage.dataDirectory,
+        hasWidgets: true
+    )
 }
 
 extension LocalizedStringResource {
