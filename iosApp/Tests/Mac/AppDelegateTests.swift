@@ -11,6 +11,15 @@ extension AppModelTests {
         delegate.model.setEnabled(true)
         try await wait { proxy.isRunning }
 
+        // Only in memory, because the app may be installed on this Mac with another choice
+        let defaults = UserDefaults.standard
+        let arguments = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
+        defaults.setVolatileDomain(
+            arguments.merging([DockIcon.key: true]) { $1 },
+            forName: UserDefaults.argumentDomain
+        )
+        defer { defaults.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain) }
+
         delegate.showWindow()
         #expect(NSApp.activationPolicy() == .regular)
 
