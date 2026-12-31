@@ -83,6 +83,9 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 74 | The Control Center switch changes the setting without opening the app | Same as Android's tile | The proxy only starts in the next background run, or when the app opens |
 | 75 | The switch only says "Enabled" or "Disabled" | Always true. iOS doesn't update a switch when the app closes, so it would say that a stopped proxy is running | Android's tile says more. On iOS, only the widgets do |
 | 76 | The switch is not offered in the Shortcuts app | Smaller scope | People can't automate it yet, for example to turn on with the charger |
+| 77 | iOS says that the proxy runs with a normal notification, not a Live Activity | It can appear in a background run and go away after it, like Android's | Less visible than the Dynamic Island |
+| 78 | iOS asks for permission when Snowflake is turned on with "Run in the background" | People see why it asks. Without asking, iOS hides the notification from the Lock Screen | One question the first time |
+| 79 | The notification has no sound and doesn't turn the screen on | It can appear every half hour, also at night | Easy to miss |
 
 ## Open
 

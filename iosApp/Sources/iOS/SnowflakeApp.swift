@@ -6,6 +6,8 @@ struct SnowflakeApp: App {
     // Tests create what they need, without real data or network
     private static let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
 
+    private static let notification = RunningNotification()
+
     init() {
         guard !Self.isTesting else { return }
 
@@ -15,12 +17,13 @@ struct SnowflakeApp: App {
             using: .main
         ) { task in
             MainActor.assumeIsolated {
-                AppModel.shared.run(task)
+                AppModel.shared.run(task, notification: Self.notification)
                 Task { await AppModel.shared.refreshStunServers() }
             }
         }
         SwitchIntent.action = { await AppModel.shared.setEnabledFromSwitch($0) }
         Task { await AppModel.shared.updateWidgets() }
+        Task { await AppModel.shared.updateNotification(Self.notification) }
         // Someone closed it in the app switcher
         NotificationCenter.default.addObserver(
             forName: UIApplication.willTerminateNotification, object: nil, queue: .main
@@ -32,7 +35,7 @@ struct SnowflakeApp: App {
     var body: some Scene {
         WindowGroup {
             if !Self.isTesting {
-                PhoneRoot()
+                PhoneRoot(notification: Self.notification)
             }
         }
     }
@@ -41,17 +44,20 @@ struct SnowflakeApp: App {
 private struct PhoneRoot: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var model = AppModel.shared
+    let notification: RunningNotification
 
     var body: some View {
         RootView(model: model)
             .onChange(of: scenePhase, initial: true) {
                 if scenePhase == .background, model.isProxyActive { ClosingTime.start() }
                 model.setOpen(scenePhase != .background)
+                if scenePhase != .background { Task { await notification.hide() } }
             }
             // Locking the screen stops the proxy, until iOS runs it in the background
             .onChange(of: model.isProxyActive, initial: true) {
                 UIApplication.shared.isIdleTimerDisabled = model.isProxyActive
             }
             .task { await model.refreshStunServers() }
+            .task(id: model.home.value.config) { await model.askToNotify() }
     }
 }

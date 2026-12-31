@@ -66,6 +66,7 @@ review once the owner has made its decisions and answered its questions.
 15. [Sharing the macOS app on GitHub](features/015-macos-release.md)
 16. [iOS widgets](features/016-ios-widgets.md)
 17. [iOS switch in Control Center](features/017-ios-control.md)
+18. [iOS notification while the proxy runs](features/018-ios-notification.md)
 
 Smaller changes for later:
 
@@ -76,9 +77,8 @@ Smaller changes for later:
   [Tor's own page](https://support.torproject.org/tor-browser/getting-started/installing/), which has steps for all
   five and names Onion Browser for iOS. iOS then no longer needs its own version in `iosApp/Translations`
   (decision 45). The new text has to be translated again in every language.
-- iOS has no notification while Snowflake runs, while Android has one.
-  [Live Activities](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities) are
-  the closest. They show on the Lock Screen and in the Dynamic Island, for up to 8 hours.
+- On Android 13 and later, the app never asks to show its notification, so it stays hidden until people allow it in the
+  system settings. It should ask when Snowflake is turned on, as the iOS app does.
 
 The order can change as we learn.
 
