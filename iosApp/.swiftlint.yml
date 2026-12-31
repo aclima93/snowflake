@@ -1,0 +1,3 @@
+# Libraries that fastlane and xcodebuild download
+excluded:
+  - build
