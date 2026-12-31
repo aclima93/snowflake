@@ -72,6 +72,7 @@ private extension StatusEntry {
     // What people see before they add the widget
     static var sample: StatusEntry {
         let stats = WidgetState.Stats(connections: 12, inboundBytes: 1_234_000, outboundBytes: 653_682_000)
-        return StatusEntry(date: .now, state: WidgetState(status: .running(.helping(2)), stats: stats, day: .now))
+        let day = WidgetState.day(of: .now)
+        return StatusEntry(date: .now, state: WidgetState(status: .running(.helping(2)), stats: stats, day: day))
     }
 }

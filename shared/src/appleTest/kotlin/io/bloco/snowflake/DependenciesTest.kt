@@ -23,7 +23,7 @@ import kotlin.test.assertTrue
 class DependenciesTest {
     private val directory = NSTemporaryDirectory() + NSUUID().UUIDString
     private val proxy = FakeProxy()
-    private val dependencies = Dependencies(proxy, FakeBackgroundScheduler, directory, hasWidgets = true)
+    private val dependencies = Dependencies(proxy, FakeBackgroundScheduler, directory)
 
     @AfterTest
     fun deleteDirectory() {
@@ -49,8 +49,17 @@ class DependenciesTest {
 
             val files = NSFileManager.defaultManager.contentsOfDirectoryAtPath(directory, null).orEmpty()
             assertTrue(files.containsAll(listOf("preferences.preferences_pb", "snowflake")), "$files")
-            // Write-ahead logging, which keeps the file locked, would have these
-            assertTrue(files.none { "$it".endsWith("-wal") || "$it".endsWith("-shm") }, "$files")
+        }
+
+    // A switch can open the app in the background, and iOS can freeze it before it reads the statistics
+    @Test
+    fun widgetsNeverGetEmptyStatisticsWhileTheSavedOnesLoad() =
+        runBlocking {
+            dependencies.statsStore.incrementConnections()
+
+            val state = dependencies.savedHomeState().first()
+            assertEquals(false, state.config?.isEnabled)
+            assertEquals(1, state.stats.connections)
         }
 
     @Test

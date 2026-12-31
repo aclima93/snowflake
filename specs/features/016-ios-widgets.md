@@ -19,8 +19,8 @@ Screen.
 - When Snowflake is on but not running, it says so: "Waiting to run", or "Open the app to help" if "Run in the
   background" is off.
 - Tapping anything but the switch opens the app.
-- The widget reads the settings and statistics from the app's own files, which are in the App Group's folder. Only the
-  app knows what the proxy is doing now, so it saves that for the widget.
+- The app saves everything that the widget shows as one small value in the App Group, each time something changes. The
+  app's own files stay in its private folder.
 - The new texts are in English and Portuguese. Until people translate them, as they do Android's, other languages show
   them in English.
 - When the app closes, it asks iOS for a moment to stop the proxy and update the widget.
@@ -30,10 +30,10 @@ Not in scope: the large sizes, the Apple Watch and macOS, which has a menu bar i
 ## What we found
 
 - With the shared Kotlin code, the widget used 25 MB in the simulator before drawing anything, and 13 MB without it. iOS
-  allows about 30 MB, and drawing takes about 10. So the widget reads the files with its own Swift code, and a test
-  checks that it reads what the Kotlin code saves.
-- iOS closes a suspended app that keeps a shared file locked. On iOS, the database now uses a journal that only locks the
-  file while it reads or writes. macOS has no widgets, so nothing changes there.
+  allows about 30 MB, and drawing takes about 10. So the app tells the widget what to show.
+- At first the widget read the app's files with its own Swift code (decision 70). That code had to know their formats,
+  and iOS closes a suspended app that keeps a file locked in the App Group's folder. Only the app changes this data, so
+  saving a copy for the widget is simpler (decision 89).
 - Widgets can't show the system's switch, so ours is drawn to look like it.
 
 ## Android vs iOS
@@ -46,9 +46,9 @@ Not in scope: the large sizes, the Apple Watch and macOS, which has a menu bar i
 
 ## Risks
 
-- If the names or formats of the app's files change, the widget's code has to change too. A test fails until it does.
-- The files moved to the App Group's folder. Test versions installed before start again with no settings or statistics.
-  No version was published before.
+- The widget shows what the app saved last. If the app misses a change, the widget is wrong until the next one.
+- The app's files moved back to its private folder. Test versions installed before lose their newest settings and
+  statistics. No version was published before.
 - Before iOS 18.2 an action can't choose whether to open the app. There, the switch only changes the setting, and the
   proxy waits for the app or for a background run.
 - If the app crashes while the proxy runs, the widget says that it is running until the app opens again.
