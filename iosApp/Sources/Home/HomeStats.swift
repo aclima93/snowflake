@@ -44,17 +44,23 @@ struct HomeStats: View {
         cell(title: .snowflakeStatsOutbound, text: today(state.stats.outboundBytes.formattedAsBytes(locale)))
     }
 
-    @ViewBuilder private var clients: some View {
+    // One cell with other texts. A new cell for each state would not move together with the rest
+    private var clients: some View {
+        let texts = clientsTexts
+        return cell(title: texts.title, text: texts.text)
+    }
+
+    private var clientsTexts: (title: LocalizedStringResource?, text: Text?) {
         switch state.snowflakeState.sealedType() {
         case .stopped:
-            cell(title: .snowflakeStopped)
+            (.snowflakeStopped, nil)
         case .starting:
-            cell(title: .snowflakeStarting)
+            (.snowflakeStarting, nil)
         case .running(let running):
             if running.value.clientsConnected > 0 {
-                cell(title: .snowflakeHelping, text: Text(.persons(Int(running.value.clientsConnected))))
+                (.snowflakeHelping, Text(.persons(Int(running.value.clientsConnected))))
             } else {
-                cell(text: Text(.snowflakeLookingToHelp))
+                (nil, Text(.snowflakeLookingToHelp))
             }
         }
     }
@@ -63,7 +69,7 @@ struct HomeStats: View {
         Text(verbatim: "\(value) ") + Text(.todayAfterValue)
     }
 
-    private func cell(title: LocalizedStringResource? = nil, text: Text? = nil) -> some View {
+    private func cell(title: LocalizedStringResource?, text: Text?) -> some View {
         VStack(spacing: 4) {
             if let title {
                 Text(title).font(.app(14, relativeTo: .subheadline, weight: .semibold))
@@ -77,6 +83,7 @@ struct HomeStats: View {
         .padding(8)
         .frame(maxWidth: .infinity, minHeight: 72, maxHeight: .infinity)
         .background(Theme.cell, in: .rect(cornerRadius: 8))
+        .geometryGroup()
         .accessibilityElement(children: .combine)
     }
 }

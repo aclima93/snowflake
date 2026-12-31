@@ -24,6 +24,7 @@ struct HomeScreen: View {
             $0.background(isEnabled ? Theme.enabledBackground : Theme.background)
         }
         .animation(.default, value: isEnabled)
+        .animation(.default, value: state.waitingReason)
         .onChange(of: state.snowflakeState.isRunning) {
             // While it is on, the reason follows
             if isEnabled, state.snowflakeState.isRunning == false { return }
@@ -59,6 +60,8 @@ struct HomeScreen: View {
             }
             .buttonStyle(.plain)
             .accessibilityHint(Text(.homeAboutHint))
+            // Texts that change move with their block, instead of appearing where it will end
+            .geometryGroup()
 
             enabledToggle
 
@@ -78,6 +81,7 @@ struct HomeScreen: View {
 
             if isEnabled {
                 HomeNotice(config: state.config)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .padding(16)
@@ -127,6 +131,7 @@ struct HomeScreen: View {
             Text(isEnabled ? .enabled : .disabled)
                 .font(.app(16, relativeTo: .headline, weight: .semibold))
                 .foregroundStyle(isEnabled ? Theme.onEnabledCard : Theme.text)
+                .geometryGroup()
         }
         .appControls()
         .tint(Theme.primary)
