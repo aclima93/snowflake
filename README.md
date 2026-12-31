@@ -22,18 +22,18 @@ explain the plan, the decisions and what each system can't do.
 
 | | Android | iOS and iPadOS | macOS |
 |---|---|---|---|
-| App | Available | All of Android's screens, in development | The same screens, in development |
-| Minimum version | Android 8.0 | 18 | 15, on Apple silicon |
-| Run a Snowflake proxy | Yes | Yes | Yes |
-| Keep running in the background | Yes | Only when iOS allows it, about 5 minutes every half hour on the first iPad tried | Yes, while the Mac is awake |
-| Limit how many people to help | Yes | Yes | Yes |
-| Run only on Wi-Fi or while charging | Yes | Yes | Yes |
-| Statistics | Yes | Yes | Yes |
-| Settings and statistics included in device backups | Yes, in the Google account's backup | Yes, in iCloud or computer backups | Yes, in backups such as Time Machine |
-| Translations | Yes | Yes, the same ones | Yes, the same ones |
-| See if it is running without opening the app | Yes, with a notification | Yes, with a notification and widgets | Yes, as a menu bar icon |
-| Turn on and off without opening the app | Yes, with a Quick Settings tile | Yes, with a switch in Control Center. The proxy starts when iOS allows it | Yes, as a menu bar icon |
-| Panic button support | Yes | Not planned for the first version | Not planned for the first version |
+| **App** | ✅ Available | All of Android's screens, in development | The same screens, in development |
+| **Minimum version** | Android 8.0 | 18 | 15, on Apple silicon |
+| **Run a Snowflake proxy** | ✅ | ✅ | ✅ |
+| **Keep running in the background** | ✅ | ✅ Only when iOS allows it, about 5 minutes every half hour on the first iPad tried | ✅ While the Mac is awake |
+| **Limit how many people to help** | ✅ | ✅ | ✅ |
+| **Run only on Wi-Fi or while charging** | ✅ | ✅ | ✅ |
+| **Statistics** | ✅ | ✅ | ✅ |
+| **Settings and statistics included in device backups** | ✅ In the Google account's backup | ✅ In iCloud or computer backups | ✅ In backups such as Time Machine |
+| **Translations** | ✅ | ✅ The same ones | ✅ The same ones |
+| **See if it is running without opening the app** | ✅ With a notification | ✅ With a notification and widgets | ✅ As a menu bar icon |
+| **Turn on and off without opening the app** | ✅ With a Quick Settings tile | ✅ With a switch in Control Center. The proxy starts when iOS allows it | ✅ As a menu bar icon |
+| **Panic button support** | ✅ | ❌ Not planned for the first version | ❌ Not planned for the first version |
 
 ## Screenshots
 
