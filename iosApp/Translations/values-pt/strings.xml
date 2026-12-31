@@ -32,4 +32,5 @@
         <item quantity="other">A ajudar %d pessoas</item>
     </plurals>
     <string name="widget_description">Vê se o Snowflake está a funcionar e o que fez hoje.</string>
+    <string name="switch_description">Ligar ou desligar o Snowflake</string>
 </resources>

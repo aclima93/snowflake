@@ -9,4 +9,5 @@
         <item quantity="other">Đang giúp %d người</item>
     </plurals>
     <string name="widget_description">Xem Snowflake có đang chạy không và hôm nay đã làm được gì.</string>
+    <string name="switch_description">Bật hoặc tắt Snowflake</string>
 </resources>

@@ -11,4 +11,5 @@
         <item quantity="other">Aide %d personnes</item>
     </plurals>
     <string name="widget_description">Voyez si Snowflake fonctionne et ce qu’il a fait aujourd’hui.</string>
+    <string name="switch_description">Activer ou désactiver Snowflake</string>
 </resources>

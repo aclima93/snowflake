@@ -32,7 +32,7 @@ iOS and macOS share, and anything that can't work on both stays in the app.
 The proxy runs while the app is open, and in the background when iOS allows it. The user can turn it on
 and off, see connected clients and today's traffic, change settings, and see past statistics.
 
-Not included: the panic button, a Control Center control and App Store release. TestFlight comes later.
+Not included: the panic button and App Store release. TestFlight comes later.
 
 ## How we work
 
@@ -65,6 +65,7 @@ review once the owner has made its decisions and answered its questions.
 14. [Accessibility](features/014-accessibility.md) of both apps
 15. [Sharing the macOS app on GitHub](features/015-macos-release.md)
 16. [iOS widgets](features/016-ios-widgets.md)
+17. [iOS switch in Control Center](features/017-ios-control.md)
 
 Smaller changes for later:
 
@@ -75,16 +76,9 @@ Smaller changes for later:
   [Tor's own page](https://support.torproject.org/tor-browser/getting-started/installing/), which has steps for all
   five and names Onion Browser for iOS. iOS then no longer needs its own version in `iosApp/Translations`
   (decision 45). The new text has to be translated again in every language.
-- iOS can't turn Snowflake on or off outside the app, while Android has a Quick Settings tile. It also has no
-  notification while it runs. Besides [widgets](features/016-ios-widgets.md), we want to explore these:
-  - [Controls](https://developer.apple.com/documentation/widgetkit/creating-controls-to-perform-actions-across-the-system)
-    are the closest to a Quick Settings tile. They are buttons and switches for Control Center, the Lock Screen and the
-    Action button. They need iOS 18, which is already our minimum, and use the same framework as widgets.
-  - [Live Activities](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)
-    are the closest to the notification. They show on the Lock Screen and in the Dynamic Island, for up to 8 hours.
-
-  None of them is likely to keep the proxy running, because iOS still decides how long an app runs in the background.
-  First we have to find out if a switch can start the proxy, or has to open the app to do it.
+- iOS has no notification while Snowflake runs, while Android has one.
+  [Live Activities](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities) are
+  the closest. They show on the Lock Screen and in the Dynamic Island, for up to 8 hours.
 
 The order can change as we learn.
 

@@ -9,4 +9,5 @@
         <item quantity="other">正在帮助 %d 人</item>
     </plurals>
     <string name="widget_description">查看 Snowflake 是否正在运行以及今天的成果。</string>
+    <string name="switch_description">打开或关闭 Snowflake</string>
 </resources>

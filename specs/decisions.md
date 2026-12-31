@@ -80,6 +80,9 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 71 | Widgets show the state and open the app, but have no switch | Simple, and it can't promise to start a proxy that iOS won't let run | Turning it on takes one more tap |
 | 72 | When Snowflake is on but not running, the widget says "Waiting to run" or "Open the app to help" | Honest: on iOS it is stopped most of the time | Differs from the home screen, until that text changes too |
 | 73 | One setting, `APP_ID`, names the app, its widgets and the App Group | People who build with their own identifier change one value | One more setting in `project.yml` |
+| 74 | The Control Center switch changes the setting without opening the app | Same as Android's tile | The proxy only starts in the next background run, or when the app opens |
+| 75 | The switch only says "Enabled" or "Disabled" | Always true. iOS doesn't update a switch when the app closes, so it would say that a stopped proxy is running | Android's tile says more. On iOS, only the widgets do |
+| 76 | The switch is not offered in the Shortcuts app | Smaller scope | People can't automate it yet, for example to turn on with the charger |
 
 ## Open
 

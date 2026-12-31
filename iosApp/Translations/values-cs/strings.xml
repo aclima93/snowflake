@@ -12,4 +12,5 @@
         <item quantity="other">Pomáhá %d osobám</item>
     </plurals>
     <string name="widget_description">Podívejte se, zda Snowflake běží a co dnes udělal.</string>
+    <string name="switch_description">Zapnout nebo vypnout Snowflake</string>
 </resources>

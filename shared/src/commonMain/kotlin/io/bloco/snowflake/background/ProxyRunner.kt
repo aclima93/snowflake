@@ -81,7 +81,7 @@ class ProxyRunner(
         wokeUpAt = timeSource.markNow()
 
         // The system forgets a request once it starts the run
-        schedule(getAppConfig().first())
+        schedule()
 
         isInBackgroundRun.value = true
         try {
@@ -94,6 +94,9 @@ class ProxyRunner(
             }
         }
     }
+
+    // run() already does it for every change. This is for who has to know that it was done
+    suspend fun schedule() = schedule(getAppConfig().first())
 
     private fun schedule(config: AppConfig) =
         if (config.isEnabled && config.background) {

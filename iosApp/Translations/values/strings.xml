@@ -39,4 +39,7 @@
         <item quantity="other">Helping %d persons</item>
     </plurals>
     <string name="widget_description">See if Snowflake is running and what it did today.</string>
+
+    <!-- The switch in Control Center -->
+    <string name="switch_description">Turn Snowflake on or off</string>
 </resources>

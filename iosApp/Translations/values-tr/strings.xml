@@ -10,4 +10,5 @@
         <item quantity="other">%d kişiye yardım ediliyor</item>
     </plurals>
     <string name="widget_description">Snowflake’in çalışıp çalışmadığını ve bugün ne yaptığını görün.</string>
+    <string name="switch_description">Snowflake’i aç veya kapat</string>
 </resources>

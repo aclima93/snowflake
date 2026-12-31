@@ -48,6 +48,8 @@ These would apply to an app written entirely in Swift too.
 | iOS and macOS read battery state through different APIs | Each app reads it in Swift and tells the shared code | Confirmed in code |
 | On macOS, iOS background tasks [don't open an app that isn't running](https://developer.apple.com/forums/thread/807388) | The macOS app stays open and opens at login instead | Documented by Apple's support |
 | iOS froze the app 0.3 seconds after the proxy stopped, when closing it | The app asks for more time, so the proxy always stops and widgets show it | Seen in the simulator |
+| A Control Center switch runs the app for its action only. iOS froze it 0.1 to 0.2 seconds later | The switch can change the setting but not keep the proxy running | Seen in the simulator |
+| iOS ignores a closed app's request to update a switch in Control Center that isn't on the screen | The switch shows only the setting, not what the proxy is doing | Seen in the simulator and its log |
 | iOS limits how often a closed app can [update its widgets](https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date) | During a background run, widgets update only when the proxy starts and stops | Documented |
 | SwiftUI draws the same controls differently on a Mac | Switches become checkboxes, and forms and buttons change too. Screens need small adjustments to look like the iOS ones | Confirmed on the Mac |
 

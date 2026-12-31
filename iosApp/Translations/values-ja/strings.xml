@@ -9,4 +9,5 @@
         <item quantity="other">%d人を支援中</item>
     </plurals>
     <string name="widget_description">Snowflakeが動作中かどうかと、今日の実績を確認できます。</string>
+    <string name="switch_description">Snowflakeをオンまたはオフにする</string>
 </resources>

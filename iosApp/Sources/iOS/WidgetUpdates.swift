@@ -23,16 +23,17 @@ extension AppModel {
     func updateWidgets() async {
         var last = WidgetState.load()
         await followHome { home in
-            guard let state = WidgetState(home) else { return }
+            guard let state = WidgetState(home) else { return true }
             defer { if !state.isRunning { ClosingTime.end() } }
-            guard state != last else { return }
+            guard state != last else { return true }
 
             state.save()
             // iOS limits how often this works while the app is closed, so only a start or stop counts then
             if UIApplication.shared.applicationState != .background || state.isRunning != last.isRunning {
-                WidgetCenter.shared.reloadAllTimelines()
+                WidgetState.showNew()
             }
             last = state
+            return true
         }
     }
 
@@ -45,11 +46,30 @@ extension AppModel {
             isIgnoringBatteryOptimizations: home.value.isIgnoringBatteryOptimizations
         )
         WidgetState(stopped)?.save()
-        WidgetCenter.shared.reloadAllTimelines()
+        WidgetState.showNew()
+    }
+}
+
+extension AppModel {
+    // For the switch in Control Center. iOS can freeze the app as soon as it returns, so everything is saved by then
+    func setEnabledFromSwitch(_ isEnabled: Bool, defaults: UserDefaults = WidgetState.sharedDefaults) async {
+        setEnabled(isEnabled)
+        await followHome { home in
+            guard home.config?.isEnabled == isEnabled else { return true }
+            WidgetState(home)?.save(to: defaults)
+            return false
+        }
+        WidgetState.showNew()
+        try? await proxyRunner.schedule()
     }
 }
 
 extension WidgetState {
+    static func showNew() {
+        WidgetCenter.shared.reloadAllTimelines()
+        ControlCenter.shared.reloadAllControls()
+    }
+
     // Nil until the app has read its settings
     init?(_ home: ui.home.HomeViewModel.State, now: Date = .now) {
         guard let config = home.config else { return nil }
