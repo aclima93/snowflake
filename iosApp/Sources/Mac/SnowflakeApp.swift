@@ -16,7 +16,7 @@ struct SnowflakeApp: App {
     }
 }
 
-// The whole snowflake, or a pause sign inside its tips
+// The snowflake, with a slash across it while Snowflake is off
 struct MenuBarIcon: View {
     let model: AppModel?
 

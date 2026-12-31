@@ -93,7 +93,7 @@ struct StatusWidgetView: View {
     }
 
     private var icon: some View {
-        Image(systemName: state.isEnabled ? "snowflake" : "snowflake.slash")
+        Image(state.isEnabled ? .snowflakeOn : .snowflakeOff)
             .accessibilityHidden(true)
     }
 
