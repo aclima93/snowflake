@@ -44,7 +44,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let window = window ?? makeWindow()
         self.window = window
         updateDockIcon()
-        NSApp.activate()
         window.makeKeyAndOrderFront(nil)
         Task { await lifecycle?.refreshStunServers() }
     }
@@ -59,8 +58,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func updateDockIcon() {
         NSApp.setActivationPolicy(window != nil && UserDefaults.standard.showsInDock ? .regular : .accessory)
-        // Hiding the Dock icon also sends the window to the back
-        if window != nil { NSApp.activate() }
+        // Hiding the Dock icon also sends the window to the back. Without ignoringOtherApps, macOS can refuse, and the
+        // menu bar still belongs to the other app. The window only opens when someone asks for it
+        if window != nil { NSApp.activate(ignoringOtherApps: true) }
     }
 
     private var isLoginItemLaunch: Bool {

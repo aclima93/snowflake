@@ -11,6 +11,7 @@ Let people help from a Mac, where the proxy can run for as long as the computer 
 - A native SwiftUI app for macOS 15 or later on Apple silicon. It is a second target in `iosApp`, with the same
   screens, texts, icon and shared Kotlin as the iOS app.
 - One narrow window with the home screen. Settings, statistics and about open over it, as on iOS.
+- The window always opens in front, with the app's menus in the menu bar, even if another app is in use.
 - Closing the window never stops the proxy, as on Android. Turning Snowflake off or quitting the app does.
 - An icon in the menu bar, with a menu to turn Snowflake on and off, open the window, show the app in the Dock or not,
   and quit. The icon is the snowflake of the iOS icon as a stencil, which macOS draws in white or black to match the
