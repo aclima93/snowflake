@@ -17,7 +17,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 class SnowflakeManagerTest {
@@ -56,22 +55,6 @@ class SnowflakeManagerTest {
             advanceTimeBy(1.seconds)
             runCurrent()
             assertEquals(State.Running(), manager.state.value)
-            assertTrue(proxy.isRunning)
-        }
-
-    @Test
-    fun aPlatformCanWaitLongerBeforeStartingAgain() =
-        runTest {
-            val manager = manager(restartCooldown = 90.seconds)
-            manager.start()
-            manager.stop()
-
-            launch { manager.start() }
-            advanceTimeBy(89.seconds)
-            assertFalse(proxy.isRunning)
-
-            advanceTimeBy(1.seconds)
-            runCurrent()
             assertTrue(proxy.isRunning)
         }
 
@@ -166,24 +149,21 @@ class SnowflakeManagerTest {
             assertEquals(listOf(StatsInstant(2, 3 * 1024, 4 * 1024 * 1024)), savedStats.toList())
         }
 
-    private fun TestScope.manager(
-        restartCooldown: Duration = 30.seconds,
-        save: () -> Unit = {},
-    ) = SnowflakeManager(
-        snowflakeProxyProvider = { proxy },
-        backgroundContext = UnconfinedTestDispatcher(testScheduler),
-        getSnowflakeConfig = { flowOf(config) },
-        storeStatsInstant = {
-            save()
-            savedStats += it
-        },
-        storeClientConnection = {
-            save()
-            savedConnections++
-        },
-        timeSource = testTimeSource,
-        restartCooldown = restartCooldown,
-    )
+    private fun TestScope.manager(save: () -> Unit = {}) =
+        SnowflakeManager(
+            snowflakeProxyProvider = { proxy },
+            backgroundContext = UnconfinedTestDispatcher(testScheduler),
+            getSnowflakeConfig = { flowOf(config) },
+            storeStatsInstant = {
+                save()
+                savedStats += it
+            },
+            storeClientConnection = {
+                save()
+                savedConnections++
+            },
+            timeSource = testTimeSource,
+        )
 
     private class FakeProxy : SnowflakeProxy {
         override var isRunning = false

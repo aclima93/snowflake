@@ -25,7 +25,7 @@ running in the background (feature 11) and an app icon.
 | | Android | iOS and iPadOS |
 |---|---|---|
 | Leaving the app | The proxy keeps running | The proxy stops, and starts again when the app opens |
-| Coming back within 90 seconds | Nothing changes | "Starting…" until 90 seconds have passed since it stopped |
+| Coming back within 30 seconds | Nothing changes | "Starting…" until 30 seconds have passed since it stopped |
 | Screen | Turns off as usual | Stays on while the proxy is active |
 | Battery optimization warning | Shown when needed | Does not exist. A notice about keeping the app open takes its place |
 | Traffic numbers | "654 MB" | "653.7 MB", in Apple's format |

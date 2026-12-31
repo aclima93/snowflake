@@ -61,7 +61,7 @@ These would apply to an app written entirely in Swift too.
 | Limit | Effect here | Status |
 |---|---|---|
 | IPtProxy 5.9.0 returns from `start()` before the proxy has started, on its own thread | Calling `stop()` in the first moments can crash the app, or do nothing and leave the proxy running. The window is very short. Android uses the same library | Confirmed in the library's code, crash seen in the iOS simulator |
-| Snowflake counts its free places in one place for all starts, up to 2.15.5 | Work left from before a stop, which can take about 85 seconds to end, can crash the app after the next start. The Apple apps wait 90 seconds before they start it again, and Android 30. [Known bug](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/issues/40590), also reported for the Android app | Confirmed in the library's code. Probably seen once on an iPad |
+| Snowflake counts its free places in one place for all starts, up to 2.15.5 | Work left from before a stop, which can take about 85 seconds to end, can crash the app after the next start. The apps wait 30 seconds before they start it again, which can't rule it out. [Known bug](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/issues/40590), also reported for the Android app | Confirmed in the library's code. Probably seen once on an iPad |
 
 ## Not a limit: IPtProxy on macOS
 

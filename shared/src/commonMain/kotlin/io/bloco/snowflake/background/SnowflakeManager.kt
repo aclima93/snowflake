@@ -31,8 +31,6 @@ class SnowflakeManager(
     private val storeStatsInstant: suspend (StatsInstant) -> Unit,
     private val storeClientConnection: suspend () -> Unit,
     private val timeSource: TimeSource.WithComparableMarks = TimeSource.Monotonic,
-    // Lets work that the library left from before a stop end first. It could crash the app after the next start
-    private val restartCooldown: Duration = 30.seconds,
 ) {
     private val _state = MutableStateFlow<State>(State.Stopped)
     val state get() = _state.asStateFlow()
@@ -86,7 +84,7 @@ class SnowflakeManager(
 
     private fun remainingCooldown(): Duration {
         val elapsed = lastGoStop?.elapsedNow() ?: return Duration.ZERO
-        return (restartCooldown - elapsed).coerceAtLeast(Duration.ZERO)
+        return (RESTART_COOLDOWN - elapsed).coerceAtLeast(Duration.ZERO)
     }
 
     // Losing a number is better than closing the app, which an error outside of here would do
@@ -189,5 +187,8 @@ class SnowflakeManager(
 
     companion object {
         private const val TAG = "SnowflakeManager"
+
+        // Avoid a potential snowflake library issue with quick start/stops
+        private val RESTART_COOLDOWN = 30.seconds
     }
 }
