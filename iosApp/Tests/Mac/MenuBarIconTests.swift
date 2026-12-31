@@ -10,6 +10,7 @@ extension AppModelTests {
         let view = NSHostingView(rootView: MenuBarIcon(model: model))
         view.frame.size = view.fittingSize
         let off = view.image
+        #expect(view.frame.size == CGSize(width: 18, height: 18))
 
         model.setEnabled(true)
         try await wait { view.image != off }
