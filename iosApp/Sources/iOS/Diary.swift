@@ -33,7 +33,6 @@ enum Diary {
                 let state = "\(home.snowflakeState)"
                 if state != last { Diary.note("proxy \(state)") }
                 last = state
-                return true
             }
         }
     }

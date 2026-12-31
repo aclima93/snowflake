@@ -70,7 +70,7 @@ private struct WidgetSample: View {
 
     init(_ family: WidgetFamily, _ status: WidgetState.Status, hasSwitch: Bool = false) {
         self.family = family
-        state = WidgetState(status: status, stats: Self.stats, day: Self.now)
+        state = WidgetState(status: status, stats: Self.stats, day: WidgetState.day(of: Self.now))
         self.hasSwitch = hasSwitch
     }
 

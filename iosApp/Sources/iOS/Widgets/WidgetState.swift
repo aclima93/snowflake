@@ -1,8 +1,9 @@
 import Foundation
 
-// What widgets show. The settings and statistics come from the app's own files
-struct WidgetState: Equatable {
-    enum Status: Equatable {
+// What widgets show. The app saves it when something changes, because its own files need the shared Kotlin code, which
+// takes too much of the memory that iOS gives widgets
+struct WidgetState: Codable, Equatable {
+    enum Status: Codable, Equatable {
         case disabled
         // Enabled, but only runs again when iOS or the settings allow it
         case waiting
@@ -11,16 +12,20 @@ struct WidgetState: Equatable {
         case running(ProxyActivity)
     }
 
-    struct Stats: Equatable {
+    struct Stats: Codable, Equatable {
         var connections: Int64 = 0
         var inboundBytes: Int64 = 0
         var outboundBytes: Int64 = 0
     }
 
+    private static let key = "widgetState"
+
+    static let initial = WidgetState(status: .disabled, stats: Stats(), day: "")
+
     var status: Status
     var stats: Stats
-    // When the statistics are from
-    var day: Date
+    // When the statistics are from, as in "2026-12-31". A Date could be another day after changing the time zone
+    var day: String
 
     var isEnabled: Bool { status != .disabled }
 
@@ -28,52 +33,28 @@ struct WidgetState: Equatable {
         if case .running = status { true } else { false }
     }
 
+    // Nil if the app never saved it, or before someone unlocks the device for the first time
+    static func load(from defaults: UserDefaults = SharedStorage.defaults) -> WidgetState? {
+        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(WidgetState.self, from: $0) }
+    }
+
+    static func day(of date: Date, in timeZone: TimeZone = .current) -> String {
+        date.formatted(Date.ISO8601FormatStyle(timeZone: timeZone).year().month().day())
+    }
+
+    func save(to defaults: UserDefaults = SharedStorage.defaults) {
+        defaults.set(try? JSONEncoder().encode(self), forKey: Self.key)
+    }
+
     // A new day starts from zero, even if the app hasn't run since
     func stats(on date: Date) -> Stats {
-        Calendar.current.isDate(date, inSameDayAs: day) ? stats : Stats()
+        Self.day(of: date) == day ? stats : Stats()
     }
 }
 
-extension WidgetState {
-    static let initial = WidgetState(status: .disabled, stats: Stats(), day: .distantPast)
-
-    init(settings: SavedData.Settings, stats: Stats, activity: ProxyActivity?, day: Date = .now) {
-        status = if !settings.isEnabled {
-            .disabled
-        } else if let activity {
-            .running(activity)
-        } else {
-            settings.runsInBackground ? .waiting : .needsOpenApp
-        }
-        self.stats = stats
-        self.day = day
-    }
-
-    // Nil if the files can't be read, as before someone unlocks the device for the first time
-    static func load(
-        from savedData: SavedData = SavedData(directory: SharedStorage.dataDirectory),
-        defaults: UserDefaults = SharedStorage.defaults
-    ) -> WidgetState? {
-        let day = Date.now
-        guard let settings = try? savedData.settings(), let stats = try? savedData.stats(on: day) else { return nil }
-        return WidgetState(settings: settings, stats: stats, activity: .load(from: defaults), day: day)
-    }
-}
-
-// What the proxy is doing while it runs. Only the app knows, and it isn't in its files, so it tells the widgets
+// What the proxy is doing while it runs
 enum ProxyActivity: Codable, Equatable {
     case starting
     case looking
     case helping(Int)
-
-    private static let key = "proxyActivity"
-
-    static func load(from defaults: UserDefaults = SharedStorage.defaults) -> ProxyActivity? {
-        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(ProxyActivity.self, from: $0) }
-    }
-
-    // Nil when it stops
-    static func save(_ activity: ProxyActivity?, to defaults: UserDefaults = SharedStorage.defaults) {
-        defaults.set(activity.flatMap { try? JSONEncoder().encode($0) }, forKey: key)
-    }
 }

@@ -45,9 +45,7 @@ enum BackgroundPermission {
 extension Dependencies {
     static let shared = Dependencies(
         snowflakeProxy: AppleSnowflakeProxy(),
-        backgroundScheduler: AppleBackgroundScheduler(),
-        dataDirectory: SharedStorage.dataDirectory,
-        hasWidgets: true
+        backgroundScheduler: AppleBackgroundScheduler()
     )
 }
 
