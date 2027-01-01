@@ -12,8 +12,8 @@ Only do step 4 if the check passes.
 
 ## Check the download
 
-With [GitHub's command line tool](https://cli.github.com), this confirms that GitHub built the file from the code in this
-repository:
+With [GitHub's command line tool](https://cli.github.com), this confirms that the file came from this repository's release
+workflow, and from which version of the code. The workflow runs on a maintainer's Mac:
 
 ```sh
 gh attestation verify Snowflake.dmg -R REPOSITORY

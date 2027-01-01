@@ -24,7 +24,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 15 | Use `swift-snapshot-testing` for iOS snapshots | The owner asked for few dependencies, community support and recent updates. It is the usual choice for Swift, was released in October 2026, and the part we use depends only on Apple frameworks | Xcode still downloads two packages that other parts of it need, and snapshots must be compared on the same simulator |
 | 16 | Snapshot test the Android app too, with Google's Compose tool | A small change that also shows whether moving code alters the Android screens | The tool is in alpha, so its setup may change |
 | 17 | Snapshot more than one iOS version: 18 (our minimum), 26 and 27 | Finds screens that break on versions we support | Three sets of images. Free CI machines with Xcode 26 have no iOS 18, and iOS 27 needs a second scarce machine, so those two run only on the Mac and can't block a pull request automatically |
-| 18 | Use Xcode only from the command line, on the owner's Mac too. No self-hosted GitHub runner | The same commands work in CI and on the Mac, and no pull request can run code on it. Settles open question I | Tests on the Mac run only when someone starts them |
+| 18 | Use Xcode only from the command line, on the owner's Mac too. No self-hosted GitHub runner, except for the one in decision 100 | The same commands work in CI and on the Mac, and no pull request can run code on it. Settles open question I | Tests on the Mac run only when someone starts them |
 | 19 | Write Swift tests with Swift Testing, not XCTest | Apple's newer framework, and it comes with Xcode, so there is no new dependency | Fewer examples and tools than XCTest has |
 | 20 | Don't tell Compose that the shared models are stable, unless a screen turns out to be slow | No extra configuration for a problem nobody has seen | Some Android screens may redraw more often, and we have not measured it |
 | 21 | Take iOS snapshots on real iPhone and iPad simulators | The iPad layout is the real one, not an iPhone drawing at iPad size | CI has to start two simulators, and the images only match those models |
@@ -106,6 +106,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 97 | The privacy file gives "checks for free space" (E174.1) as the reason for a function that SQLite uses to find the type of disk | Apple's list has no reason for that, and apps without one can be refused | Not exactly what happens. Apple may ask |
 | 98 | Traffic counts 1000 bytes in a KB, on every platform | Snowflake divides by 1000, and the app multiplied by 1024, so it showed 2.4% too much | Days saved before keep the old numbers |
 | 99 | On iOS and macOS, the app downloads the list of STUN servers before the proxy starts, when it is older than two days, and not when the app opens | Contacting the Tor Project can be a risk for people who never turn Snowflake on. It also works on a Mac that never sleeps | The proxy can start up to 5 seconds later. Android still downloads it when the app opens |
+| 100 | macOS releases are built on the owner's Mac, by a GitHub runner that exists for one job | GitHub's Macs are rarely free. Only an administrator can create the runner, and it refuses every other job | The attestation says less about the Mac that built the file. Releases need that Mac |
 
 ## Open
 

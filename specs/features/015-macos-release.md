@@ -12,7 +12,7 @@ repository built.
 | | What it proves | Who checks it | Cost |
 |---|---|---|---|
 | Hash (SHA-256) | The download is the file on the release page | People, by hand | None. GitHub [shows it](https://github.blog/changelog/2025-06-03-releases-now-expose-digests-for-release-assets/) for every file in a release |
-| [Attestation](https://docs.github.com/en/actions/concepts/security/artifact-attestations) | GitHub Actions built the file, from a known commit of this repository | People, with one `gh` command | None for public repositories |
+| [Attestation](https://docs.github.com/en/actions/concepts/security/artifact-attestations) | This repository's workflow made the file, from a known commit | People, with one `gh` command | None for public repositories |
 | [Developer ID and notarization](https://developer.apple.com/support/developer-id) | Apple knows the developer and found no known malware | macOS, by itself | A paid [Apple Developer Program](https://developer.apple.com/programs/) membership |
 
 Only the last one lets people open the app normally. Without it, macOS blocks the first launch. People then have to go to
@@ -39,7 +39,7 @@ Start with what is free, and add Apple's signature once there is a membership. f
 runs fastlane, so the iOS app can use the same pipeline for TestFlight.
 
 1. **A fastlane lane**, `mac dmg`, builds the app and makes the `.dmg`. It does the same on a Mac and in CI.
-2. **A GitHub Actions workflow** that the owner starts by hand, from `main` only. It runs the macOS tests, runs the lane,
+2. **A GitHub Actions workflow** that the owner starts with a script, from `main` only. It runs the macOS tests, runs the lane,
    adds the attestation and creates a **draft** pre-release with the `.dmg`. Nobody sees it until the owner publishes it.
 3. **The release text** explains how to check the file and how to open the app:
 
@@ -53,11 +53,40 @@ runs fastlane, so the iOS app can use the same pipeline for TestFlight.
 4. **[Immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)**,
    a setting of the repository. After publishing, nobody can replace the file or move its tag.
 
-The attestation proves that GitHub built the file, but not with which tools. So the workflow uses a fixed version of XcodeGen
-and checks its hash. GitHub actions follow their major version, such as `v6`, and Xcode is the one that GitHub's Mac has.
+The attestation proves which workflow made the file and from which commit, but not with which tools. So the workflow uses a
+fixed version of XcodeGen and checks its hash. GitHub actions follow their major version, such as `v6`, and Xcode is the one
+on the Mac.
 
 Only the job that creates the release gets permission to write to the repository. The job that builds and tests can only
 read it.
+
+## Building on the owner's Mac
+
+GitHub's Macs are rarely free, so `scripts/release-macos.sh` builds on the Mac where it runs. GitHub
+[warns against](https://docs.github.com/en/actions/reference/security/secure-use) its runners on people's own machines in
+public repositories, because a pull request could run code on them. So there is no runner waiting for jobs:
+
+1. The script creates a runner for one job. GitHub only lets administrators do that.
+2. Its only label is a new random name, so no other workflow can ask for it. People can read the name once our job uses it,
+   and by then the runner is taken.
+3. Before the job starts, a script outside the repository checks the repository, the event, the workflow, the commit and who
+   started it. Anything else is refused.
+4. Afterwards, the runner, its folder and everything the job downloaded are removed.
+
+| | GitHub's Mac | The owner's Mac |
+|---|---|---|
+| Starts | When one is free, often after hours | At once |
+| Clean | A new one for each job | The same Mac as always. Gradle, Kotlin and Ruby start with empty caches, but Xcode keeps its own |
+| What the attestation says | GitHub built the file on its own machine | This repository's workflow made the file. People also have to trust that Mac |
+| Other jobs | Any | Only this one. The tests of pull requests still run on GitHub |
+
+The job runs as the owner's user, like any build they start themselves, so it can read their files. It only runs code that is
+already in `main`. Another user or a virtual machine would separate them better, with more to set up.
+
+The attestation itself is made on GitHub's Linux machine, so it shows "github-hosted", although the file came from the
+owner's Mac. The release text says so.
+
+The workflow can still be started by hand on one of GitHub's Macs.
 
 ## Later, with an Apple membership
 
@@ -103,12 +132,13 @@ The Mac App Store, the TestFlight lane itself, updates from inside the app, Inte
   items. This has to be tried.
 - Certificates and keys in GitHub are valuable. They would go in a separate environment that needs the owner's approval
   for every use, and never be available to pull requests.
-- GitHub's macOS machines are scarce, so a release can take hours to start.
+- Malware on the owner's Mac could get into a release, and the attestation wouldn't show it.
 
 ## Acceptance criteria
 
 1. `bundle exec fastlane mac dmg` makes the `.dmg` on a Mac, and the workflow runs the same lane.
-2. The workflow only runs when the owner starts it, and creates a draft release.
+2. The workflow only runs when someone starts it, and creates a draft release. The owner's Mac only accepts it from the
+   owner.
 3. `gh attestation verify` accepts the published `.dmg`, and rejects it after changing one byte.
 4. The hash on the release page is the hash of the downloaded file.
 5. On another Mac, or another account, the app opens from the downloaded `.dmg` by following the release text.

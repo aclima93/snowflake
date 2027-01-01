@@ -111,6 +111,8 @@ These scripts build an app and open it. Each explains its options with `--help`,
 | `bash scripts/ios.sh` | The iOS app, in a simulator |
 | `bash scripts/macos.sh` | The macOS app |
 
+`bash scripts/release-macos.sh` makes a macOS release. See [the iOS and macOS README](iosApp/README.md).
+
 All need JDK 25 and the Android SDK. If the SDK isn't where Android Studio puts it, set its path in `ANDROID_HOME` or in
 `local.properties`. The iOS and macOS apps also need an Apple silicon Mac with Xcode and
 [XcodeGen](https://github.com/yonaskolb/XcodeGen).

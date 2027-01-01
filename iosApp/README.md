@@ -140,7 +140,7 @@ bundle install
 bundle exec fastlane mac dmg
 ```
 
-To publish one, change `MARKETING_VERSION` of `SnowflakeMac` in `project.yml` and merge it. Then start the
-"macOS release" workflow in GitHub's Actions tab. It tests the app, makes the `.dmg` and creates a draft release, which
-stays hidden until someone publishes it. The [spec](../specs/features/015-macos-release.md) explains how people can check
+To publish one, change `MARKETING_VERSION` of `SnowflakeMac` in `project.yml` and merge it. Then an administrator of the
+repository runs `bash scripts/release-macos.sh` on a Mac. It tests the app from `main`, makes the `.dmg` and creates a draft
+release, which stays hidden until someone publishes it. The [spec](../specs/features/015-macos-release.md) explains how people can check
 the file.
