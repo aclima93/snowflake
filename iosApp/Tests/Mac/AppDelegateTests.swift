@@ -44,6 +44,40 @@ extension AppModelTests {
         delegate.window?.close()
     }
 
+    @Test func menusOpenScreensInTheWindow() {
+        let delegate = AppDelegate()
+        delegate.model = makeModel()
+        let arguments = setShowsInDock(true)
+        defer { UserDefaults.standard.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain) }
+
+        let actions = [
+            ("about", delegate.openAbout), ("stats", delegate.openStats), ("settings", delegate.openSettings)
+        ]
+        for (screen, open) in actions {
+            open()
+            #expect(delegate.window?.isVisible == true)
+            #expect(delegate.model.sheet?.id == screen)
+        }
+
+        // The window opens again with the home screen
+        delegate.window?.close()
+        #expect(delegate.model.sheet == nil)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func theProxyMenuSaysWhatItWillDo() async throws {
+        let model = makeModel()
+        try await wait { model.home.value.config != nil }
+        #expect(String(localized: model.switchTitle) == "Turn On Snowflake")
+
+        model.toggle()
+        try await wait { model.isEnabled }
+        #expect(String(localized: model.switchTitle) == "Turn Off Snowflake")
+
+        model.toggle()
+        try await wait { !model.isEnabled }
+    }
+
     // Only in memory, because the app may be open on this Mac and would follow a saved change. Returns what was there
     @discardableResult
     private func setShowsInDock(_ shows: Bool) -> [String: Any] {

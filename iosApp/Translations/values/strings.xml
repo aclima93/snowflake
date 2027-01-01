@@ -30,6 +30,12 @@
     <string name="menu_open">Open Snowflake</string>
     <string name="menu_show_in_dock">Show in Dock</string>
     <string name="menu_quit">Quit Snowflake</string>
+    <string name="menu_about">About Snowflake</string>
+    <string name="menu_settings">Settings…</string>
+    <!-- The title of a menu with the next two -->
+    <string name="menu_proxy">Proxy</string>
+    <string name="menu_turn_on">Turn On Snowflake</string>
+    <string name="menu_turn_off">Turn Off Snowflake</string>
 
     <!-- Widgets. The first two are for when Snowflake is on but not running: until iOS runs it, or until the app opens -->
     <string name="widget_waiting">Waiting to run</string>

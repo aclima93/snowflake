@@ -48,6 +48,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Task { await lifecycle?.refreshStunServers() }
     }
 
+    func openAbout() {
+        showWindow()
+        model.open(.about)
+    }
+
+    func openStats() {
+        showWindow()
+        model.open(.stats(model.makeStats()))
+    }
+
+    func openSettings() {
+        showWindow()
+        model.open(.settings(model.makeSettings()))
+    }
+
     private func makeWindow() -> NSWindow {
         let window = NSWindow.main(showing: RootView(model: model))
         window.delegate = self
@@ -73,6 +88,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 extension AppDelegate: NSWindowDelegate {
     func windowWillClose(_: Notification) {
         window = nil
+        model.closeSheet()
         updateDockIcon()
     }
 }

@@ -26,6 +26,44 @@ struct SnowflakeApp: App {
         } label: {
             MenuBarIcon(model: Self.isTesting ? nil : .shared)
         }
+        .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button(.menuAbout, action: delegate.openAbout)
+            }
+            CommandGroup(replacing: .appSettings) {
+                Button(.menuSettings, action: delegate.openSettings)
+                    .keyboardShortcut(",")
+            }
+            CommandGroup(replacing: .toolbar) {
+                Button(.stats, action: delegate.openStats)
+            }
+            // Instead of "Snowflake Help", because the app has no help book
+            CommandGroup(replacing: .help) {
+                Button(.about, action: delegate.openAbout)
+            }
+            CommandMenu(Text(.menuProxy)) {
+                if !Self.isTesting {
+                    ProxyButton()
+                }
+            }
+        }
+    }
+}
+
+// For the menu that turns Snowflake on and off
+extension AppModel {
+    var switchTitle: LocalizedStringResource { isEnabled ? .menuTurnOff : .menuTurnOn }
+
+    func toggle() {
+        setEnabled(!isEnabled)
+    }
+}
+
+private struct ProxyButton: View {
+    @State private var model = AppModel.shared
+
+    var body: some View {
+        Button(model.switchTitle, action: model.toggle)
     }
 }
 
