@@ -102,6 +102,8 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 93 | On a Mac, "About Snowflake" and "Settings…" in the menus open the app's own screens | Same as the buttons in the window. macOS's own about panel has no questions and answers | The settings open over the main window, not in a window of their own as in most Mac apps |
 | 94 | A "Proxy" menu turns Snowflake on and off. Its text says what will happen, such as "Turn On Snowflake". The Dock icon only brings the window to the front | One clear job for each: the Dock for the window, the menus for the proxy | The menu bar icon keeps its check mark, so there are two styles |
 | 95 | The View menu has "Statistics" and the Help menu has "About" | macOS always shows both menus. View only had "Enter Full Screen", and Help had "Snowflake Help", but the app has no help book | Two ways to open the about screen |
+| 96 | The iOS app tells Apple that it collects no data and tracks nobody | It sends nothing to us. People who connect through the proxy are not our users, and nothing about them is saved | To be checked again if the app ever sends error reports |
+| 97 | The privacy file gives "checks for free space" (E174.1) as the reason for a function that SQLite uses to find the type of disk | Apple's list has no reason for that, and apps without one can be refused | Not exactly what happens. Apple may ask |
 
 ## Open
 

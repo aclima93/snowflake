@@ -5,6 +5,11 @@ on:
             - main
     pull_request:
 
+# A new commit in a pull request cancels the checks of the one before
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+    cancel-in-progress: true
+
 jobs:
     android-lint:
         name: Android Lint
@@ -19,7 +24,7 @@ jobs:
                     distribution: 'temurin'
 
             -   name: Gradle cache
-                uses: gradle/actions/setup-gradle@v3
+                uses: gradle/actions/setup-gradle@v5
 
             -   name: Run Lint
                 run: ./gradlew lint
@@ -37,7 +42,7 @@ jobs:
                     distribution: 'temurin'
 
             -   name: Gradle cache
-                uses: gradle/actions/setup-gradle@v3
+                uses: gradle/actions/setup-gradle@v5
 
             -   name: Run Lint
                 run: ./gradlew ktlintCheck

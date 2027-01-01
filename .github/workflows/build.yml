@@ -5,6 +5,11 @@ on:
             - main
     pull_request:
 
+# A new commit in a pull request cancels the checks of the one before
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+    cancel-in-progress: true
+
 permissions:
     contents: read
 
@@ -22,7 +27,7 @@ jobs:
                     distribution: 'temurin'
 
             -   name: Gradle cache
-                uses: gradle/actions/setup-gradle@v3
+                uses: gradle/actions/setup-gradle@v5
 
             -   name: Test and build shared module and app
                 run: ./gradlew :shared:testAndroidHostTest :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
@@ -57,7 +62,7 @@ jobs:
                     distribution: 'temurin'
 
             -   name: Gradle cache
-                uses: gradle/actions/setup-gradle@v3
+                uses: gradle/actions/setup-gradle@v5
 
             -   name: Test shared module on macOS and iOS
                 run: ./gradlew :shared:macosArm64Test :shared:iosSimulatorArm64Test
@@ -94,6 +99,18 @@ jobs:
                         -project Snowflake.xcodeproj \
                         -scheme SnowflakeMac \
                         -destination 'platform=macOS,arch=arm64'
+
+            # What people get is not what the simulator runs. Only on main, because it is slow
+            -   name: Build the iOS app for real devices
+                if: github.ref == 'refs/heads/main'
+                working-directory: iosApp
+                run: |
+                    xcodebuild build \
+                        -project Snowflake.xcodeproj \
+                        -scheme Snowflake \
+                        -configuration Release \
+                        -destination 'generic/platform=iOS' \
+                        CODE_SIGNING_ALLOWED=NO
 
             -   name: Upload iOS and macOS snapshots
                 if: failure() && (steps.ios-tests.outcome == 'failure' || steps.macos-tests.outcome == 'failure')

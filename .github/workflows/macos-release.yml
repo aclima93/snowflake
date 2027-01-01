@@ -39,8 +39,14 @@ jobs:
             -   name: Install XcodeGen and fastlane
                 env:
                     BUNDLE_FROZEN: true
+                    XCODEGEN_VERSION: 2.49.1
+                    XCODEGEN_SHA256: 85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b
                 run: |
-                    brew install xcodegen
+                    curl --fail --silent --show-error --location --output "$RUNNER_TEMP/xcodegen.zip" \
+                        "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+                    echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 --check
+                    unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+                    echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
                     bundle install
 
             -   name: Test
