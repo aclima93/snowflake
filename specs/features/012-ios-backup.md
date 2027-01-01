@@ -1,6 +1,6 @@
 # 012: Backups on iOS
 
-**Status:** in development. The owner settled its decision (51)
+**Status:** done. The owner settled its decision (51)
 
 ## Purpose
 

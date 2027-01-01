@@ -1,6 +1,6 @@
 # 005: Proxy control
 
-**Status:** proposed. The owner settled its decisions before the code, so merging the pull request approves both
+**Status:** done
 
 ## Purpose
 

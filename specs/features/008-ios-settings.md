@@ -1,6 +1,6 @@
 # 008: iOS settings screen
 
-**Status:** in development. The owner settled its decisions (38 to 41). Settings is the first part of feature 8. The statistics and about
+**Status:** done. The owner settled its decisions (38 to 41). Settings is the first part of feature 8. The statistics and about
 screens get their own specs
 
 ## Purpose

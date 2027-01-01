@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
         setLauncher(DefaultLauncher)
 
         setContent {
-            val viewModel = viewModel { dependencies.mainViewModel }
+            val viewModel = viewModel { dependencies.mainViewModel() }
             val state by viewModel.state.collectAsStateWithLifecycle()
             val navController = rememberNavController()
             val snackbarHostState = remember { SnackbarHostState() }
