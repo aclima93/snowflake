@@ -47,6 +47,32 @@ explain the plan, the decisions and what each system can't do.
 
 These come from the tests, so they always show the current app.
 
+### iOS widgets
+
+One widget shows if Snowflake is running and what it did today, on the Home Screen and the Lock Screen. The other also
+has a switch.
+
+<img src="iosApp/Tests/__Snapshots__/ScreenSnapshots/widgets.iOS26-iPhone-light.png" height="500" alt="Widgets that show the state and today's connections, in every size"/>&nbsp;&nbsp;<img src="iosApp/Tests/__Snapshots__/ScreenSnapshots/switchWidget.iOS26-iPhone-light.png" height="500" alt="Widgets with a switch, in small and medium"/>
+
+### Quick buttons
+
+They turn Snowflake on and off without looking for the app. On iOS, turning it on also opens the app.
+
+| | Off | On |
+|---|---|---|
+| **Android**, in Quick Settings | <img src="assets/quick_android_off.png" height="70" alt="Android tile while Snowflake is off"/> | <img src="assets/quick_android_on.png" height="70" alt="Android tile while Snowflake is on"/> |
+| **iOS**, in Control Center, on the Lock Screen or on the Action button | <img src="assets/quick_ios_off.png" height="70" alt="iOS button while Snowflake is off"/> | <img src="assets/quick_ios_on.png" height="70" alt="iOS button while Snowflake is on"/> |
+
+### Mac menu bar
+
+The icon stays in the menu bar while the app is open, even without a window. Its menu turns Snowflake on and off.
+
+| Icon | Meaning |
+|---|---|
+| <img src="iosApp/Tests/Mac/__Snapshots__/MacSnapshots/menuBarIcons.on.png" height="40" alt="A snowflake"/> | Snowflake is on |
+| <img src="iosApp/Tests/Mac/__Snapshots__/MacSnapshots/menuBarIcons.waiting.png" height="40" alt="Half a snowflake and an hourglass"/> | Snowflake is on, but waiting for something, such as an internet connection or a charger |
+| <img src="iosApp/Tests/Mac/__Snapshots__/MacSnapshots/menuBarIcons.off.png" height="40" alt="A snowflake with a line across it"/> | Snowflake is off |
+
 ## What’s Snowflake?
 
 Snowflake allows people to connect to the Tor network in places where Tor is blocked by routing
