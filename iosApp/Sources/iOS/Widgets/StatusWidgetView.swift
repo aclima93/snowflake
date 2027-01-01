@@ -15,7 +15,7 @@ struct StatusWidgetView: View {
         case .accessoryCircular: circular
         case .accessoryRectangular: rectangular
         case .systemMedium: medium
-        default: if hasSwitch { smallWithSwitch } else { small }
+        default: small
         }
     }
 
@@ -29,33 +29,10 @@ struct StatusWidgetView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var smallWithSwitch: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            title
-            toggle
-            Spacer(minLength: 0)
-            // What it is doing can need two lines, and then there is no space for both
-            ViewThatFits {
-                VStack(alignment: .leading, spacing: 2) {
-                    activity.lineLimit(1)
-                    connectionsToday
-                        .font(.app(13, relativeTo: .footnote))
-                        .foregroundStyle(Theme.text)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                        .frame(idealWidth: 0, maxWidth: .infinity, alignment: .leading)
-                }
-                activity
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
     private var medium: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
                 title
-                if hasSwitch { toggle }
                 activity
                 Spacer(minLength: 0)
             }
@@ -103,10 +80,13 @@ struct StatusWidgetView: View {
     }
 
     @ViewBuilder private var title: some View {
-        icon
-            .font(.title2)
-            .foregroundStyle(Theme.primary)
-            .widgetAccentable()
+        HStack {
+            icon
+                .font(.title2)
+                .foregroundStyle(Theme.primary)
+                .widgetAccentable()
+            if hasSwitch { toggle }
+        }
         Text(state.isEnabled ? .enabled : .disabled)
             .font(.app(17, relativeTo: .headline, weight: .semibold))
             .foregroundStyle(Theme.primary)

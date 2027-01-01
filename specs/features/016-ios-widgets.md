@@ -11,7 +11,7 @@ Screen.
 ## Scope
 
 - One widget in four sizes: small and medium for the Home Screen, round and rectangular for the Lock Screen.
-- Another with a switch below "Enabled" or "Disabled", in small and medium.
+- Another with a switch right after the icon, in small and medium. Everything else is the same.
 - Turning Snowflake on with the switch also opens the app, so the proxy starts at once. Turning it off doesn't.
 - It shows if Snowflake is on, what it is doing and today's connections. The medium one adds today's traffic.
 - The icon is the app's snowflake, with a slash across it while Snowflake is off, as in the Mac's menu bar. It is

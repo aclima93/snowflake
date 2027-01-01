@@ -48,6 +48,34 @@ struct MacSnapshots {
         assertWindow(window, named: "\(colorScheme)", testName: testName)
     }
 
+    // The README shows them too
+    @Test func menuBarIcons() throws {
+        let icons = [("on", NSImage(resource: .menuBarOn)), ("off", NSImage(resource: .menuBarOff)),
+                     ("waiting", .menuBarWaiting)]
+        for (name, icon) in icons {
+            assertSnapshot(of: try enlarged(icon), as: .almostSameImage, named: name)
+        }
+    }
+
+    // Always the same number of pixels, on any screen
+    private func enlarged(_ icon: NSImage) throws -> NSImage {
+        let size = CGSize(width: 128, height: 128)
+        let bitmap = try #require(NSBitmapImageRep(
+            bitmapDataPlanes: nil, pixelsWide: 128, pixelsHigh: 128, bitsPerSample: 8, samplesPerPixel: 4,
+            hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
+        ))
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
+        let bounds = CGRect(origin: .zero, size: size)
+        NSColor.white.setFill()
+        NSBezierPath(roundedRect: bounds, xRadius: 24, yRadius: 24).fill()
+        icon.draw(in: bounds.insetBy(dx: 20, dy: 20))
+        NSGraphicsContext.restoreGraphicsState()
+        let image = NSImage(size: size)
+        image.addRepresentation(bitmap)
+        return image
+    }
+
     private func assertSheet(_ screen: some View, colorScheme: ColorScheme, testName: String = #function) {
         use(colorScheme)
         let window = NSWindow(contentViewController: NSHostingController(rootView: fixedLocale(screen.sheetSize())))
