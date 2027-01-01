@@ -1,6 +1,6 @@
 # 008: iOS about screen
 
-**Status:** decided. This is the last part of feature 8, after
+**Status:** done. This is the last part of feature 8, after
 [settings](008-ios-settings.md) and [statistics](008-ios-statistics.md)
 
 ## Purpose

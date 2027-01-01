@@ -1,7 +1,6 @@
 # 006: View models
 
-**Status:** approved. All view models are shared. SwiftUI will use them as decision 27 in
-[decisions.md](../decisions.md) says, from feature 7
+**Status:** done. SwiftUI uses them as decision 27 in [decisions.md](../decisions.md) says
 
 ## Purpose
 

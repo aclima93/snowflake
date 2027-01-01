@@ -26,12 +26,15 @@ struct TranslationTests {
         }
     }
 
-    @Test func pluralsFollowTheLanguage() {
-        #expect(help(1, in: "ro") == "Ajută doar o persoană")
-        #expect(help(3, in: "ro") == "Ajută 3 persoane în același timp")
-        #expect(help(20, in: "ro") == "Ajută 20 de persoane în același timp")
-        #expect(help(1, in: "pt") == "Ajudar 1 pessoa ao mesmo tempo")
-        #expect(help(5, in: "pt") == "Ajudar 5 pessoas ao mesmo tempo")
+    // Compares with the translation itself, so that a better one doesn't fail
+    @Test(arguments: [
+        ("ro", 1, "one"), ("ro", 3, "few"), ("ro", 20, "other"), ("pt", 1, "one"), ("pt", 5, "other")
+    ])
+    func pluralsFollowTheLanguage(language: String, count: Int, form: String) throws {
+        let forms = try pluralForms(of: "settings_capacity_specific", in: language)
+        #expect(Set(forms.values).count > 1)
+        let translation = try #require(forms[form])
+        #expect(help(count, in: language) == translation.replacing(/%(1\$)?lld/, with: "\(count)"))
     }
 
     private func help(_ count: Int, in language: String) -> String {
@@ -40,15 +43,25 @@ struct TranslationTests {
         return String(localized: text)
     }
 
+    private func pluralForms(of name: String, in language: String) throws -> [String: String] {
+        let content = try content(of: "stringsdict", in: language)
+        let text = try #require(content[name] as? [String: Any])
+        return try #require(text.values.compactMap { $0 as? [String: String] }.first)
+    }
+
+    private func content(of file: String, in language: String) throws -> [String: Any] {
+        let url = try #require(Bundle.main.url(
+            forResource: "Localizable", withExtension: file, subdirectory: nil, localization: language
+        ))
+        let content = try PropertyListSerialization.propertyList(from: Data(contentsOf: url), format: nil)
+        return try #require(content as? [String: Any])
+    }
+
     // Each text with all its plural forms
     private func texts(in language: String) throws -> [String: [String]] {
         var texts: [String: [String]] = [:]
         for file in ["strings", "stringsdict"] {
-            let url = try #require(Bundle.main.url(
-                forResource: "Localizable", withExtension: file, subdirectory: nil, localization: language
-            ))
-            let content = try PropertyListSerialization.propertyList(from: Data(contentsOf: url), format: nil)
-            for (name, value) in try #require(content as? [String: Any]) {
+            for (name, value) in try content(of: file, in: language) {
                 texts[name] = (value as? String).map { [$0] } ?? pluralForms(value)
             }
         }

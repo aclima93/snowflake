@@ -1,6 +1,6 @@
 # 020: Say what Snowflake is waiting for
 
-**Status:** ready for code. The owner made the decisions below
+**Status:** done. The owner made the decisions below
 
 ## Purpose
 

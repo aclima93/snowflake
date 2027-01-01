@@ -1,6 +1,6 @@
 # 014: Accessibility
 
-**Status:** in development. Each platform has its own pull request
+**Status:** done
 
 ## Purpose
 

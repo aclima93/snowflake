@@ -120,13 +120,12 @@ class Dependencies(
 
     // View Models
 
-    val mainViewModel by lazy {
+    fun mainViewModel() =
         MainViewModel(
             getSnowflakeState = snowflakeManager::state,
             getWaitingReason = getWaitingReason::invoke,
             getAppConfig = appDataStore::appConfig,
         )
-    }
 
     fun homeViewModel() =
         HomeViewModel(

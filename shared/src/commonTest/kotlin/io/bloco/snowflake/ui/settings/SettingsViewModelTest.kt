@@ -3,15 +3,19 @@ package io.bloco.snowflake.ui.settings
 import io.bloco.snowflake.models.AppConfig
 import io.bloco.snowflake.models.Capacity
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.time.Duration.Companion.milliseconds
 
 class SettingsViewModelTest {
     private val config =
@@ -51,4 +55,29 @@ class SettingsViewModelTest {
             viewModel.state.value,
         )
     }
+
+    @Test
+    fun savesEveryChangeWhenSavingIsSlow() =
+        runTest(UnconfinedTestDispatcher()) {
+            Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+            val saved = mutableListOf<Capacity>()
+            val viewModel =
+                SettingsViewModel(
+                    getAppConfig = { config },
+                    getCapacity = { capacity },
+                    setBackground = {},
+                    setUnmeteredOnly = {},
+                    setChargingOnly = {},
+                    setCapacity = {
+                        delay(100.milliseconds)
+                        saved += it
+                    },
+                )
+
+            val changes = (1L..5L).map { Capacity.Specific(it) }
+            changes.forEach { viewModel.onEvent(SettingsViewModel.Event.CapacityChange(it)) }
+            advanceUntilIdle()
+
+            assertEquals<List<Capacity>>(changes, saved)
+        }
 }

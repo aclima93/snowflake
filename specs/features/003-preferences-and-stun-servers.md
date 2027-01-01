@@ -1,6 +1,6 @@
 # 003: Preferences and STUN servers
 
-**Status:** approved and done on Android. [Proxy control](005-proxy-control.md) connects it on Apple platforms
+**Status:** done
 
 ## Purpose
 

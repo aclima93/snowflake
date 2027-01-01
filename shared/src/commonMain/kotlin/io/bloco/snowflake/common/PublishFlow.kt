@@ -1,11 +1,7 @@
 package io.bloco.snowflake.common
 
-import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 
+// Keeps every event until it is handled, so tryEmit never loses one
 @Suppress("ktlint:standard:function-naming")
-fun <E> PublishFlow() =
-    MutableSharedFlow<E>(
-        extraBufferCapacity = 1,
-        onBufferOverflow = BufferOverflow.SUSPEND,
-    )
+fun <E> PublishFlow() = MutableSharedFlow<E>(extraBufferCapacity = Int.MAX_VALUE)
