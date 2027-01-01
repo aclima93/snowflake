@@ -48,6 +48,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Task { await lifecycle?.refreshStunServers() }
     }
 
+    func openAbout() {
+        showWindow()
+        model.open(.about)
+    }
+
+    func openStats() {
+        showWindow()
+        model.open(.stats(model.makeStats()))
+    }
+
+    func openSettings() {
+        showWindow()
+        model.open(.settings(model.makeSettings()))
+    }
+
+    // macOS adds its own items below
+    func applicationDockMenu(_: NSApplication) -> NSMenu? {
+        let item = NSMenuItem(
+            title: String(localized: model.switchTitle), action: #selector(toggleProxy), keyEquivalent: ""
+        )
+        item.target = self
+        let menu = NSMenu()
+        menu.addItem(item)
+        return menu
+    }
+
+    @objc private func toggleProxy() {
+        model.toggle()
+    }
+
     private func makeWindow() -> NSWindow {
         let window = NSWindow.main(showing: RootView(model: model))
         window.delegate = self
@@ -73,6 +103,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 extension AppDelegate: NSWindowDelegate {
     func windowWillClose(_: Notification) {
         window = nil
+        model.closeSheet()
         updateDockIcon()
     }
 }
@@ -95,6 +126,15 @@ extension NSWindow {
         window.titlebarAppearsTransparent = true
         window.isReleasedWhenClosed = false
         return window
+    }
+}
+
+// For the menus that turn Snowflake on and off
+extension AppModel {
+    var switchTitle: LocalizedStringResource { isEnabled ? .menuTurnOff : .menuTurnOn }
+
+    func toggle() {
+        setEnabled(!isEnabled)
     }
 }
 

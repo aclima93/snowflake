@@ -1,6 +1,6 @@
 # 010: macOS app
 
-**Status:** in development. The owner settled its decisions (57 to 64)
+**Status:** in development. The owner settled its decisions (57 to 64). Waiting for the owner: 93 to 95
 
 ## Purpose
 
@@ -18,6 +18,11 @@ Let people help from a Mac, where the proxy can run for as long as the computer 
 - An icon in the menu bar, with a menu to turn Snowflake on and off, open the window, show the app in the Dock or not,
   and quit. The icon is the snowflake of the iOS icon as a stencil, which macOS draws in white or black to match the
   menu bar. While Snowflake is off, it has a slash across it. Both are generated from Android's icon too (decision 52).
+- While the window is open, the app has the usual menus, which macOS fills and translates, with these items of its own:
+  - **Snowflake:** About Snowflake, and Settings (⌘,). They open the app's own screens.
+  - **View:** Statistics. **Help:** What is Snowflake?, which opens the about screen.
+  - **Proxy:** Turn On Snowflake, or Turn Off Snowflake while it is on.
+- The menu of the Dock icon also turns Snowflake on and off.
 - The Dock icon is the iOS one. It shows only while the window is open, or never if the person turns off "Show in Dock".
 - "Run in the background" opens the app when the person logs in, without its window. On Android it also only makes the
   app start again by itself, and doesn't change what happens when the screen closes.
@@ -56,7 +61,9 @@ Not tried: a real connection, the menu bar icon, opening at login and sleep.
 |---|---|
 | Below "Run in the background" | Open the app when you log in |
 | Home notice | It keeps running when you close this window, and stops while your Mac sleeps. |
-| Menu bar | Open Snowflake · Show in Dock · Quit Snowflake |
+| Menu of the icon | Open Snowflake · Show in Dock · Quit Snowflake |
+| Menus | About Snowflake · Settings… · Proxy |
+| Menus and Dock | Turn On Snowflake · Turn Off Snowflake |
 | Settings, if the login item is turned off in System Settings | Snowflake is off in your Mac’s login items, so it won’t open when you log in |
 
 They go in `iosApp/Translations`, with Portuguese first (decision 48).
@@ -79,9 +86,10 @@ They go in `iosApp/Translations`, with Portuguese first (decision 48).
 3. Closing the window doesn't stop or restart the proxy, with any settings, and removes the Dock icon.
 4. The menu bar icon turns Snowflake on and off and shows which one it is, and the window shows the same state. With "Show in Dock" off, the app
    never shows in the Dock, also after it opens again.
-5. The app is a login item only while Snowflake and "Run in the background" are both on. Opened that way, it shows no window.
-6. The proxy stops when the Mac goes to sleep, and starts again 5 seconds after it wakes up if the settings allow it.
-7. Quitting the app stops the proxy.
-8. The iOS app tests that don't need a device also run on macOS, in CI's existing macOS job. New shared rules have
+5. Every item of the app's menus works, also when another screen is open. The menus and the Dock name what they will do.
+6. The app is a login item only while Snowflake and "Run in the background" are both on. Opened that way, it shows no window.
+7. The proxy stops when the Mac goes to sleep, and starts again 5 seconds after it wakes up if the settings allow it.
+8. Quitting the app stops the proxy.
+9. The iOS app tests that don't need a device also run on macOS, in CI's existing macOS job. New shared rules have
    shared tests.
-9. The four screens have macOS snapshots in light and dark mode, approved by the owner.
+10. The four screens have macOS snapshots in light and dark mode, approved by the owner.

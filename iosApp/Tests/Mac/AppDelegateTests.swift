@@ -44,6 +44,45 @@ extension AppModelTests {
         delegate.window?.close()
     }
 
+    @Test func menusOpenScreensInTheWindow() {
+        let delegate = AppDelegate()
+        delegate.model = makeModel()
+        let arguments = setShowsInDock(true)
+        defer { UserDefaults.standard.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain) }
+
+        let actions = [
+            ("about", delegate.openAbout), ("stats", delegate.openStats), ("settings", delegate.openSettings)
+        ]
+        for (screen, open) in actions {
+            open()
+            #expect(delegate.window?.isVisible == true)
+            #expect(delegate.model.sheet?.id == screen)
+        }
+
+        // The window opens again with the home screen
+        delegate.window?.close()
+        #expect(delegate.model.sheet == nil)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func theDockMenuTurnsSnowflakeOnAndOff() async throws {
+        let delegate = AppDelegate()
+        delegate.model = makeModel()
+        try await wait { delegate.model.home.value.config != nil }
+
+        try chooseInDock("Turn On Snowflake", delegate)
+        try await wait { delegate.model.isEnabled }
+
+        try chooseInDock("Turn Off Snowflake", delegate)
+        try await wait { !delegate.model.isEnabled }
+    }
+
+    private func chooseInDock(_ title: String, _ delegate: AppDelegate) throws {
+        let menu = try #require(delegate.applicationDockMenu(NSApp))
+        #expect(menu.items.map(\.title) == [title])
+        menu.performActionForItem(at: 0)
+    }
+
     // Only in memory, because the app may be open on this Mac and would follow a saved change. Returns what was there
     @discardableResult
     private func setShowsInDock(_ shows: Bool) -> [String: Any] {

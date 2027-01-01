@@ -14,6 +14,9 @@ final class AppModel {
 
     let home: FlowState<ui.home.HomeViewModel.State>
 
+    // On a Mac, the app's menus open them too
+    var sheet: Sheet?
+
     var isProxyActive: Bool {
         if case .stopped = home.value.snowflakeState.sealedType() { false } else { true }
     }
@@ -40,6 +43,14 @@ final class AppModel {
     // Without a new list, the proxy uses the last one or the default server
     func refreshStunServers() async {
         try? await refreshServers()
+    }
+
+    func open(_ sheet: Sheet) {
+        self.sheet = sheet
+    }
+
+    func closeSheet() {
+        sheet = nil
     }
 
     func makeSettings() -> SettingsModel {

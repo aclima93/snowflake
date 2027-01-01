@@ -99,6 +99,9 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 90 | On iOS and macOS, when the proxy fails to start, the app tries again after 30 seconds | Without it, the app stayed at "Starting…" until people closed it | Meanwhile the home screen says that it will start as soon as possible. On Android, WorkManager tries again later |
 | 91 | On a Mac, opening a second copy of the app shows the first one and closes the new one | Two copies would run two proxies and overwrite each other's settings | Someone who opens a new version has to quit the old one first |
 | 92 | On iOS and macOS, the about screen starts with the app's version | People can say which version they have when something goes wrong | Different from Android |
+| 93 | On a Mac, "About Snowflake" and "Settings…" in the menus open the app's own screens | Same as the buttons in the window. macOS's own about panel has no questions and answers | The settings open over the main window, not in a window of their own as in most Mac apps |
+| 94 | A "Proxy" menu and the Dock icon's menu turn Snowflake on and off. Their text says what will happen, such as "Turn On Snowflake" | In the Dock, "Snowflake" with a check mark would look like the window, which macOS lists with the same name | The menu bar icon keeps its check mark, so there are two styles |
+| 95 | The View menu has "Statistics" and the Help menu has "What is Snowflake?" | macOS always shows both menus. View only had "Enter Full Screen", and Help had "Snowflake Help", but the app has no help book | Two ways to open the about screen |
 
 ## Open
 
