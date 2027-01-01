@@ -101,7 +101,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 92 | On iOS and macOS, the about screen starts with the app's version | People can say which version they have when something goes wrong | Different from Android |
 | 93 | On a Mac, "About Snowflake" and "Settings…" in the menus open the app's own screens | Same as the buttons in the window. macOS's own about panel has no questions and answers | The settings open over the main window, not in a window of their own as in most Mac apps |
 | 94 | A "Proxy" menu turns Snowflake on and off. Its text says what will happen, such as "Turn On Snowflake". The Dock icon only brings the window to the front | One clear job for each: the Dock for the window, the menus for the proxy | The menu bar icon keeps its check mark, so there are two styles |
-| 95 | The View menu has "Statistics" and the Help menu has "What is Snowflake?" | macOS always shows both menus. View only had "Enter Full Screen", and Help had "Snowflake Help", but the app has no help book | Two ways to open the about screen |
+| 95 | The View menu has "Statistics" and the Help menu has "About" | macOS always shows both menus. View only had "Enter Full Screen", and Help had "Snowflake Help", but the app has no help book | Two ways to open the about screen |
 
 ## Open
 

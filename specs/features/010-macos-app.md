@@ -20,7 +20,7 @@ Let people help from a Mac, where the proxy can run for as long as the computer 
   menu bar. While Snowflake is off, it has a slash across it. Both are generated from Android's icon too (decision 52).
 - While the window is open, the app has the usual menus, which macOS fills and translates, with these items of its own:
   - **Snowflake:** About Snowflake, and Settings (⌘,). They open the app's own screens.
-  - **View:** Statistics. **Help:** What is Snowflake?, which opens the about screen.
+  - **View:** Statistics. **Help:** About, which opens the same screen as About Snowflake.
   - **Proxy:** Turn On Snowflake, or Turn Off Snowflake while it is on.
 - The Dock icon is the iOS one. Clicking on it only brings the window to the front. It shows only while the window is open, or never if the person turns off "Show in Dock".
 - "Run in the background" opens the app when the person logs in, without its window. On Android it also only makes the

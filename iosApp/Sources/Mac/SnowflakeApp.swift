@@ -39,7 +39,7 @@ struct SnowflakeApp: App {
             }
             // Instead of "Snowflake Help", because the app has no help book
             CommandGroup(replacing: .help) {
-                Button(.aboutTitle1, action: delegate.openAbout)
+                Button(.about, action: delegate.openAbout)
             }
             CommandMenu(Text(.menuProxy)) {
                 if !Self.isTesting {
