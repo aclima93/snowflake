@@ -53,6 +53,9 @@ runs fastlane, so the iOS app can use the same pipeline for TestFlight.
 4. **[Immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)**,
    a setting of the repository. After publishing, nobody can replace the file or move its tag.
 
+The attestation proves that GitHub built the file, but not with which tools. So the workflow uses each GitHub action from a
+fixed commit, and a fixed version of XcodeGen whose hash it checks. Xcode is still the one that GitHub's Mac has.
+
 Only the job that creates the release gets permission to write to the repository. The job that builds and tests can only
 read it.
 
@@ -64,6 +67,9 @@ read it.
 | In CI | [`setup_ci`](https://docs.fastlane.tools/actions/setup_ci/) keeps them in a keychain that lasts only for the run | The same |
 | Send to Apple | `notarize` | [`upload_to_testflight`](https://docs.fastlane.tools/getting-started/ios/beta-deployment/) |
 | People get it from | The same GitHub release, now without a warning | TestFlight. Each build lasts [90 days](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/), and Apple may review it first for people outside the team |
+
+Apple also wants to know, in a `PrivacyInfo.xcprivacy` file, why the iOS app and its widgets use some system functions. Both
+have one. CI builds the iOS app for real devices on `main`, so that errors show before the day of an upload.
 
 TestFlight and Developer ID need the same membership, so one is enough for both. We don't write these lanes before we can
 try them.
