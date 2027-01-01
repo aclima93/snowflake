@@ -6,19 +6,12 @@ import Observation
 final class ProxyLifecycle {
     private let model: AppModel
     private let notifications: NotificationCenter
-    // Downloads the list when it is old
-    let refreshStunServers: () async -> Void
     private var tasks: [Task<Void, Never>] = []
     private(set) var activity: NSObjectProtocol?
 
-    init(
-        model: AppModel,
-        notifications: NotificationCenter = NSWorkspace.shared.notificationCenter,
-        refreshStunServers: @escaping () async -> Void
-    ) {
+    init(model: AppModel, notifications: NotificationCenter = NSWorkspace.shared.notificationCenter) {
         self.model = model
         self.notifications = notifications
-        self.refreshStunServers = refreshStunServers
     }
 
     deinit {
@@ -31,13 +24,7 @@ final class ProxyLifecycle {
         tasks = [
             Task { [model] in for await _ in sleeps { model.setOpen(false) } },
             // The shared code waits 5 seconds before it starts the proxy again
-            Task { [model, refreshStunServers] in
-                await refreshStunServers()
-                for await _ in wakes {
-                    model.setOpen(true)
-                    await refreshStunServers()
-                }
-            }
+            Task { [model] in for await _ in wakes { model.setOpen(true) } }
         ]
         model.setOpen(true)
         followProxy()

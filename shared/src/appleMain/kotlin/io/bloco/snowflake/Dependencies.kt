@@ -35,14 +35,15 @@ import kotlinx.serialization.json.Json
 import okio.Path.Companion.toPath
 
 // Creates the shared classes for Apple platforms, like Dependencies in the Android app.
-// Only one can use a data directory at a time
+// Only one can use a data directory at a time. Tests don't update the STUN servers, to stay away from the Tor network
 class Dependencies(
     snowflakeProxy: SnowflakeProxy,
     backgroundScheduler: BackgroundScheduler,
     dataDirectory: String,
+    updatesStunServers: Boolean,
 ) {
     constructor(snowflakeProxy: SnowflakeProxy, backgroundScheduler: BackgroundScheduler) :
-        this(snowflakeProxy, backgroundScheduler, defaultDataDirectory())
+        this(snowflakeProxy, backgroundScheduler, defaultDataDirectory(), updatesStunServers = true)
 
     init {
         createDataDirectory(dataDirectory)
@@ -92,7 +93,7 @@ class Dependencies(
         )
     }
 
-    val refreshStunServers by lazy {
+    private val refreshStunServers by lazy {
         RefreshStunServers(
             fetchStunServers = FetchStunServers(::httpClient)::invoke,
             getStunServersDate = appDataStore::stunServersDate,
@@ -108,6 +109,8 @@ class Dependencies(
             getSnowflakeConfig = getSnowflakeConfig::invoke,
             storeStatsInstant = statsStore::incrementInstant,
             storeClientConnection = statsStore::incrementConnections,
+            // Not when the app opens, because contacting Tor can be a risk for people who never turn Snowflake on
+            beforeStart = { if (updatesStunServers) refreshStunServers() },
         )
     }
 

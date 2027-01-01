@@ -21,10 +21,11 @@ final class AppModel {
         if case .stopped = home.value.snowflakeState.sealedType() { false } else { true }
     }
 
+    private(set) var isCharging = false
+
     @ObservationIgnored let dependencies: Dependencies
     @ObservationIgnored private let homeViewModel: ui.home.HomeViewModel
     @ObservationIgnored let proxyRunner: background.ProxyRunner
-    @ObservationIgnored private let refreshServers: domain.RefreshStunServers
     @ObservationIgnored private var task: Task<Void, Error>?
 
     init(dependencies: Dependencies) {
@@ -32,17 +33,11 @@ final class AppModel {
         homeViewModel = dependencies.homeViewModel()
         home = FlowState(homeViewModel.state)
         proxyRunner = dependencies.proxyRunner
-        refreshServers = dependencies.refreshStunServers
         task = Task { [proxyRunner] in try await proxyRunner.run() }
     }
 
     deinit {
         task?.cancel()
-    }
-
-    // Without a new list, the proxy uses the last one or the default server
-    func refreshStunServers() async {
-        try? await refreshServers()
     }
 
     func open(_ sheet: Sheet) {
@@ -66,6 +61,7 @@ final class AppModel {
     }
 
     func setCharging(_ isCharging: Bool) {
+        self.isCharging = isCharging
         proxyRunner.setCharging(value: isCharging)
     }
 

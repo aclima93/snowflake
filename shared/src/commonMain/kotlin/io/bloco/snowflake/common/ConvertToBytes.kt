@@ -9,5 +9,6 @@ fun convertToBytes(
     if (unit == null) return bytes
     val units = listOf("B", "KB", "MB", "GB", "TB")
     val baseExp = units.indexOf(unit.uppercase()).coerceAtLeast(0)
-    return bytes * (1024.toDouble().pow(baseExp)).toLong()
+    // Snowflake divides by 1000 to get its KB
+    return bytes * (1000.toDouble().pow(baseExp)).toLong()
 }

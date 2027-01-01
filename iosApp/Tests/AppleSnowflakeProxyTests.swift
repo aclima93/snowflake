@@ -56,7 +56,8 @@ struct AppleSnowflakeProxyTests {
         let dependencies = Dependencies(
             snowflakeProxy: proxy,
             backgroundScheduler: FakeBackgroundScheduler(),
-            dataDirectory: directory.path()
+            dataDirectory: directory.path(),
+            updatesStunServers: false
         )
         let manager = dependencies.snowflakeManager
         let viewModel = dependencies.homeViewModel()

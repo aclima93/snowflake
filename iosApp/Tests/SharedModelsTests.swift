@@ -62,7 +62,7 @@ struct SharedModelsTests {
 
     @Test func convertToBytes() {
         #expect(common.convertToBytes(bytes: 0, unit: nil) == 0)
-        #expect(common.convertToBytes(bytes: 1, unit: "KB") == 1024)
-        #expect(common.convertToBytes(bytes: 100, unit: "MB") == 100 * 1024 * 1024)
+        #expect(common.convertToBytes(bytes: 1, unit: "KB") == 1000)
+        #expect(common.convertToBytes(bytes: 100, unit: "MB") == 100_000_000)
     }
 }

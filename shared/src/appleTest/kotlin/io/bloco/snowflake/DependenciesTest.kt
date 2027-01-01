@@ -23,7 +23,7 @@ import kotlin.test.assertTrue
 class DependenciesTest {
     private val directory = NSTemporaryDirectory() + NSUUID().UUIDString
     private val proxy = FakeProxy()
-    private val dependencies = Dependencies(proxy, FakeBackgroundScheduler, directory)
+    private val dependencies = Dependencies(proxy, FakeBackgroundScheduler, directory, updatesStunServers = false)
 
     @AfterTest
     fun deleteDirectory() {
