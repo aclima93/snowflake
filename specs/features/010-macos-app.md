@@ -12,6 +12,8 @@ Let people help from a Mac, where the proxy can run for as long as the computer 
   screens, texts, icon and shared Kotlin as the iOS app.
 - One narrow window with the home screen. Settings, statistics and about open over it, as on iOS.
 - The window always opens in front, with the app's menus in the menu bar, even if another app is in use.
+- Only one copy of the app can be open for each person who uses the Mac. Opening another, such as the one in the
+  `.dmg`, shows the window of the first one and closes the new one.
 - Closing the window never stops the proxy, as on Android. Turning Snowflake off or quitting the app does.
 - An icon in the menu bar, with a menu to turn Snowflake on and off, open the window, show the app in the Dock or not,
   and quit. The icon is the snowflake of the iOS icon as a stencil, which macOS draws in white or black to match the
@@ -72,12 +74,14 @@ They go in `iosApp/Translations`, with Portuguese first (decision 48).
 
 1. The app builds and opens on macOS 15 or later, from the same project as the iOS app. No iOS or Android snapshot
    changes.
-2. Closing the window doesn't stop or restart the proxy, with any settings, and removes the Dock icon.
-3. The menu bar icon turns Snowflake on and off and shows which one it is, and the window shows the same state. With "Show in Dock" off, the app
+2. Two copies in different folders never stay open together, also when both open at the same time. After the first one
+   quits or crashes, the other can open.
+3. Closing the window doesn't stop or restart the proxy, with any settings, and removes the Dock icon.
+4. The menu bar icon turns Snowflake on and off and shows which one it is, and the window shows the same state. With "Show in Dock" off, the app
    never shows in the Dock, also after it opens again.
-4. The app is a login item only while Snowflake and "Run in the background" are both on. Opened that way, it shows no window.
-5. The proxy stops when the Mac goes to sleep, and starts again 5 seconds after it wakes up if the settings allow it.
-6. Quitting the app stops the proxy.
-7. The iOS app tests that don't need a device also run on macOS, in CI's existing macOS job. New shared rules have
+5. The app is a login item only while Snowflake and "Run in the background" are both on. Opened that way, it shows no window.
+6. The proxy stops when the Mac goes to sleep, and starts again 5 seconds after it wakes up if the settings allow it.
+7. Quitting the app stops the proxy.
+8. The iOS app tests that don't need a device also run on macOS, in CI's existing macOS job. New shared rules have
    shared tests.
-8. The four screens have macOS snapshots in light and dark mode, approved by the owner.
+9. The four screens have macOS snapshots in light and dark mode, approved by the owner.
