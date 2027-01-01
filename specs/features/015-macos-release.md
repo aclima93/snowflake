@@ -53,8 +53,8 @@ runs fastlane, so the iOS app can use the same pipeline for TestFlight.
 4. **[Immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)**,
    a setting of the repository. After publishing, nobody can replace the file or move its tag.
 
-The attestation proves that GitHub built the file, but not with which tools. So the workflow uses each GitHub action from a
-fixed commit, and a fixed version of XcodeGen whose hash it checks. Xcode is still the one that GitHub's Mac has.
+The attestation proves that GitHub built the file, but not with which tools. So the workflow uses a fixed version of XcodeGen
+and checks its hash. GitHub actions follow their major version, such as `v6`, and Xcode is the one that GitHub's Mac has.
 
 Only the job that creates the release gets permission to write to the repository. The job that builds and tests can only
 read it.
