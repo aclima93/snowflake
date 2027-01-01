@@ -1,6 +1,6 @@
 # 010: macOS app
 
-**Status:** in development. The owner settled its decisions (57 to 64). Waiting for the owner: 93 to 95
+**Status:** in development. The owner settled its decisions (57 to 64, and 93 to 95)
 
 ## Purpose
 
