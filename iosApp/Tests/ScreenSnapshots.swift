@@ -46,7 +46,7 @@ struct ScreenSnapshots {
 
     @Test(arguments: [ColorScheme.light, .dark])
     func about(colorScheme: ColorScheme) {
-        assertScreen(AboutScreen(close: {}), colorScheme: colorScheme)
+        assertScreen(AboutScreen(version: "1.0", close: {}), colorScheme: colorScheme)
     }
 
     // More rows than the Android snapshot, which has no months or years
@@ -82,7 +82,9 @@ struct ScreenSnapshots {
         let style: UIUserInterfaceStyle = colorScheme == .dark ? .dark : .light
 
         assertSnapshot(
-            of: UIHostingController(rootView: screen.environment(\.locale, Locale(identifier: "en_US"))),
+            of: WithoutSafeArea(
+                UIHostingController(rootView: screen.environment(\.locale, Locale(identifier: "en_US")))
+            ),
             // The locale is fixed, so numbers look the same on every Mac
             // The key window is needed to draw system materials. Small color differences between Macs are ignored
             as: .image(
@@ -93,6 +95,36 @@ struct ScreenSnapshots {
             ).comparingSavedImages,
             named: "iOS\(version)-\(model)-\(colorScheme)",
             testName: String(testName.prefix { $0 != "(" })
+        )
+    }
+}
+
+// The images have no status bar. Without this, iOS 26 still leaves its space between the title and the content
+private final class WithoutSafeArea: UIViewController {
+    private let content: UIViewController
+
+    init(_ content: UIViewController) {
+        self.content = content
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { nil }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        addChild(content)
+        content.view.frame = view.bounds
+        content.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(content.view)
+        content.didMove(toParent: self)
+    }
+
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        let space = view.safeAreaInsets
+        content.additionalSafeAreaInsets = UIEdgeInsets(
+            top: -space.top, left: -space.left, bottom: -space.bottom, right: -space.right
         )
     }
 }

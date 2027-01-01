@@ -98,6 +98,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 89 | The app saves a small copy of what the widgets show, and they only read that. Replaces decision 70 | Only the app changes this data. The widgets no longer depend on the format of its files, which go back to its private folder | The same data is in two places. The app has to save the copy at every change |
 | 90 | On iOS and macOS, when the proxy fails to start, the app tries again after 30 seconds | Without it, the app stayed at "Starting…" until people closed it | Meanwhile the home screen says that it will start as soon as possible. On Android, WorkManager tries again later |
 | 91 | On a Mac, opening a second copy of the app shows the first one and closes the new one | Two copies would run two proxies and overwrite each other's settings | Someone who opens a new version has to quit the old one first |
+| 92 | On iOS and macOS, the about screen starts with the app's version | People can say which version they have when something goes wrong | Different from Android |
 
 ## Open
 

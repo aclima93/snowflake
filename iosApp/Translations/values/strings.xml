@@ -47,4 +47,7 @@
     <string name="settings_automation">Turn on and off automatically</string>
     <string name="settings_automation_context">For example, when you start charging. In the Shortcuts app, choose when it happens and add the action “%1$s”.</string>
     <string name="settings_automation_create">Create in Shortcuts</string>
+
+    <!-- About -->
+    <string name="about_version">Version %s</string>
 </resources>
