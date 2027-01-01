@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.ComparableTimeMark
@@ -30,6 +31,7 @@ class SnowflakeManager(
     private val getSnowflakeConfig: () -> Flow<SnowflakeConfig>,
     private val storeStatsInstant: suspend (StatsInstant) -> Unit,
     private val storeClientConnection: suspend () -> Unit,
+    private val beforeStart: suspend () -> Unit = {},
     private val timeSource: TimeSource.WithComparableMarks = TimeSource.Monotonic,
 ) {
     private val _state = MutableStateFlow<State>(State.Stopped)
@@ -46,6 +48,7 @@ class SnowflakeManager(
         if (!_state.compareAndSet(State.Stopped, State.Starting)) return
 
         delay(maxOf(remainingCooldown(), if (lastGoStop == null) Duration.ZERO else restartDelay))
+        if (_state.value == State.Starting) prepare()
 
         lifecycleMutex.withLock {
             withContext(backgroundContext) {
@@ -78,6 +81,19 @@ class SnowflakeManager(
                     }
                     _state.value = State.Stopped
                 }
+            }
+        }
+    }
+
+    // The proxy also works without it
+    private suspend fun prepare() {
+        withTimeoutOrNull(PREPARATION_TIMEOUT) {
+            try {
+                beforeStart()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                logError(TAG, "Preparing to start threw", t)
             }
         }
     }
@@ -190,5 +206,6 @@ class SnowflakeManager(
 
         // Avoid a potential snowflake library issue with quick start/stops
         private val RESTART_COOLDOWN = 30.seconds
+        private val PREPARATION_TIMEOUT = 5.seconds
     }
 }

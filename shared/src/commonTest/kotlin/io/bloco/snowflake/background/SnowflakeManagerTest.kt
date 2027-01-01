@@ -4,6 +4,7 @@ import io.bloco.snowflake.background.SnowflakeManager.State
 import io.bloco.snowflake.models.Capacity
 import io.bloco.snowflake.models.SnowflakeConfig
 import io.bloco.snowflake.models.StatsInstant
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -79,6 +80,46 @@ class SnowflakeManagerTest {
         }
 
     @Test
+    fun updatesWhatItNeedsBeforeEachStart() =
+        runTest {
+            val wasRunning = mutableListOf<Boolean>()
+            val manager = manager(beforeStart = { wasRunning += proxy.isRunning })
+            assertEquals(emptyList(), wasRunning.toList())
+
+            manager.start()
+            assertEquals(listOf(false), wasRunning.toList())
+            assertTrue(proxy.isRunning)
+        }
+
+    @Test
+    fun startsWithoutTheUpdateWhenItFailsOrIsSlow() =
+        runTest {
+            manager(beforeStart = { error("No network") }).start()
+            assertTrue(proxy.isRunning)
+            proxy.stop()
+
+            launch { manager(beforeStart = { awaitCancellation() }).start() }
+            advanceTimeBy(5.seconds)
+            assertFalse(proxy.isRunning)
+            runCurrent()
+            assertTrue(proxy.isRunning)
+        }
+
+    @Test
+    fun staysStoppedWhenStoppedDuringTheUpdate() =
+        runTest {
+            val manager = manager(beforeStart = { awaitCancellation() })
+            launch { manager.start() }
+            runCurrent()
+            assertEquals(State.Starting, manager.state.value)
+
+            manager.stop()
+            advanceTimeBy(10.seconds)
+            assertEquals(State.Stopped, manager.state.value)
+            assertFalse(proxy.isRunning)
+        }
+
+    @Test
     fun staysStoppedWhenStoppedWhileWaiting() =
         runTest {
             val manager = manager()
@@ -146,24 +187,27 @@ class SnowflakeManagerTest {
             proxy.events.stats(0, 0, 0, 0, "KB", "KB", 10)
             proxy.events.stats(1, 2, 3, 4, "KB", "MB", 0)
 
-            assertEquals(listOf(StatsInstant(2, 3 * 1024, 4 * 1024 * 1024)), savedStats.toList())
+            assertEquals(listOf(StatsInstant(2, 3_000, 4_000_000)), savedStats.toList())
         }
 
-    private fun TestScope.manager(save: () -> Unit = {}) =
-        SnowflakeManager(
-            snowflakeProxyProvider = { proxy },
-            backgroundContext = UnconfinedTestDispatcher(testScheduler),
-            getSnowflakeConfig = { flowOf(config) },
-            storeStatsInstant = {
-                save()
-                savedStats += it
-            },
-            storeClientConnection = {
-                save()
-                savedConnections++
-            },
-            timeSource = testTimeSource,
-        )
+    private fun TestScope.manager(
+        beforeStart: suspend () -> Unit = {},
+        save: () -> Unit = {},
+    ) = SnowflakeManager(
+        snowflakeProxyProvider = { proxy },
+        backgroundContext = UnconfinedTestDispatcher(testScheduler),
+        getSnowflakeConfig = { flowOf(config) },
+        storeStatsInstant = {
+            save()
+            savedStats += it
+        },
+        storeClientConnection = {
+            save()
+            savedConnections++
+        },
+        beforeStart = beforeStart,
+        timeSource = testTimeSource,
+    )
 
     private class FakeProxy : SnowflakeProxy {
         override var isRunning = false

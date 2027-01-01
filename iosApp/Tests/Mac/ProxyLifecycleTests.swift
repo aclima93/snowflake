@@ -8,8 +8,7 @@ extension AppModelTests {
     func theProxyStopsWhileTheMacSleeps() async throws {
         let notifications = NotificationCenter()
         let model = makeModel()
-        var refreshes = 0
-        let lifecycle = ProxyLifecycle(model: model, notifications: notifications) { refreshes += 1 }
+        let lifecycle = ProxyLifecycle(model: model, notifications: notifications)
         lifecycle.start()
         #expect(lifecycle.activity == nil)
 
@@ -23,7 +22,6 @@ extension AppModelTests {
         notifications.post(name: NSWorkspace.didWakeNotification, object: nil)
         try await wait { model.isProxyActive }
         #expect(!proxy.isRunning)
-        try await wait { refreshes == 2 }
 
         model.setEnabled(false)
         try await wait { !model.isProxyActive }
@@ -32,7 +30,7 @@ extension AppModelTests {
     @Test(.timeLimit(.minutes(1)))
     func quittingWaitsForTheProxyToStop() async throws {
         let model = makeModel()
-        let lifecycle = ProxyLifecycle(model: model, notifications: NotificationCenter()) {}
+        let lifecycle = ProxyLifecycle(model: model, notifications: NotificationCenter())
         lifecycle.start()
         model.setEnabled(true)
         try await wait { proxy.isRunning }

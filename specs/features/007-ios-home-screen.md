@@ -14,7 +14,7 @@ Let people run the proxy from an iPhone or iPad, and see what it does.
   the network is allowed. Android keeps using WorkManager.
 - The saved "Wi-Fi only" setting applies, and it is on by default. Mobile data, personal hotspots and Low Data
   Mode count as metered.
-- The screen stays on while the proxy is active, because locking the device stops it.
+- The screen stays on while the proxy is active and the device is charging, because locking the device stops it (decision 30).
 - A notice explains when the proxy runs.
 
 Not in scope: settings, statistics and about screens with their buttons (feature 8), translations (feature 9),

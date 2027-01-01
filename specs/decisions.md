@@ -36,7 +36,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 27 | SwiftUI screens follow a view model through our own small `@Observable` Swift class, which reads Swift export's `StateFlow` | It is SwiftUI's native way to follow state, the view models stay shared in Kotlin, and there is no new dependency | A little Swift code to maintain |
 | 28 | The iOS home screen has the parts, order and colors of the Android one, with Apple's own controls | Recognizable as the same app, and familiar to iPhone users | Two sets of screens to keep alike |
 | 29 | Until feature 11, stop the proxy when the user leaves the iOS app, start it again when they return, and explain it on the screen | iOS suspends the app anyway, so clients get a clean stop | Volunteers help only while they look at the app |
-| 30 | Keep the screen on while the proxy is active | Locking the device stops the proxy. Orbot does the same in its volunteer mode | Uses more battery |
+| 30 | Keep the screen on while the proxy is active and the device is charging | Locking the device stops the proxy. Orbot does the same in its volunteer mode, also on battery | On battery, the proxy stops when the screen locks by itself |
 | 31 | Show the buttons for settings, statistics and about only once those screens exist | No buttons that do nothing | The first version can't change settings |
 | 32 | Also run on iOS in the background, silently, when the system allows it, with an option for only while charging. Replaces decision 8 | Volunteers can help without keeping the app open | iOS chooses when and for how long, so it will run far less than on Android |
 | 33 | On Apple platforms, Low Data Mode counts as a metered network, even on Wi-Fi | People turn it on to use less data | The proxy does not run on a Wi-Fi network with it on, unless "Wi-Fi only" is off |
@@ -102,6 +102,8 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 93 | On a Mac, "About Snowflake" and "Settings…" in the menus open the app's own screens | Same as the buttons in the window. macOS's own about panel has no questions and answers | The settings open over the main window, not in a window of their own as in most Mac apps |
 | 94 | A "Proxy" menu turns Snowflake on and off. Its text says what will happen, such as "Turn On Snowflake". The Dock icon only brings the window to the front | One clear job for each: the Dock for the window, the menus for the proxy | The menu bar icon keeps its check mark, so there are two styles |
 | 95 | The View menu has "Statistics" and the Help menu has "About" | macOS always shows both menus. View only had "Enter Full Screen", and Help had "Snowflake Help", but the app has no help book | Two ways to open the about screen |
+| 98 | Traffic counts 1000 bytes in a KB, on every platform | Snowflake divides by 1000, and the app multiplied by 1024, so it showed 2.4% too much | Days saved before keep the old numbers |
+| 99 | On iOS and macOS, the app downloads the list of STUN servers before the proxy starts, when it is older than two days, and not when the app opens | Contacting the Tor Project can be a risk for people who never turn Snowflake on. It also works on a Mac that never sleeps | The proxy can start up to 5 seconds later. Android still downloads it when the app opens |
 
 ## Open
 

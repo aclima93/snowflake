@@ -1,6 +1,10 @@
 import UIKit
 
 extension AppModel {
+    // Locking the screen stops the proxy, until iOS runs it in the background.
+    // Without a charger, that is better than an unlocked device with an empty battery
+    var keepsScreenOn: Bool { isProxyActive && isCharging }
+
     func followPower() async {
         let device = UIDevice.current
         device.isBatteryMonitoringEnabled = true

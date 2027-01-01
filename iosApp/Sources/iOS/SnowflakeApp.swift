@@ -18,7 +18,6 @@ struct SnowflakeApp: App {
         ) { task in
             MainActor.assumeIsolated {
                 AppModel.shared.run(task, notification: Self.notification)
-                Task { await AppModel.shared.refreshStunServers() }
             }
         }
         SwitchIntent.action = { await AppModel.shared.setEnabledFromSwitch($0) }
@@ -57,11 +56,9 @@ private struct PhoneRoot: View {
                 Diary.note("app \(scenePhase)")
                 if scenePhase != .background { Task { await notification.hide() } }
             }
-            // Locking the screen stops the proxy, until iOS runs it in the background
-            .onChange(of: model.isProxyActive, initial: true) {
-                UIApplication.shared.isIdleTimerDisabled = model.isProxyActive
+            .onChange(of: model.keepsScreenOn, initial: true) {
+                UIApplication.shared.isIdleTimerDisabled = model.keepsScreenOn
             }
-            .task { await model.refreshStunServers() }
             .task(id: model.home.value.config) { await model.askToNotify() }
     }
 }

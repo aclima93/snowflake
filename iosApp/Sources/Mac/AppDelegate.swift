@@ -12,7 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_: Notification) {
         guard !SnowflakeApp.isTesting else { return }
 
-        let lifecycle = ProxyLifecycle(model: model, refreshStunServers: model.refreshStunServers)
+        let lifecycle = ProxyLifecycle(model: model)
         lifecycle.start()
         self.lifecycle = lifecycle
         dockSetting = UserDefaults.standard.observe(\.showsInDock) { [weak self] _, _ in
@@ -45,7 +45,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.window = window
         updateDockIcon()
         window.makeKeyAndOrderFront(nil)
-        Task { await lifecycle?.refreshStunServers() }
     }
 
     func openAbout() {
