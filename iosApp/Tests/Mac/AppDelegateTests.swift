@@ -65,22 +65,17 @@ extension AppModelTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func theDockMenuTurnsSnowflakeOnAndOff() async throws {
-        let delegate = AppDelegate()
-        delegate.model = makeModel()
-        try await wait { delegate.model.home.value.config != nil }
+    func theProxyMenuSaysWhatItWillDo() async throws {
+        let model = makeModel()
+        try await wait { model.home.value.config != nil }
+        #expect(String(localized: model.switchTitle) == "Turn On Snowflake")
 
-        try chooseInDock("Turn On Snowflake", delegate)
-        try await wait { delegate.model.isEnabled }
+        model.toggle()
+        try await wait { model.isEnabled }
+        #expect(String(localized: model.switchTitle) == "Turn Off Snowflake")
 
-        try chooseInDock("Turn Off Snowflake", delegate)
-        try await wait { !delegate.model.isEnabled }
-    }
-
-    private func chooseInDock(_ title: String, _ delegate: AppDelegate) throws {
-        let menu = try #require(delegate.applicationDockMenu(NSApp))
-        #expect(menu.items.map(\.title) == [title])
-        menu.performActionForItem(at: 0)
+        model.toggle()
+        try await wait { !model.isEnabled }
     }
 
     // Only in memory, because the app may be open on this Mac and would follow a saved change. Returns what was there

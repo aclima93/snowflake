@@ -50,6 +50,15 @@ struct SnowflakeApp: App {
     }
 }
 
+// For the menu that turns Snowflake on and off
+extension AppModel {
+    var switchTitle: LocalizedStringResource { isEnabled ? .menuTurnOff : .menuTurnOn }
+
+    func toggle() {
+        setEnabled(!isEnabled)
+    }
+}
+
 private struct ProxyButton: View {
     @State private var model = AppModel.shared
 

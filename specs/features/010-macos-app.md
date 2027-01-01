@@ -22,8 +22,7 @@ Let people help from a Mac, where the proxy can run for as long as the computer 
   - **Snowflake:** About Snowflake, and Settings (⌘,). They open the app's own screens.
   - **View:** Statistics. **Help:** What is Snowflake?, which opens the about screen.
   - **Proxy:** Turn On Snowflake, or Turn Off Snowflake while it is on.
-- The menu of the Dock icon also turns Snowflake on and off.
-- The Dock icon is the iOS one. It shows only while the window is open, or never if the person turns off "Show in Dock".
+- The Dock icon is the iOS one. Clicking on it only brings the window to the front. It shows only while the window is open, or never if the person turns off "Show in Dock".
 - "Run in the background" opens the app when the person logs in, without its window. On Android it also only makes the
   app start again by itself, and doesn't change what happens when the screen closes.
 - "Unmetered network only" and "Charging only" work as on iOS. A Mac without a battery always counts as charging.
@@ -63,7 +62,7 @@ Not tried: a real connection, the menu bar icon, opening at login and sleep.
 | Home notice | It keeps running when you close this window, and stops while your Mac sleeps. |
 | Menu of the icon | Open Snowflake · Show in Dock · Quit Snowflake |
 | Menus | About Snowflake · Settings… · Proxy |
-| Menus and Dock | Turn On Snowflake · Turn Off Snowflake |
+| Proxy menu | Turn On Snowflake · Turn Off Snowflake |
 | Settings, if the login item is turned off in System Settings | Snowflake is off in your Mac’s login items, so it won’t open when you log in |
 
 They go in `iosApp/Translations`, with Portuguese first (decision 48).
@@ -86,7 +85,7 @@ They go in `iosApp/Translations`, with Portuguese first (decision 48).
 3. Closing the window doesn't stop or restart the proxy, with any settings, and removes the Dock icon.
 4. The menu bar icon turns Snowflake on and off and shows which one it is, and the window shows the same state. With "Show in Dock" off, the app
    never shows in the Dock, also after it opens again.
-5. Every item of the app's menus works, also when another screen is open. The menus and the Dock name what they will do.
+5. Every item of the app's menus works, also when another screen is open. The Proxy menu names what it will do.
 6. The app is a login item only while Snowflake and "Run in the background" are both on. Opened that way, it shows no window.
 7. The proxy stops when the Mac goes to sleep, and starts again 5 seconds after it wakes up if the settings allow it.
 8. Quitting the app stops the proxy.
