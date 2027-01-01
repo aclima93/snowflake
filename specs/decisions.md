@@ -96,6 +96,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 87 | While waiting, the Mac's menu bar icon is half of the snowflake with macOS's hourglass on the right | The icon is often all that people see on a Mac | A small detail at that size |
 | 88 | On Android, changing a rule while Snowflake is waiting applies at once | The text and the system agree on what is missing | Changes the Android app's behavior |
 | 89 | The app saves a small copy of what the widgets show, and they only read that. Replaces decision 70 | Only the app changes this data. The widgets no longer depend on the format of its files, which go back to its private folder | The same data is in two places. The app has to save the copy at every change |
+| 90 | On iOS and macOS, when the proxy fails to start, the app tries again after 30 seconds | Without it, the app stayed at "Starting…" until people closed it | Meanwhile the home screen says that it will start as soon as possible. On Android, WorkManager tries again later |
 
 ## Open
 

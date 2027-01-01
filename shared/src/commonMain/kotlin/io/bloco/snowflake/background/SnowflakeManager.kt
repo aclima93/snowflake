@@ -18,6 +18,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.ComparableTimeMark
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -55,7 +56,13 @@ class SnowflakeManager(
                     return@withContext
                 }
 
-                snowflakeProxy.start(getSnowflakeConfig().first(), clientEvents)
+                try {
+                    snowflakeProxy.start(getSnowflakeConfig().first(), clientEvents)
+                } catch (t: Throwable) {
+                    // Otherwise it could never start again
+                    _state.value = State.Stopped
+                    throw t
+                }
                 _state.value = State.Running()
             }
         }
@@ -80,6 +87,18 @@ class SnowflakeManager(
         return (RESTART_COOLDOWN - elapsed).coerceAtLeast(Duration.ZERO)
     }
 
+    // Losing a number is better than closing the app, which an error outside of here would do
+    private fun save(block: suspend () -> Unit) =
+        CoroutineScope(backgroundContext).launch {
+            try {
+                block()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                logError(TAG, "Saving statistics threw", t)
+            }
+        }
+
     private inline fun onClientEvent(
         name: String,
         block: () -> Unit = {},
@@ -100,9 +119,7 @@ class SnowflakeManager(
                         if (it !is State.Running) return@update it
                         it.copy(clientsConnected = it.clientsConnected + 1)
                     }
-                    CoroutineScope(backgroundContext).launch {
-                        storeClientConnection()
-                    }
+                    save { storeClientConnection() }
                 }
 
             override fun connectionFailed() = onClientEvent("connectionFailed")
@@ -131,7 +148,7 @@ class SnowflakeManager(
                 if (summaryInterval == 0L) return@onClientEvent
                 if (inboundBytes == 0L && outboundBytes == 0L && failedConnectionCount == 0L) return@onClientEvent
 
-                CoroutineScope(backgroundContext).launch {
+                save {
                     storeStatsInstant(
                         StatsInstant(
                             failedConnectionCount = failedConnectionCount,

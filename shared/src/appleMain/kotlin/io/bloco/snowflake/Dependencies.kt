@@ -9,6 +9,7 @@ import io.bloco.snowflake.background.BackgroundScheduler
 import io.bloco.snowflake.background.ProxyRunner
 import io.bloco.snowflake.background.SnowflakeManager
 import io.bloco.snowflake.background.SnowflakeProxy
+import io.bloco.snowflake.common.currentDate
 import io.bloco.snowflake.data.AppDataStore
 import io.bloco.snowflake.data.FetchStunServers
 import io.bloco.snowflake.data.StatsStore
@@ -29,6 +30,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.datetime.LocalDate
 import kotlinx.serialization.json.Json
 import okio.Path.Companion.toPath
 
@@ -73,11 +75,16 @@ class Dependencies(
     internal val appDataStore by lazy { AppDataStore { dataStore } }
     internal val statsStore by lazy {
         StatsStore(
-            getLastDayStats = statsDao::getLastDate,
+            getDayStats = statsDao::getDay,
             updateStats = statsDao::insertOrUpdate,
             getAllStats = statsDao::getAll,
+            getCurrentDate = ::getCurrentDate,
         )
     }
+
+    // An app that iOS froze yesterday shows the new day as soon as it opens
+    private fun getCurrentDate(): Flow<LocalDate> = currentDate(wakeUps = proxyRunner.appOpenings)
+
     private val getSnowflakeConfig by lazy {
         GetSnowflakeConfig(
             getCapacity = appDataStore::capacity,
@@ -157,5 +164,6 @@ class Dependencies(
     fun statsViewModel() =
         StatsViewModel(
             getAllStats = statsStore::all,
+            getCurrentDate = ::getCurrentDate,
         )
 }

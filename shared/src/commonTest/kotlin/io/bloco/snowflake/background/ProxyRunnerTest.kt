@@ -232,6 +232,46 @@ class ProxyRunnerTest {
             assertEquals(listOf(3.seconds, 0.seconds), delays.toList())
         }
 
+    @Test
+    fun triesAgainAfterAStartThatFails() =
+        runTest {
+            var fails = true
+            val runner = runner(start = {
+                calls += "start"
+                if (fails) error("No proxy")
+            })
+            runner.setAppOpen(true)
+            assertCalls("start")
+
+            advanceTimeBy(30.seconds)
+            assertCalls("start")
+
+            fails = false
+            advanceTimeBy(30.seconds)
+            assertCalls("start")
+            advanceTimeBy(60.seconds)
+            assertCalls()
+
+            runner.setAppOpen(false)
+            assertCalls("stop")
+        }
+
+    @Test
+    fun aBackgroundRunEndsWhenTheProxyDoesNotStart() =
+        runTest {
+            val runner = runner(start = {
+                calls += "start"
+                error("No proxy")
+            })
+            assertCalls("stop")
+
+            // In this scope a run that never ends makes the test fail instead of hang
+            val run = backgroundScope.launch { runner.runInBackground() }
+            advanceTimeBy(11.seconds)
+            assertTrue(run.isCompleted)
+            assertCalls("start", "stop")
+        }
+
     private fun TestScope.runner(
         start: suspend (Duration) -> Unit = { calls += "start" },
         stop: suspend () -> Unit = { calls += "stop" },

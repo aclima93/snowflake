@@ -15,6 +15,7 @@ import io.bloco.snowflake.background.BatteryOptimization
 import io.bloco.snowflake.background.ConfigureWorkers
 import io.bloco.snowflake.background.DeviceState
 import io.bloco.snowflake.background.SnowflakeManager
+import io.bloco.snowflake.common.currentDate
 import io.bloco.snowflake.data.AppDataStore
 import io.bloco.snowflake.data.FetchStunServers
 import io.bloco.snowflake.data.StatsStore
@@ -68,9 +69,10 @@ class Dependencies(
     val fetchStunServers by lazy { FetchStunServers(::httpClientProvider) }
     private val statsStore by lazy {
         StatsStore(
-            getLastDayStats = statsDao::getLastDate,
+            getDayStats = statsDao::getDay,
             updateStats = statsDao::insertOrUpdate,
             getAllStats = statsDao::getAll,
+            getCurrentDate = { currentDate() },
         )
     }
 
@@ -149,5 +151,6 @@ class Dependencies(
     fun statsViewModel() =
         StatsViewModel(
             getAllStats = statsStore::all,
+            getCurrentDate = { currentDate() },
         )
 }

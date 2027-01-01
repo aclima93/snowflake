@@ -1,11 +1,13 @@
 package io.bloco.snowflake.background
 
+import io.bloco.snowflake.common.logError
 import io.bloco.snowflake.domain.missing
 import io.bloco.snowflake.models.AppConfig
 import io.bloco.snowflake.models.BatteryState
 import io.bloco.snowflake.models.NetworkState
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,6 +18,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.ComparableTimeMark
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -34,6 +37,7 @@ class ProxyRunner(
     val batteryState get() = _batteryState.asStateFlow()
 
     private val isAppOpen = MutableStateFlow(false)
+    internal val appOpenings: Flow<Boolean> get() = isAppOpen
     private val isInBackgroundRun = MutableStateFlow(false)
 
     // True from before the proxy starts until after it stops
@@ -70,14 +74,29 @@ class ProxyRunner(
             }.distinctUntilChanged()
                 .collectLatest {
                     if (it) {
-                        isActive.value = true
-                        start(remainingWakeUpPause())
+                        startOrTryAgain()
                     } else {
                         stop()
                         isActive.value = false
                     }
                 }
         }
+
+    // An error must not end run(), because then nothing would start or stop the proxy until the app is closed
+    private suspend fun startOrTryAgain() {
+        while (true) {
+            isActive.value = true
+            try {
+                return start(remainingWakeUpPause())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                logError(TAG, "The proxy didn't start", t)
+            }
+            isActive.value = false
+            delay(RETRY_DELAY)
+        }
+    }
 
     // Needs run() to be running too. Returns once the rules no longer allow the proxy and it has stopped.
     // Cancel it to end the run early
@@ -115,7 +134,9 @@ class ProxyRunner(
     }
 
     companion object {
+        private const val TAG = "ProxyRunner"
         private val START_TIMEOUT = 10.seconds
+        private val RETRY_DELAY = 30.seconds
         private val WAKE_UP_PAUSE = 5.seconds
     }
 }
