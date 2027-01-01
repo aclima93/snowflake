@@ -46,7 +46,7 @@ struct ScreenSnapshots {
 
     @Test(arguments: [ColorScheme.light, .dark])
     func about(colorScheme: ColorScheme) {
-        assertScreen(AboutScreen(close: {}), colorScheme: colorScheme)
+        assertScreen(AboutScreen(version: "1.0", close: {}), colorScheme: colorScheme)
     }
 
     // More rows than the Android snapshot, which has no months or years

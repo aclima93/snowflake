@@ -31,7 +31,7 @@ struct MacSnapshots {
 
     @Test(arguments: [ColorScheme.light, .dark])
     func about(colorScheme: ColorScheme) {
-        assertSheet(AboutScreen(close: {}), colorScheme: colorScheme)
+        assertSheet(AboutScreen(version: "1.0", close: {}), colorScheme: colorScheme)
     }
 
     @Test(arguments: [ColorScheme.light, .dark])

@@ -1,19 +1,27 @@
 import SwiftUI
 
 struct AboutScreen: View {
+    // Snapshots use a fixed one, so they stay the same in a new version
+    var version = Bundle.main.version
     let close: () -> Void
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                AboutAnswer(question: .aboutTitle1, answer: .aboutText1)
-                AboutAnswer(question: .aboutTitle2, answer: .aboutText2)
-                AboutAnswer(question: .aboutTitle3, answer: .aboutText3)
-                AboutAnswer(question: .aboutTitle4, answer: .censorshipAnswer)
-                AboutAnswer(question: .aboutTitle5, answer: .aboutText5)
+            VStack(spacing: 40) {
+                Text(.aboutVersion(version))
+                    .font(.app(14, relativeTo: .subheadline))
+                    .foregroundStyle(Theme.text)
+                    .textSelection(.enabled)
+                VStack(alignment: .leading, spacing: 20) {
+                    AboutAnswer(question: .aboutTitle1, answer: .aboutText1)
+                    AboutAnswer(question: .aboutTitle2, answer: .aboutText2)
+                    AboutAnswer(question: .aboutTitle3, answer: .aboutText3)
+                    AboutAnswer(question: .aboutTitle4, answer: .censorshipAnswer)
+                    AboutAnswer(question: .aboutTitle5, answer: .aboutText5)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
+            .padding([.horizontal, .bottom], 16)
         }
         .background(Theme.background)
         .titleBar(.about, close: close)
@@ -36,6 +44,10 @@ private struct AboutAnswer: View {
         .foregroundStyle(Theme.text)
         .textSelection(.enabled)
     }
+}
+
+extension Bundle {
+    var version: String { infoDictionary?["CFBundleShortVersionString"] as? String ?? "" }
 }
 
 extension AttributedString {

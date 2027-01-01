@@ -13,6 +13,11 @@ struct TextTests {
         #expect(String(localized: .statsConnectionsCount(12)) == "12 connections")
     }
 
+    @Test func aboutShowsTheVersion() {
+        #expect(Bundle.main.version.first?.isNumber == true)
+        #expect(String(localized: .aboutVersion("1.0")) == "Version 1.0")
+    }
+
     @Test func aboutLinksToTheSnowflakeSite() {
         let links = AttributedString.withLinks(.aboutText2).runs.compactMap(\.link)
         #expect(links == [URL(string: "https://snowflake.torproject.org")])

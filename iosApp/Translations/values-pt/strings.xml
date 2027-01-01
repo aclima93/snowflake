@@ -36,4 +36,7 @@
     <string name="settings_automation">Ligar e desligar automaticamente</string>
     <string name="settings_automation_context">Por exemplo, quando começas a carregar o dispositivo. Na app Atalhos, escolhe quando acontece e adiciona a ação “%1$s”.</string>
     <string name="settings_automation_create">Criar nos Atalhos</string>
+
+    <!-- About -->
+    <string name="about_version">Versão %s</string>
 </resources>
