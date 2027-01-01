@@ -1,6 +1,6 @@
 # 013: iOS app icon
 
-**Status:** in development. The owner approved the images
+**Status:** done. The owner approved the images
 
 ## Purpose
 

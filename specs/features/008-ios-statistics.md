@@ -1,6 +1,6 @@
 # 008: iOS statistics screen
 
-**Status:** decided. This is the second part of feature 8, after
+**Status:** done. This is the second part of feature 8, after
 [settings](008-ios-settings.md)
 
 ## Purpose

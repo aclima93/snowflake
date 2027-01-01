@@ -30,7 +30,6 @@ kotlin {
 
     iosArm64()
     iosSimulatorArm64()
-    // No macOS app yet. This target catches iOS-only code in the shared module.
     macosArm64()
 
     compilerOptions {

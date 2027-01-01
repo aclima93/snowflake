@@ -1,6 +1,6 @@
 # 009: iOS translations
 
-**Status:** in development. The owner settled its decisions (47 to 49)
+**Status:** done. The owner settled its decisions (47 to 49)
 
 ## Purpose
 
