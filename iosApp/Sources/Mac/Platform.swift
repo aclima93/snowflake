@@ -31,10 +31,17 @@ extension LocalizedStringResource {
     static let backgroundContext = settingsBackgroundContextMac
     static let backgroundBlocked = settingsLoginItemOff
     static let censorshipAnswer = aboutText4
+    static let chargingContext = settingsChargingContextMac
+    static let unmeteredContext = settingsUnmeteredContextMac
+    static let waitingUnmetered = snowflakeWaitingUnmeteredMac
+    static let waitingChargerUnmetered = snowflakeWaitingChargerUnmeteredMac
+    static let capacityWarning = settingsCapacityWarningMac
+    static let openSystem = settingsOpenSystemMac
 }
 
 extension HomeNotice {
-    var whenClosed: LocalizedStringResource { .homeNoticeClosedMac }
+    // The same with any settings, because an open window makes no difference
+    var text: Text { Text(.homeNoticeMac) }
 }
 
 extension Color {

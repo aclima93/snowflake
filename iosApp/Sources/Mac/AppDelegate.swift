@@ -7,6 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     lazy var model = AppModel.shared
     private(set) var window: NSWindow?
     private var lifecycle: ProxyLifecycle?
+    private var clickMonitor: Any?
     private var dockSetting: NSKeyValueObservation?
 
     func applicationDidFinishLaunching(_: Notification) {
@@ -67,7 +68,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.delegate = self
         window.center()
         window.setFrameAutosaveName("main")
+        clickMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseDown) { [weak self] event in
+            self?.closeSheet(with: event) == true ? nil : event
+        }
         return window
+    }
+
+    // Clicking on the home screen closes the screen over it, as on an iPad. By default, macOS ignores the click
+    private func closeSheet(with click: NSEvent) -> Bool {
+        guard let window, click.window === window, window.attachedSheet != nil,
+              // Without the title bar, which moves or closes the window
+              window.contentLayoutRect.contains(click.locationInWindow) else { return false }
+        model.closeSheet()
+        return true
     }
 
     func updateDockIcon() {
@@ -87,6 +100,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 extension AppDelegate: NSWindowDelegate {
     func windowWillClose(_: Notification) {
         window = nil
+        if let clickMonitor { NSEvent.removeMonitor(clickMonitor) }
+        clickMonitor = nil
         model.closeSheet()
         updateDockIcon()
     }

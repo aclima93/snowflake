@@ -7,6 +7,7 @@ struct SettingsScreen: View {
     @Environment(\.dynamicTypeSize) private var textSize
     let state: ViewModel.State
     let isBackgroundBlocked: Bool
+    let hasBattery: Bool
     let onEvent: (any ViewModel.Event) -> Void
     let openSystemSettings: () -> Void
     let close: () -> Void
@@ -18,16 +19,18 @@ struct SettingsScreen: View {
             background
             SettingsSwitch(
                 title: .settingsUnmetered,
-                context: .settingsUnmeteredContext,
+                context: .unmeteredContext,
                 isOn: state.config?.unmeteredOnly == true,
                 onChange: { onEvent(ViewModel.Event.UnmeteredOnlyChange(value: $0)) }
             )
-            SettingsSwitch(
-                title: .settingsCharging,
-                context: .settingsChargingContext,
-                isOn: state.config?.chargingOnly == true,
-                onChange: { onEvent(ViewModel.Event.ChargingOnlyChange(value: $0)) }
-            )
+            if hasBattery {
+                SettingsSwitch(
+                    title: .settingsCharging,
+                    context: .chargingContext,
+                    isOn: state.config?.chargingOnly == true,
+                    onChange: { onEvent(ViewModel.Event.ChargingOnlyChange(value: $0)) }
+                )
+            }
             CapacitySetting(state: state, onChange: { onEvent(ViewModel.Event.CapacityChange(value: $0)) })
             AutomationSetting()
         }
@@ -55,7 +58,7 @@ struct SettingsScreen: View {
                     }
                 }
                 .foregroundStyle(Theme.onNotice)
-                Button(.settingsOpenSystem, action: openSystemSettings)
+                Button(.openSystem, action: openSystemSettings)
             }
             .font(.app(14, relativeTo: .subheadline))
             .listRowBackground(Theme.notice)
@@ -120,7 +123,7 @@ private struct CapacitySetting: View {
             VStack(alignment: .trailing, spacing: 4) {
                 text.font(.app(14, relativeTo: .subheadline)).accessibilityHidden(true)
                 if state.capacityWasChanged {
-                    Text(.settingsCapacityWarning).font(.app(12, relativeTo: .caption))
+                    Text(.capacityWarning).font(.app(12, relativeTo: .caption))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .trailing)

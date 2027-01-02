@@ -1,5 +1,9 @@
 import UIKit
 
+enum Battery {
+    static let isPresent = true
+}
+
 extension AppModel {
     // Locking the screen stops the proxy, until iOS runs it in the background.
     // Without a charger, that is better than an unlocked device with an empty battery

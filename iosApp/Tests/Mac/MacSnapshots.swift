@@ -26,7 +26,12 @@ struct MacSnapshots {
 
     @Test(arguments: [ColorScheme.light, .dark])
     func settings(colorScheme: ColorScheme) {
-        assertSheet(Screens.settings, colorScheme: colorScheme)
+        assertSheet(Screens.settings(), colorScheme: colorScheme)
+    }
+
+    @Test(arguments: [ColorScheme.light, .dark])
+    func settingsWithoutBattery(colorScheme: ColorScheme) {
+        assertSheet(Screens.settings(hasBattery: false), colorScheme: colorScheme)
     }
 
     @Test(arguments: [ColorScheme.light, .dark])

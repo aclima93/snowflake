@@ -5,9 +5,9 @@ extension models.WaitingReason {
     var text: LocalizedStringResource {
         switch self {
         case .Internet: .snowflakeWaitingInternet
-        case .UnmeteredNetwork: .snowflakeWaitingUnmetered
+        case .UnmeteredNetwork: .waitingUnmetered
         case .Charger: .snowflakeWaitingCharger
-        case .ChargerAndUnmeteredNetwork: .snowflakeWaitingChargerUnmetered
+        case .ChargerAndUnmeteredNetwork: .waitingChargerUnmetered
         case .System: .snowflakeWaitingSystem
         }
     }

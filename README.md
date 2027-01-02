@@ -28,7 +28,7 @@ explain the plan, the decisions and what each system can't do.
 | **Run a Snowflake proxy** | ✅ | ✅ | ✅ |
 | **Keep running in the background** | ✅ | ✅ Only when iOS allows it, about 5 minutes every half hour on the first iPad tried | ✅ While the Mac is awake |
 | **Limit how many people to help** | ✅ | ✅ | ✅ |
-| **Run only on Wi-Fi or while charging** | ✅ | ✅ | ✅ |
+| **Run only on Wi-Fi or while charging** | ✅ | ✅ | ✅ While charging only on a Mac with a battery |
 | **Statistics** | ✅ | ✅ | ✅ |
 | **Settings and statistics included in device backups** | ✅ In the Google account's backup | ✅ In iCloud or computer backups | ✅ In backups such as Time Machine |
 | **Translations** | ✅ | ✅ The same ones | ✅ The same ones |
@@ -38,15 +38,11 @@ explain the plan, the decisions and what each system can't do.
 
 ## Screenshots
 
-### Android
+These are from Android. The other apps have the same screens.
 
-<img src="assets/screenshot_home.png" height="500" alt="Home screen"/><img src="assets/screenshot_about.png" height="500" alt="About screen"/><img src="assets/screenshot_settings.png" height="500" alt="Settings screen"/>
-
-### iOS and macOS
-
-<img src="iosApp/Tests/__Snapshots__/ScreenSnapshots/homeRunning.iOS26-iPhone-light.png" height="500" alt="Home screen on an iPhone"/>&nbsp;&nbsp;<img src="iosApp/Tests/Mac/__Snapshots__/MacSnapshots/homeRunning.light.png" height="500" alt="Home screen on a Mac"/>
-
-These come from the tests, so they always show the current app.
+| Home | Settings | Statistics | About |
+|---|---|---|---|
+| <img src="app/src/screenshotTestDefaultDebug/reference/io/bloco/snowflake/ui/ScreenSnapshotsKt/HomeRunning_light_d8fd8b44_0.png" height="400" alt="Home screen on Android"/> | <img src="app/src/screenshotTestDefaultDebug/reference/io/bloco/snowflake/ui/ScreenSnapshotsKt/Settings_light_d8fd8b44_0.png" height="400" alt="Settings on Android"/> | <img src="app/src/screenshotTestDefaultDebug/reference/io/bloco/snowflake/ui/ScreenSnapshotsKt/Stats_light_d8fd8b44_0.png" height="400" alt="Statistics on Android"/> | <img src="app/src/screenshotTestDefaultDebug/reference/io/bloco/snowflake/ui/ScreenSnapshotsKt/About_light_d8fd8b44_0.png" height="400" alt="About screen on Android"/> |
 
 ### iOS widgets
 

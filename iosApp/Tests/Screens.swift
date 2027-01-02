@@ -34,11 +34,12 @@ enum Screens {
         home(isEnabled: true, state: .Stopped.shared, waitingReason: .ChargerAndUnmeteredNetwork, connections: 12)
     }
 
-    static var settings: some View {
+    static func settings(hasBattery: Bool = true) -> some View {
         let config = models.AppConfig(isEnabled: true, background: true, unmeteredOnly: true, chargingOnly: false)
         return SettingsScreen(
             state: .init(config: config, capacity: models.Capacity.Specific(value: 2), capacityWasChanged: true),
             isBackgroundBlocked: true,
+            hasBattery: hasBattery,
             onEvent: { _ in },
             openSystemSettings: {},
             close: {}
