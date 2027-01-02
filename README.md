@@ -23,6 +23,7 @@ explain the plan, the decisions and what each system can't do.
 | | Android | iOS and iPadOS | macOS |
 |---|---|---|---|
 | **App** | ✅ Available | All of Android's screens, in development | The same screens, in development |
+| **Where to get it** | ✅ [Google Play](https://play.google.com/store/apps/details?id=io.bloco.snowflake), [F-Droid](https://f-droid.org/packages/io.bloco.snowflake) and [GitHub releases](https://github.com/blocoio/snowflake/releases) | App Store, soon | GitHub releases and Homebrew, soon |
 | **Minimum version** | Android 8.0 | 18 | 15, on Apple silicon |
 | **Run a Snowflake proxy** | ✅ | ✅ | ✅ |
 | **Keep running in the background** | ✅ | ✅ Only when iOS allows it, about 5 minutes every half hour on the first iPad tried | ✅ While the Mac is awake |
