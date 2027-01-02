@@ -102,10 +102,12 @@ struct MacSnapshots {
         // SwiftUI needs a moment to draw everything
         RunLoop.main.run(until: Date().addingTimeInterval(1))
 
+        // Each version draws some details of the controls in its own way
+        let version = ProcessInfo.processInfo.operatingSystemVersion.majorVersion
         assertSnapshot(
             of: window.image,
             as: .almostSameImage,
-            named: name,
+            named: "macOS\(version)-\(name)",
             testName: String(testName.prefix { $0 != "(" })
         )
         window.close()
