@@ -54,6 +54,7 @@ These would apply to an app written entirely in Swift too.
 | iOS limits how often a closed app can [update its widgets](https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date) | During a background run, widgets update only when the proxy starts and stops | Documented |
 | iOS gives widgets [little memory](https://developer.apple.com/forums/thread/713561), about 30 MB | Widgets can't use the shared Kotlin code, which takes 12 MB before drawing anything | Reported by developers. Our numbers are from the simulator |
 | iOS closes a suspended app that [keeps a shared file locked](https://developer.apple.com/documentation/xcode/sigkill) | On iOS, the database doesn't use SQLite's write-ahead log, which would keep it locked | Documented |
+| macOS only lets an app [share data with its widgets](https://developer.apple.com/documentation/xcode/accessing-app-group-containers) if an Apple account signed it | The Mac app can't have widgets while we sign it without one | Confirmed on the Mac |
 | SwiftUI draws the same controls differently on a Mac | Switches become checkboxes, and forms and buttons change too. Screens need small adjustments to look like the iOS ones | Confirmed on the Mac |
 
 ## Limits on every platform

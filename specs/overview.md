@@ -69,6 +69,7 @@ review once the owner has made its decisions and answered its questions.
 18. [iOS notification while the proxy runs](features/018-ios-notification.md)
 19. [Snowflake in the Shortcuts app](features/019-ios-shortcuts.md)
 20. [Say what Snowflake is waiting for](features/020-waiting-text.md), on every platform
+21. [macOS widgets](features/021-macos-widgets.md)
 
 Smaller changes for later:
 

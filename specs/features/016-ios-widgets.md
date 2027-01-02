@@ -25,7 +25,7 @@ Screen.
   them in English.
 - When the app closes, it asks iOS for a moment to stop the proxy and update the widget.
 
-Not in scope: the large sizes, the Apple Watch and macOS, which has a menu bar icon.
+Not in scope: the large sizes, the Apple Watch and [macOS](021-macos-widgets.md).
 
 ## What we found
 
