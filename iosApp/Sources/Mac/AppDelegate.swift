@@ -117,7 +117,9 @@ extension NSWindow {
             defer: false
         )
         // Screens in a window made by hand don't know that they are open
-        window.contentView = NSHostingView(rootView: screen.environment(\.scenePhase, .active))
+        let content = NSHostingView(rootView: screen.environment(\.scenePhase, .active))
+        content.sceneBridgingOptions = .toolbars
+        window.contentView = content
         window.contentMinSize = CGSize(width: 400, height: 560)
         window.contentMaxSize = CGSize(width: 400, height: CGFloat.greatestFiniteMagnitude)
         window.title = String(localized: .appName)

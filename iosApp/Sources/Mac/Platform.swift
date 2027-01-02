@@ -60,8 +60,7 @@ extension View {
                 ScreenTitle(title: title)
                 Button(.close, systemImage: "xmark", action: close)
                     .labelStyle(.iconOnly)
-                    .buttonStyle(.borderless)
-                    .font(.title3)
+                    .closeButtonStyle()
                     .keyboardShortcut(.cancelAction)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -71,10 +70,24 @@ extension View {
         .background(Theme.background)
     }
 
+    // The window has the toolbar
+    func inNavigation() -> some View { self }
+
     func sheetSize() -> some View { frame(width: 400, height: 600) }
 
     // On a Mac, switches are checkboxes and forms are narrow by default
     func appControls() -> some View { toggleStyle(WideSwitch()).formStyle(.grouped) }
+}
+
+private extension View {
+    @ViewBuilder
+    func closeButtonStyle() -> some View {
+        if #available(macOS 26, *) {
+            buttonStyle(.glass).buttonBorderShape(.circle).controlSize(.large)
+        } else {
+            buttonStyle(.borderless).font(.title3)
+        }
+    }
 }
 
 private struct WideSwitch: ToggleStyle {

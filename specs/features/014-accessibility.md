@@ -13,7 +13,7 @@ only read the code. The contrast of every text is above the recommended minimum 
 
 | | Problem | Platform | Fix |
 |---|---|---|---|
-| 1 | The three buttons at the top overlap with very large text | iOS | Icons stop growing. Holding one shows it large, with its name |
+| 1 | The three buttons at the top overlap with very large text | iOS | The system's toolbar limits their size, and the logo gets smaller so that all three fit. Holding one shows it large, with its name |
 | 2 | Words break in the middle in the home screen's boxes with very large text | iOS | One box per row |
 | 3 | The statistics table shrinks to small text, even for someone who chose the largest | iOS | A list instead of the table |
 | 4 | TalkBack should read switches as "selected" and not as on or off | Android | Mark them as switches |

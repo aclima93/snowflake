@@ -10,6 +10,8 @@ Let people run the proxy from an iPhone or iPad, and see what it does.
 
 - A home screen with the parts, order and colors of the Android one, built with Apple's own controls. It uses
   the Android app's font, logo and illustration.
+- The buttons for about, statistics and settings are in the system's toolbar, in one group. From iOS 26 they share a
+  Liquid Glass bubble. Older versions show plain icons.
 - `ProxyRunner` in `shared` starts and stops the proxy. It runs while Snowflake is enabled, the app is open and
   the network is allowed. Android keeps using WorkManager.
 - The saved "Wi-Fi only" setting applies, and it is on by default. Mobile data, personal hotspots and Low Data
@@ -28,6 +30,7 @@ running in the background (feature 11) and an app icon.
 | Coming back within 30 seconds | Nothing changes | "Starting…" until 30 seconds have passed since it stopped |
 | Screen | Turns off as usual | Stays on while the proxy is active |
 | Battery optimization warning | Shown when needed | Does not exist. A notice about keeping the app open takes its place |
+| Buttons at the top | Three icons beside the logo | The same, in the system's toolbar |
 | Traffic numbers | "654 MB" | "653.7 MB", in Apple's format |
 
 ## Acceptance criteria

@@ -95,6 +95,11 @@ extension View {
         }
     }
 
+    // Toolbars need it on iOS
+    func inNavigation() -> some View {
+        NavigationStack { navigationBarTitleDisplayMode(.inline) }.tint(Theme.text)
+    }
+
     func sheetSize() -> some View { self }
     func appControls() -> some View { self }
 }
