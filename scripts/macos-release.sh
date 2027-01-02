@@ -1,5 +1,6 @@
 #!/bin/bash
-# Makes the .dmg of the macOS app and puts it in a draft release on GitHub, which stays hidden until someone publishes it
+# Makes the .dmg of the macOS app on this Mac, to try it, and puts it in a draft release on GitHub
+# The "macOS release" workflow makes the ones to publish, because only GitHub can prove which code they came from
 # With --build-only, it only makes the .dmg, from the code as it is
 #
 # Usage: bash scripts/macos-release.sh [--build-only]
@@ -51,20 +52,11 @@ fi
 make_dmg
 
 notes=iosApp/build/release/notes.md
-sed -e "s|REPOSITORY|$repository|" -e "s|TAG|$tag|" .github/macos-release-notes.md >"$notes"
-draft=$(gh release list -R "$repository" --limit 100 --json tagName --jq ".[] | select(.tagName == \"$tag\") | .tagName")
-if [ -z "$draft" ]; then
-    gh release create "$tag" -R "$repository" --draft --prerelease --target "$commit" \
-        --title "Snowflake for macOS $version" --notes-file "$notes"
-else
-    gh release edit "$tag" -R "$repository" --draft --prerelease --target "$commit" \
-        --title "Snowflake for macOS $version" --notes-file "$notes"
-fi
-gh release upload "$tag" "$dmg" -R "$repository" --clobber
-
-hash=$(shasum -a 256 "$dmg" | cut -d' ' -f1)
-uploaded=$(gh release view "$tag" -R "$repository" --json assets --jq '.assets[] | select(.name == "Snowflake.dmg") | .digest')
-[ "$uploaded" = "sha256:$hash" ] || fail "The file on GitHub isn't the one made here. Run this again"
-
-echo "The draft $tag has the .dmg made from ${commit:0:7}, with the SHA-256 $hash"
-echo "Try it, then publish it in https://github.com/$repository/releases"
+{
+    echo "**Only for testing. Don't publish this one.** It was made on a developer's Mac, so nobody can check its code."
+    echo
+    # GitHub only attests what it builds
+    sed '/^<!-- attestation -->$/,/^<!-- end -->$/d' .github/macos-release-notes.md
+} >"$notes"
+update_macos_draft "$repository" "$version" "$commit" "Snowflake for macOS $version (test)" "$notes" "$dmg"
+echo "Get it from https://github.com/$repository/releases"

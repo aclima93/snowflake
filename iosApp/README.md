@@ -133,16 +133,22 @@ swiftlint lint --strict
 
 ## Release
 
-The macOS app is shared as a `.dmg` in GitHub's releases. To make one, change `MARKETING_VERSION` of `SnowflakeMac` in
-`project.yml` and merge it. Then, from the folder above this one:
+The macOS app is shared as a `.dmg` in GitHub's releases. For a new version, change `MARKETING_VERSION` of `SnowflakeMac`
+in `project.yml` and merge it. Then there are two ways to make a draft release, which stays hidden until someone publishes
+it:
+
+- **To publish:** start the "macOS release" workflow in GitHub's Actions tab. It tests the app, makes the `.dmg` and attests
+  that GitHub built it. It can wait hours for a free Mac.
+- **To test:** run the script below on a Mac, from the folder above this one. Nobody else can check which code it came from,
+  so don't publish it.
 
 ```sh
 git pull
 bash scripts/macos-release.sh
 ```
 
-It needs [fastlane](https://fastlane.tools) and [GitHub's command line tool](https://cli.github.com), signed in to an
-account that can write to the repository. It makes the `.dmg` in `build/release` and a draft release, which stays hidden
-until someone publishes it. Running it again updates that draft. With `--build-only`, it only makes the `.dmg`.
+The script needs [fastlane](https://fastlane.tools) and [GitHub's command line tool](https://cli.github.com), signed in to
+an account that can write to the repository. With `--build-only`, it only makes the `.dmg`, in `build/release`.
 
-The [spec](../specs/features/015-macos-release.md) explains how people can check the file.
+Each version has one draft, and both update it. The [spec](../specs/features/015-macos-release.md) explains how people can
+check the file.

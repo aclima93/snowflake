@@ -71,9 +71,9 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 62 | The macOS menu bar icon is the snowflake of the iOS icon as a stencil | Matches the app and the other icons in the menu bar | macOS picks white or black, depending on the menu bar |
 | 63 | On macOS, the Dock icon shows only while the window is open, and the menu has an option to never show it | An app that stays open doesn't take up space in the Dock | Harder to notice that the app is running |
 | 64 | While Snowflake is off, the menu bar icon has a slash across the snowflake, with a wide gap around it. While it is on, it is the whole snowflake | People can see the state without opening the menu | It follows the switch. It doesn't show when Snowflake is on but its settings keep it stopped |
-| 65 | The macOS app is shared as a `.dmg` in GitHub's releases, first without Apple's signature and as a pre-release, with a hash and the attestation that GitHub adds to immutable releases | Free, and anyone can check that they have the published file | macOS blocks the first launch until people allow it in System Settings |
+| 65 | The macOS app is shared as a `.dmg` in GitHub's releases, first without Apple's signature and as a pre-release, with a hash and an attestation | Free, and anyone can check where the file came from | macOS blocks the first launch until people allow it in System Settings |
 | 66 | Bloco's Apple membership signs it later, if Bloco has one and agrees | People see that name when they open the app | Depends on Bloco |
-| 67 | fastlane builds and packages the Apple apps | The iOS app will go to TestFlight, so both share one tool | One more tool than a script |
+| 67 | fastlane builds and packages the Apple apps, and GitHub Actions runs it | The iOS app will go to TestFlight, so both share one pipeline | One more tool than a script |
 | 68 | Published releases are immutable | Nobody can replace a file that people already checked | A mistake needs a new version |
 | 69 | Versions are tagged `macos-0.1`, and later `ios-0.1` when the owner is happy with the iOS app | They don't mix with Android's versions | Each app has its own numbers |
 | 70 | Widgets read the app's own settings and statistics, with Swift code of their own | One place for the data. The shared Kotlin code takes too much of the memory that iOS gives widgets | That code depends on the format of the app's files. A test compares both. Replaced by decision 89 |
@@ -106,7 +106,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 97 | The privacy file gives "checks for free space" (E174.1) as the reason for a function that SQLite uses to find the type of disk | Apple's list has no reason for that, and apps without one can be refused | Not exactly what happens. Apple may ask |
 | 98 | Traffic counts 1000 bytes in a KB, on every platform | Snowflake divides by 1000, and the app multiplied by 1024, so it showed 2.4% too much | Days saved before keep the old numbers |
 | 99 | On iOS and macOS, the app downloads the list of STUN servers before the proxy starts, when it is older than two days, and not when the app opens | Contacting the Tor Project can be a risk for people who never turn Snowflake on. It also works on a Mac that never sleeps | The proxy can start up to 5 seconds later. Android still downloads it when the app opens |
-| 100 | The owner makes macOS releases on their own Mac with a script, not in GitHub Actions | GitHub rarely has a free Mac, and a release waited hours. No runner on the owner's Mac either, as in decision 18 | Nobody can confirm which code a release was built from |
+| 100 | GitHub Actions makes the macOS releases that are published. To try one sooner, a script makes it on the owner's Mac | Only GitHub can prove to others which code a release came from, and tests don't have to wait for its Macs | A public release can wait hours for a free Mac |
 
 ## Open
 

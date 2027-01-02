@@ -14,14 +14,18 @@ Only do step 4 if the check passes.
 
 ## Check the download
 
-This confirms that your file is the one in this release. Compare the result with the SHA-256 next to the file, below:
+<!-- attestation -->
+With [GitHub's command line tool](https://cli.github.com), this confirms that GitHub built the file from the code in this
+repository:
+
+```sh
+gh attestation verify Snowflake.dmg -R REPOSITORY
+```
+
+Without it, you can only confirm that your file is the one in this release.
+<!-- end -->
+Compare the result of this command with the SHA-256 next to the file, below:
 
 ```sh
 shasum -a 256 Snowflake.dmg
-```
-
-[GitHub's command line tool](https://cli.github.com) can compare them for you:
-
-```sh
-gh release verify-asset TAG Snowflake.dmg -R REPOSITORY
 ```

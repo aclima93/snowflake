@@ -70,3 +70,17 @@ build_apple_app() { # scheme, destination
         -destination "$2" \
         -derivedDataPath iosApp/build
 }
+
+# Creates the draft release, or updates the one there is, so that there is only one for each version
+update_macos_draft() { # repository, version, commit, title, notes, .dmg
+    local tag=macos-$2 action=create draft hash uploaded
+    draft=$(gh release list -R "$1" --limit 100 --json tagName --jq ".[] | select(.tagName == \"$tag\") | .tagName")
+    [ -z "$draft" ] || action=edit
+    gh release "$action" "$tag" -R "$1" --draft --prerelease --target "$3" --title "$4" --notes-file "$5"
+    gh release upload "$tag" "$6" -R "$1" --clobber
+
+    hash=$(shasum -a 256 "$6" | cut -d' ' -f1)
+    uploaded=$(gh release view "$tag" -R "$1" --json assets --jq '.assets[] | select(.name == "Snowflake.dmg") | .digest')
+    [ "$uploaded" = "sha256:$hash" ] || fail "The file on GitHub isn't the one made here. Run this again"
+    echo "The draft $tag has the .dmg made from ${3:0:7}, with the SHA-256 $hash"
+}
