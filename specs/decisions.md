@@ -110,6 +110,11 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 101 | The Mac's home notice only says that Snowflake keeps running with the window closed, and stops while the Mac sleeps | "Keep this app open to help the most" is true on iOS, but on a Mac an open window makes no difference | The notice no longer names the conditions that are on. The settings and the waiting text do |
 | 102 | On a Mac without a battery, the settings don't show "Charging only" | It would never do anything there | The same app shows different settings on different Macs |
 | 103 | The Mac app replaces Android's texts that don't fit a Mac, such as the one that only names WiFi | Many Macs use a cable, and "service" and "device battery" mean little there | Six more texts to translate. Until then, other languages show Android's, or English for the button |
+| 105 | The widgets of the Mac app wait until Bloco's Apple account signs it | macOS doesn't let an app share data with its widgets without one, so nobody could use them | Until then, only the menu bar icon shows that Snowflake is running |
+| 106 | The Mac has the same two widgets as iOS, with and without a switch, in small and medium | They look the same everywhere and share their code | They repeat part of what the menu bar icon does |
+| 107 | On a Mac, turning Snowflake on with a switch outside the app doesn't open its window | The app keeps running without one, as on Android | Differs from iOS, where the app has to open (decisions 71 and 74) |
+| 108 | From macOS 26, the switch can also go in Control Center | The code is almost the same as on iOS | macOS 15 doesn't have it. The menu bar icon already turns Snowflake on and off |
+| 109 | Without an Apple account, the Mac app builds without widgets | Anyone can still build and test the project | The project has two ways to build the Mac app |
 
 ## Open
 

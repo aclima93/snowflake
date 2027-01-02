@@ -1,6 +1,6 @@
 # 021: macOS widgets
 
-**Status:** waiting for the owner's decisions. No code yet
+**Status:** the owner settled its decisions (105 to 109). The code waits for Bloco's Apple account
 
 ## Purpose
 
@@ -16,6 +16,9 @@ Show on the Mac's desktop and in Notification Center whether Snowflake is runnin
 - Turning Snowflake on with a switch doesn't open the window. If the app is closed, it opens as it does at login, with
   only its menu bar icon.
 - Clicking anywhere else on a widget opens the window.
+- Without an Apple account, the project builds the app without widgets. Everything else works.
+
+Before any code, the Mac app has to be signed with Bloco's Apple account. The next section says why.
 
 Not in scope: the large sizes, and the round and rectangular ones, which don't exist on macOS.
 
@@ -50,16 +53,6 @@ of a switch, and how much memory a widget can use.
 
 The menu bar icon already shows the state and turns Snowflake on and off. The widgets add today's numbers, and a place
 that stays visible when macOS hides menu bar icons.
-
-## Decisions for the owner
-
-| | Question | Recommendation | Instead |
-|---|---|---|---|
-| 1 | When to write the code? | After the Mac app is signed with Bloco's Apple account | Now, tested only on a Mac with an account. Nobody could use it until then |
-| 2 | Which widgets? | The same two as on iOS, in small and medium | Only the one with a switch |
-| 3 | Does turning it on open the window? | No, as on Android | Yes, as on iOS |
-| 4 | Add the switch to Control Center, from macOS 26? | Yes. The code is almost the same as on iOS | No, because the menu bar icon is there already |
-| 5 | What happens when someone builds the app without an account? | The app has no widgets, and everything else works | An account becomes necessary to build it |
 
 ## Risks
 
