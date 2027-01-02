@@ -3,6 +3,7 @@ import SwiftUI
 
 struct HomeScreen: View {
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let state: ui.home.HomeViewModel.State
     let onEnabledChange: (Bool) -> Void
     let openAbout: () -> Void
@@ -25,6 +26,8 @@ struct HomeScreen: View {
         }
         .animation(.default, value: isEnabled)
         .animation(.default, value: state.waitingReason)
+        .toolbar { toolbar }
+        .inNavigation()
         .onChange(of: state.snowflakeState.isRunning) {
             // While it is on, the reason follows
             if isEnabled, state.snowflakeState.isRunning == false { return }
@@ -42,8 +45,6 @@ struct HomeScreen: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: 16) {
-            header
-
             Spacer()
 
             Button(action: openAbout) {
@@ -92,37 +93,58 @@ struct HomeScreen: View {
         return state.waitingReason == nil ? .snowflakeEnabled : .snowflakeWaiting
     }
 
-    private var header: some View {
-        HStack {
-            Image(.logo)
-                .foregroundStyle(Theme.primary)
-                .accessibilityLabel(Text(.appName))
-            Spacer()
-            headerButton(.about, icon: "info.circle", action: openAbout)
-            headerButton(.stats, icon: "chart.bar", action: openStats)
-            headerButton(.settings, icon: "gearshape", action: openSettings)
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        logo
+        #if os(macOS)
+            flexibleSpace
+        #endif
+        // In a group, they share one glass bubble
+        ToolbarItemGroup(placement: .primaryAction) {
+            Button(.about, systemImage: "info.circle", action: openAbout)
+            Button(.stats, systemImage: "chart.bar", action: openStats)
+            Button(.settings, systemImage: "gearshape", action: openSettings)
         }
-        .padding(.vertical, 4)
-        // Larger icons would overlap. Holding one shows it, and its name, in the middle of the screen
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
-    private func headerButton(
-        _ label: LocalizedStringResource,
-        icon: String,
-        action: @escaping () -> Void
-    ) -> some View {
-        Button(action: action) {
-            Image(systemName: icon)
-                .font(.title2)
-                .foregroundStyle(Theme.text)
-                .frame(width: 44, height: 44)
+    private var logoHeight: CGFloat {
+        #if os(macOS)
+            // Leaves space for the window's buttons
+            20
+        #else
+            // With very large text the icons need more space, and iOS would hide some of them in a menu
+            dynamicTypeSize.isAccessibilitySize ? 20 : 25
+        #endif
+    }
+
+    #if os(macOS)
+        // Without it, the buttons are next to the logo
+        @ToolbarContentBuilder
+        private var flexibleSpace: some ToolbarContent {
+            if #available(macOS 26, *) {
+                ToolbarSpacer(.flexible)
+            } else {
+                ToolbarItem { Spacer() }
+            }
         }
-        .buttonStyle(.borderless)
-        .accessibilityLabel(label)
-        .accessibilityShowsLargeContentViewer {
-            Image(systemName: icon)
-            Text(label)
+    #endif
+
+    @ToolbarContentBuilder
+    private var logo: some ToolbarContent {
+        let item = ToolbarItem(placement: .navigation) {
+            Image(.logo)
+                .resizable()
+                .scaledToFit()
+                .frame(height: logoHeight)
+                .fixedSize()
+                .foregroundStyle(Theme.primary)
+                .accessibilityLabel(Text(.appName))
+        }
+        // It isn't a button, so it has no glass
+        if #available(iOS 26, macOS 26, *) {
+            item.sharedBackgroundVisibility(.hidden)
+        } else {
+            item
         }
     }
 

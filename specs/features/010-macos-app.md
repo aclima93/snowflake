@@ -12,6 +12,8 @@ Let people help from a Mac, where the proxy can run for as long as the computer 
   screens, texts, icon and shared Kotlin as the iOS app.
 - One narrow window with the home screen. Settings, statistics and about open over it, as on iOS.
   Clicking on the home screen behind them closes them, as on an iPad. So do their close button and the Esc key.
+- The logo and the three buttons are in the window's toolbar, beside the window's own buttons. From macOS 26, the three share a
+  Liquid Glass bubble, and the button that closes each screen is made of glass too.
 - The window always opens in front, with the app's menus in the menu bar, even if another app is in use.
 - Only one copy of the app can be open for each person who uses the Mac. Opening another, such as the one in the
   `.dmg`, shows the window of the first one and closes the new one.

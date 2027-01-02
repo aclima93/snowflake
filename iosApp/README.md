@@ -115,8 +115,9 @@ All of them use Xcode 26.6. To test on iOS 18.6, install it with [xcodes](https:
     -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M4),OS=18.6' \
 ```
 
-The images of the macOS app are in `Tests/Mac/__Snapshots__`, recorded on macOS 26. They don't show the gray
-drawing on the home screen while Snowflake is off, because macOS leaves out filters.
+The images of the macOS app are in `Tests/Mac/__Snapshots__`, recorded on macOS 26. They don't show the
+window's toolbar, which has the logo and the buttons, or the gray drawing on the home screen while Snowflake is off,
+because macOS leaves them out.
 
 After changing a screen on purpose, put `TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all` before `xcodebuild` to
 record new images. That run always fails. Look at the images, then run the tests again without it.
