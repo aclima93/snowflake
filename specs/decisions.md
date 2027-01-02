@@ -109,6 +109,7 @@ reason, "Why" records the main argument for the option chosen, to be corrected i
 | 100 | GitHub Actions makes the macOS releases that are published. To try one sooner, a script makes it on the owner's Mac | Only GitHub can prove to others which code a release came from, and tests don't have to wait for its Macs | A public release can wait hours for a free Mac |
 | 101 | The Mac's home notice only says that Snowflake keeps running with the window closed, and stops while the Mac sleeps | "Keep this app open to help the most" is true on iOS, but on a Mac an open window makes no difference | The notice no longer names the conditions that are on. The settings and the waiting text do |
 | 102 | On a Mac without a battery, the settings don't show "Charging only" | It would never do anything there | The same app shows different settings on different Macs |
+| 103 | The Mac app replaces Android's texts that don't fit a Mac, such as the one that only names WiFi | Many Macs use a cable, and "service" and "device battery" mean little there | Six more texts to translate. Until then, other languages show Android's, or English for the button |
 
 ## Open
 

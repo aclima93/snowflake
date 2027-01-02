@@ -27,6 +27,13 @@
     <string name="settings_background_context_mac">Open the app when you log in</string>
     <string name="settings_login_item_off">Snowflake is off in your Mac’s login items, so it won’t open when you log in</string>
     <string name="home_notice_mac">Snowflake keeps running when you close this window, and stops while your Mac sleeps.</string>
+    <!-- These replace the texts with the same name without "_mac" -->
+    <string name="settings_charging_context_mac">Only run while your Mac is plugged in</string>
+    <string name="settings_unmetered_context_mac">Only run if connected to an unmetered network like Wi-Fi or Ethernet</string>
+    <string name="snowflake_waiting_unmetered_mac">It needs an unmetered network like Wi-Fi or Ethernet.</string>
+    <string name="snowflake_waiting_charger_unmetered_mac">It needs a charger and an unmetered network like Wi-Fi or Ethernet.</string>
+    <string name="settings_capacity_warning_mac">Applies the next time Snowflake starts</string>
+    <string name="settings_open_system_mac">Open System Settings</string>
     <string name="menu_open">Open Snowflake</string>
     <string name="menu_show_in_dock">Show in Dock</string>
     <string name="menu_quit">Quit Snowflake</string>

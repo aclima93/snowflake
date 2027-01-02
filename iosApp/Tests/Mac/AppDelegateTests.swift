@@ -65,6 +65,38 @@ extension AppModelTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
+    func clickingOutsideAScreenClosesIt() async throws {
+        let delegate = AppDelegate()
+        delegate.model = makeModel()
+        let arguments = setShowsInDock(true)
+        defer { UserDefaults.standard.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain) }
+        delegate.openAbout()
+        defer { delegate.window?.close() }
+        let window = try #require(delegate.window)
+        try await wait { window.attachedSheet != nil }
+
+        try click(window.attachedSheet, at: CGPoint(x: 200, y: 300))
+        try click(window, at: CGPoint(x: 200, y: window.frame.height - 5))
+        #expect(delegate.model.sheet?.id == "about")
+
+        try click(window, at: CGPoint(x: 200, y: 20))
+        #expect(delegate.model.sheet == nil)
+        try await wait { window.attachedSheet == nil }
+    }
+
+    private func click(_ window: NSWindow?, at point: CGPoint) throws {
+        let window = try #require(window)
+        // The release first, because macOS waits for it after a press on a title bar
+        for type in [NSEvent.EventType.leftMouseUp, .leftMouseDown] {
+            let event = try #require(NSEvent.mouseEvent(
+                with: type, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1
+            ))
+            if type == .leftMouseUp { NSApp.postEvent(event, atStart: false) } else { NSApp.sendEvent(event) }
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
     func theProxyMenuSaysWhatItWillDo() async throws {
         let model = makeModel()
         try await wait { model.home.value.config != nil }

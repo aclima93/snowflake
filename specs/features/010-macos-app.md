@@ -1,6 +1,6 @@
 # 010: macOS app
 
-**Status:** in development. The owner settled its decisions (57 to 64, 93 to 95, 101 and 102)
+**Status:** in development. The owner settled its decisions (57 to 64, 93 to 95, 101 to 103)
 
 ## Purpose
 
@@ -11,6 +11,7 @@ Let people help from a Mac, where the proxy can run for as long as the computer 
 - A native SwiftUI app for macOS 15 or later on Apple silicon. It is a second target in `iosApp`, with the same
   screens, texts, icon and shared Kotlin as the iOS app.
 - One narrow window with the home screen. Settings, statistics and about open over it, as on iOS.
+  Clicking on the home screen behind them closes them, as on an iPad. So do their close button and the Esc key.
 - The window always opens in front, with the app's menus in the menu bar, even if another app is in use.
 - Only one copy of the app can be open for each person who uses the Mac. Opening another, such as the one in the
   `.dmg`, shows the window of the first one and closes the new one.
@@ -65,11 +66,17 @@ Not tried: a real connection, the menu bar icon, opening at login and sleep.
 | Below "Run in the background" | Open the app when you log in |
 | Home notice | Snowflake keeps running when you close this window, and stops while your Mac sleeps. |
 | Menu of the icon | Turn On Snowflake, or Turn Off Snowflake while it is on · Open Snowflake · Show in Dock · Quit Snowflake |
+| Settings, below "Charging only" | Only run while your Mac is plugged in |
+| Settings, below "Unmetered network only" | Only run if connected to an unmetered network like Wi-Fi or Ethernet |
+| Settings, after changing how many people to help | Applies the next time Snowflake starts |
+| Settings, the button below a login item that is off | Open System Settings |
+| Home screen, while waiting for an unmetered network | It needs an unmetered network like Wi-Fi or Ethernet. · It needs a charger and an unmetered network like Wi-Fi or Ethernet. |
 | Menus | About Snowflake · Settings… · Proxy |
 | Proxy menu | Turn On Snowflake · Turn Off Snowflake |
 | Settings, if the login item is turned off in System Settings | Snowflake is off in your Mac’s login items, so it won’t open when you log in |
 
-They go in `iosApp/Translations`, with Portuguese first (decision 48).
+They go in `iosApp/Translations`, with Portuguese first (decision 48). In the other languages, the ones that replace a
+text of Android show Android's translation until they have their own.
 
 ## Risks
 

@@ -53,6 +53,12 @@ extension LocalizedStringResource {
     static let backgroundContext = settingsBackgroundContextIos
     static let backgroundBlocked = settingsBackgroundRefreshOff
     static let censorshipAnswer = aboutText4Ios
+    static let chargingContext = settingsChargingContext
+    static let unmeteredContext = settingsUnmeteredContext
+    static let waitingUnmetered = snowflakeWaitingUnmetered
+    static let waitingChargerUnmetered = snowflakeWaitingChargerUnmetered
+    static let capacityWarning = settingsCapacityWarning
+    static let openSystem = settingsOpenSystem
 }
 
 extension HomeNotice {

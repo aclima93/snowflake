@@ -16,6 +16,15 @@ OUTPUT = HERE / "Sources/Localizable.xcstrings"
 # Languages with a different name on iOS
 LANGUAGES = {"zh-rCN": "zh-Hans"}
 
+# macOS's own versions of Android's texts. In a language without them, Android's translation is better than English
+MAC_VERSIONS = [
+    "settings_charging_context",
+    "settings_unmetered_context",
+    "snowflake_waiting_unmetered",
+    "snowflake_waiting_charger_unmetered",
+    "settings_capacity_warning",
+]
+
 
 def language_of(file):
     qualifier = file.parent.name.removeprefix("values").removeprefix("-")
@@ -48,6 +57,10 @@ def read(folder):
 
 def main():
     texts = read(ANDROID) | read(IOS)
+    for name in MAC_VERSIONS:
+        texts[f"{name}_mac"]["localizations"] = (
+            texts[name]["localizations"] | texts[f"{name}_mac"]["localizations"]
+        )
     languages = {language for text in texts.values() for language in text["localizations"]}
     for text in texts.values():
         # iOS shows the name of the text when a translation is missing, so English takes its place
