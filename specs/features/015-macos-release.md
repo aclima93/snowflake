@@ -1,6 +1,6 @@
 # 015: Sharing the macOS app on GitHub
 
-**Status:** in development. The owner settled its decisions (65 to 69)
+**Status:** in development. The owner settled its decisions (65 to 69 and 100)
 
 ## Purpose
 
@@ -31,6 +31,13 @@ On the owner's Mac, with the app as it is in development:
   no other tools.
 - The app only has an ad hoc signature, which names no developer. macOS's own check, `spctl`, rejects the app and the
   image, as expected.
+- Downloaded with a browser, the app doesn't open at first: "Apple could not verify "Snowflake.app" is free of malware".
+  The browser marks the file as downloaded, and that mark makes macOS look for Apple's check. An app built on the same Mac
+  has no mark, so it opens without the message.
+- Some releases in GitHub Actions waited hours for a free Mac, and some never started.
+- Two builds of the same code, in the same folder and without their signatures, differ in 3 of 32 files. In the main
+  program it is 141 bytes of 32 MB: an identifier, and an order that changes every time. So other people can't yet build
+  the app and get exactly the same file.
 - The personal team used to try the iOS app is free. It can't make a Developer ID certificate.
 
 ## How it works
@@ -39,9 +46,13 @@ Start with what is free, and add Apple's signature once there is a membership. f
 runs fastlane, so the iOS app can use the same pipeline for TestFlight.
 
 1. **A fastlane lane**, `mac dmg`, builds the app and makes the `.dmg`. It does the same on a Mac and in CI.
-2. **A GitHub Actions workflow** that the owner starts by hand, from `main` only. It runs the macOS tests, runs the lane,
-   adds the attestation and creates a **draft** pre-release with the `.dmg`. Nobody sees it until the owner publishes it.
-3. **The release text** explains how to check the file and how to open the app:
+2. **A GitHub Actions workflow** for public releases, that the owner starts by hand, from `main` only. It runs the macOS
+   tests, runs the lane, adds the attestation and creates a **draft** pre-release with the `.dmg`. Nobody sees it until the
+   owner publishes it.
+3. **A script**, `scripts/macos-release.sh`, for tests, that the owner runs on their own Mac when they don't want to wait for
+   GitHub. It stops unless the code is the latest `main`, with no other changes, and the version is new. The draft says that
+   it is only for testing, because nobody else can check which code it came from.
+4. **The release text** explains how to check the file and how to open the app:
 
    ```sh
    shasum -a 256 Snowflake.dmg
@@ -50,8 +61,11 @@ runs fastlane, so the iOS app can use the same pipeline for TestFlight.
 
    The workflow puts the name of its own repository in that command, so the same files work in Bloco's repository.
 
-4. **[Immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)**,
+5. **[Immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)**,
    a setting of the repository. After publishing, nobody can replace the file or move its tag.
+
+Each version has one draft. The workflow and the script both update it, and replace its title, text and file together. So
+the workflow has to run last, before publishing.
 
 The attestation proves that GitHub built the file, but not with which tools. So the workflow uses a fixed version of XcodeGen
 and checks its hash. GitHub actions follow their major version, such as `v6`, and Xcode is the one that GitHub's Mac has.
@@ -76,12 +90,14 @@ try them.
 
 ## What does what
 
-| | fastlane | GitHub Actions |
-|---|---|---|
-| Runs | On a Mac and in CI | Only in CI |
-| Build, certificates, notarization, TestFlight | Yes | No |
-| `.dmg` | A lane that calls Apple's `hdiutil`, because fastlane has no action for it | No |
-| Attestation, hash and draft release | No | Yes |
+| | fastlane | GitHub Actions | Script |
+|---|---|---|---|
+| Runs | On a Mac and in CI | Only in CI | On a Mac |
+| Build, certificates, notarization, TestFlight | Yes | No | No |
+| `.dmg` | A lane that calls Apple's `hdiutil`, because fastlane has no action for it | No | No |
+| Tests | No | Yes | No. CI already runs them for every pull request |
+| Draft release | No | Yes, to publish | Yes, for testing |
+| Attestation | No | Yes | No |
 
 The repository already used fastlane to upload the Android app to Google Play. That lane doesn't change.
 
@@ -103,16 +119,19 @@ The Mac App Store, the TestFlight lane itself, updates from inside the app, Inte
   items. This has to be tried.
 - Certificates and keys in GitHub are valuable. They would go in a separate environment that needs the owner's approval
   for every use, and never be available to pull requests.
-- GitHub's macOS machines are scarce, so a release can take hours to start.
+- GitHub's macOS machines are scarce, so a public release can take hours to start.
+- Someone could publish a draft made by the script by mistake. Its title and text say not to.
 
 ## Acceptance criteria
 
 1. `bundle exec fastlane mac dmg` makes the `.dmg` on a Mac, and the workflow runs the same lane.
-2. The workflow only runs when the owner starts it, and creates a draft release.
+2. The workflow only runs when the owner starts it, and creates a draft release or updates the one there is.
 3. `gh attestation verify` accepts the published `.dmg`, and rejects it after changing one byte.
 4. The hash on the release page is the hash of the downloaded file.
 5. On another Mac, or another account, the app opens from the downloaded `.dmg` by following the release text.
-6. With Developer ID: the same Mac opens it with no trip to System Settings, and `spctl` accepts it.
+6. The script stops, and changes nothing on GitHub, with changes that aren't in a commit, outside the latest `main`, or when
+   the version is already published.
+7. With Developer ID: the same Mac opens it with no trip to System Settings, and `spctl` accepts it.
 
 ## Before the first public release
 

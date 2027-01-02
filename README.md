@@ -23,6 +23,7 @@ explain the plan, the decisions and what each system can't do.
 | | Android | iOS and iPadOS | macOS |
 |---|---|---|---|
 | **App** | ✅ Available | All of Android's screens, in development | The same screens, in development |
+| **Where to get it** | ✅ [Google Play](https://play.google.com/store/apps/details?id=io.bloco.snowflake), [F-Droid](https://f-droid.org/packages/io.bloco.snowflake) and [GitHub releases](https://github.com/blocoio/snowflake/releases) | App Store, soon | GitHub releases and Homebrew, soon |
 | **Minimum version** | Android 8.0 | 18 | 15, on Apple silicon |
 | **Run a Snowflake proxy** | ✅ | ✅ | ✅ |
 | **Keep running in the background** | ✅ | ✅ Only when iOS allows it, about 5 minutes every half hour on the first iPad tried | ✅ While the Mac is awake |
@@ -84,6 +85,8 @@ censors.
 
 ## Verifying GitHub releases
 
+### Android
+
 Android's APKs are also available attached to [GitHub releases](https://github.com/blocoio/snowflake/releases).
 They are built from the corresponding git tag and signed by the developer. You can verify them with
 [AppVerifier](https://github.com/soupslurpr/AppVerifier) or `apksigner verify --print-certs`:
@@ -92,6 +95,19 @@ They are built from the corresponding git tag and signed by the developer. You c
 io.bloco.snowflake
 D4:75:4E:FF:DD:C6:12:BE:97:B2:D8:29:85:75:22:90:CB:D7:B2:01:A1:38:B5:B7:23:0E:36:55:D1:44:EB:F5
 ```
+
+### iOS and iPadOS
+
+TODO: these apps won't be in GitHub releases. They will come from the App Store, where Apple checks and signs them.
+
+### macOS
+
+TODO: there is no published release yet. When there is one, its `.dmg` will have two checks, and its page will explain them:
+
+- `gh attestation verify` confirms that GitHub built the file from the code in this repository.
+- The SHA-256 on the page confirms that the download is the file in the release.
+
+Apple hasn't checked the app yet, so macOS will block it the first time it opens.
 
 ## Build
 

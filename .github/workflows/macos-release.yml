@@ -1,5 +1,5 @@
 name: macOS release
-# Only by hand. It creates a draft, and nobody sees it until someone publishes it
+# Makes the public releases. Only by hand, and it creates a draft that nobody sees until someone publishes it
 on:
     workflow_dispatch:
 
@@ -98,11 +98,8 @@ jobs:
                     GH_TOKEN: ${{ github.token }}
                     VERSION: ${{ needs.build.outputs.version }}
                 run: |
+                    source scripts/common.sh
                     # The command that checks the download needs the name of the repository that built it
                     sed "s|REPOSITORY|$GITHUB_REPOSITORY|" .github/macos-release-notes.md > notes.md
-                    gh release create "macos-$VERSION" Snowflake.dmg \
-                        --draft \
-                        --prerelease \
-                        --target "$GITHUB_SHA" \
-                        --title "Snowflake for macOS $VERSION" \
-                        --notes-file notes.md
+                    update_macos_draft "$GITHUB_REPOSITORY" "$VERSION" "$GITHUB_SHA" \
+                        "Snowflake for macOS $VERSION" notes.md Snowflake.dmg
