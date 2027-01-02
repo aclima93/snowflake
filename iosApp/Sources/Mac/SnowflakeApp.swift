@@ -50,7 +50,7 @@ struct SnowflakeApp: App {
     }
 }
 
-// For the menu that turns Snowflake on and off
+// For the menus that turn Snowflake on and off
 extension AppModel {
     var switchTitle: LocalizedStringResource { isEnabled ? .menuTurnOff : .menuTurnOn }
 
@@ -69,11 +69,10 @@ private struct ProxyButton: View {
 
 private struct MenuBarMenu: View {
     @AppStorage(DockIcon.key) private var showsInDock = true
-    @State private var model = AppModel.shared
     let openWindow: () -> Void
 
     var body: some View {
-        Toggle(.appName, isOn: Binding(get: { model.isEnabled }, set: model.setEnabled))
+        ProxyButton()
         Divider()
         Button(.menuOpen, action: openWindow)
         Toggle(.menuShowInDock, isOn: $showsInDock)

@@ -56,6 +56,17 @@ extension LocalizedStringResource {
 }
 
 extension HomeNotice {
+    var text: Text { Text(whileOpen) + Text(verbatim: " ") + Text(whenClosed) }
+
+    var whileOpen: LocalizedStringResource {
+        switch (config?.unmeteredOnly == true, config?.chargingOnly == true) {
+        case (false, false): .homeNoticeOpen
+        case (true, false): .homeNoticeOpenWifi
+        case (false, true): .homeNoticeOpenCharging
+        case (true, true): .homeNoticeOpenWifiCharging
+        }
+    }
+
     var whenClosed: LocalizedStringResource {
         config?.background == true
             ? .homeNoticeClosedBackground

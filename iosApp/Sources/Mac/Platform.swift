@@ -34,7 +34,8 @@ extension LocalizedStringResource {
 }
 
 extension HomeNotice {
-    var whenClosed: LocalizedStringResource { .homeNoticeClosedMac }
+    // The same with any settings, because an open window makes no difference
+    var text: Text { Text(.homeNoticeMac) }
 }
 
 extension Color {

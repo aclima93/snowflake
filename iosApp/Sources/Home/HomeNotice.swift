@@ -7,7 +7,7 @@ struct HomeNotice: View {
 
     var body: some View {
         Label {
-            Text(whileOpen) + Text(verbatim: " ") + Text(whenClosed)
+            text
         } icon: {
             Image(systemName: "info.circle")
         }
@@ -16,14 +16,5 @@ struct HomeNotice: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.notice, in: .rect(cornerRadius: 20))
-    }
-
-    var whileOpen: LocalizedStringResource {
-        switch (config?.unmeteredOnly == true, config?.chargingOnly == true) {
-        case (false, false): .homeNoticeOpen
-        case (true, false): .homeNoticeOpenWifi
-        case (false, true): .homeNoticeOpenCharging
-        case (true, true): .homeNoticeOpenWifiCharging
-        }
     }
 }

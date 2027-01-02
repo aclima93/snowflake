@@ -1,6 +1,6 @@
 # 010: macOS app
 
-**Status:** in development. The owner settled its decisions (57 to 64, and 93 to 95)
+**Status:** in development. The owner settled its decisions (57 to 64, 93 to 95, 101 and 102)
 
 ## Purpose
 
@@ -25,7 +25,9 @@ Let people help from a Mac, where the proxy can run for as long as the computer 
 - The Dock icon is the iOS one. Clicking on it only brings the window to the front. It shows only while the window is open, or never if the person turns off "Show in Dock".
 - "Run in the background" opens the app when the person logs in, without its window. On Android it also only makes the
   app start again by itself, and doesn't change what happens when the screen closes.
-- "Unmetered network only" and "Charging only" work as on iOS. A Mac without a battery always counts as charging.
+- "Unmetered network only" works as on iOS. So does "Charging only", but it only shows on a Mac with a battery. A Mac
+  without one always counts as charging, also while it uses a UPS.
+- The notice on the home screen doesn't ask people to keep the app open, and is the same with any settings.
 - The proxy stops before the Mac sleeps. It starts again 5 seconds after the Mac wakes up, as on iOS (decision 50).
 - While the proxy runs, the app asks macOS not to slow it down (App Nap), but lets the Mac sleep as usual.
 - The app runs in Apple's sandbox, with permission to use the network and nothing else.
@@ -41,6 +43,8 @@ Not in scope: publishing the app, Intel Macs, the panic button and Android chang
 | Shows that it is running | Notification | [Widgets](016-ios-widgets.md) and a [notification](018-ios-notification.md) | Menu bar icon |
 | Turn it on or off without opening the app | Quick Settings tile | [Switch in Control Center](017-ios-control.md) | Menu bar icon |
 | What "Run in the background" does | Starts the proxy every 2 hours, if it isn't running | Asks iOS for background runs | Opens the app when the person logs in |
+| "Charging only" | Always shown | Always shown | Only on a Mac with a battery |
+| Home notice | None | Says to keep the app open, with the conditions that are on | Says that closing the window changes nothing, and that sleep stops it |
 | Device asleep | Can keep running | Only in background runs | Stops |
 
 ## What we tried
@@ -59,8 +63,8 @@ Not tried: a real connection, the menu bar icon, opening at login and sleep.
 | Where | Text |
 |---|---|
 | Below "Run in the background" | Open the app when you log in |
-| Home notice | It keeps running when you close this window, and stops while your Mac sleeps. |
-| Menu of the icon | Open Snowflake · Show in Dock · Quit Snowflake |
+| Home notice | Snowflake keeps running when you close this window, and stops while your Mac sleeps. |
+| Menu of the icon | Turn On Snowflake, or Turn Off Snowflake while it is on · Open Snowflake · Show in Dock · Quit Snowflake |
 | Menus | About Snowflake · Settings… · Proxy |
 | Proxy menu | Turn On Snowflake · Turn Off Snowflake |
 | Settings, if the login item is turned off in System Settings | Snowflake is off in your Mac’s login items, so it won’t open when you log in |
@@ -91,4 +95,5 @@ They go in `iosApp/Translations`, with Portuguese first (decision 48).
 8. Quitting the app stops the proxy.
 9. The iOS app tests that don't need a device also run on macOS, in CI's existing macOS job. New shared rules have
    shared tests.
-10. The four screens have macOS snapshots in light and dark mode, approved by the owner.
+10. The four screens have macOS snapshots in light and dark mode, approved by the owner. The settings also have them
+    without "Charging only".

@@ -37,11 +37,11 @@ struct ScreenSnapshots {
     // Also shows the warnings, which the Android snapshot doesn't
     @Test(arguments: [ColorScheme.light, .dark])
     func settings(colorScheme: ColorScheme) {
-        assertScreen(Screens.settings, colorScheme: colorScheme)
+        assertScreen(Screens.settings(), colorScheme: colorScheme)
     }
 
     @Test func settingsLargestText() {
-        assertLargestText(Screens.settings)
+        assertLargestText(Screens.settings())
     }
 
     @Test(arguments: [ColorScheme.light, .dark])

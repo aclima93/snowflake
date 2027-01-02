@@ -15,7 +15,14 @@ struct HomeNoticeTests {
         #expect(String(localized: notice.whileOpen) == expected)
     }
 
-    func makeNotice(
+    @Test func saysWhatHappensWhenTheAppIsClosed() {
+        let withBackground = makeNotice(background: true).whenClosed
+        #expect(String(localized: withBackground) == "When it is closed, iOS decides when Snowflake can run.")
+        let withoutBackground = makeNotice(background: false).whenClosed
+        #expect(String(localized: withoutBackground) == "It stops when you close the app.")
+    }
+
+    private func makeNotice(
         background: Bool = true,
         unmeteredOnly: Bool = true,
         chargingOnly: Bool = false

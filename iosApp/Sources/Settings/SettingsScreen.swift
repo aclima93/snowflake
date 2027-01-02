@@ -7,6 +7,7 @@ struct SettingsScreen: View {
     @Environment(\.dynamicTypeSize) private var textSize
     let state: ViewModel.State
     let isBackgroundBlocked: Bool
+    let hasBattery: Bool
     let onEvent: (any ViewModel.Event) -> Void
     let openSystemSettings: () -> Void
     let close: () -> Void
@@ -22,12 +23,14 @@ struct SettingsScreen: View {
                 isOn: state.config?.unmeteredOnly == true,
                 onChange: { onEvent(ViewModel.Event.UnmeteredOnlyChange(value: $0)) }
             )
-            SettingsSwitch(
-                title: .settingsCharging,
-                context: .settingsChargingContext,
-                isOn: state.config?.chargingOnly == true,
-                onChange: { onEvent(ViewModel.Event.ChargingOnlyChange(value: $0)) }
-            )
+            if hasBattery {
+                SettingsSwitch(
+                    title: .settingsCharging,
+                    context: .settingsChargingContext,
+                    isOn: state.config?.chargingOnly == true,
+                    onChange: { onEvent(ViewModel.Event.ChargingOnlyChange(value: $0)) }
+                )
+            }
             CapacitySetting(state: state, onChange: { onEvent(ViewModel.Event.CapacityChange(value: $0)) })
             AutomationSetting()
         }

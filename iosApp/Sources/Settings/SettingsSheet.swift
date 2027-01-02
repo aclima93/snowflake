@@ -10,6 +10,7 @@ struct SettingsSheet: View {
         SettingsScreen(
             state: model.state.value,
             isBackgroundBlocked: isBackgroundBlocked,
+            hasBattery: Battery.isPresent,
             onEvent: model.onEvent,
             openSystemSettings: BackgroundPermission.openSystemSettings,
             close: { dismiss() }
